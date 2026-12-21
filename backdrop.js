@@ -1,5 +1,6 @@
-// The page's background: light from two corners, drawn as an ordered dither. Every dot sits on
-// one grid, and the light thins out in the steps of an 8 by 8 Bayer matrix. Drawn once per window size.
+// The page's background: one light from the top right corner, drawn as a fine ordered dither.
+// The dots thin out in the steps of an 8 by 8 Bayer matrix and dim as they go, so the light
+// ends softly and the lists below sit on a plain ground. Drawn once per window size.
 (() => {
   const canvas = document.getElementById("backdrop"), ctx = canvas.getContext("2d");
   let bayer = [[0]];
@@ -10,12 +11,13 @@
     canvas.width = w;
     canvas.height = h;
     // Whole device pixels keep every dot sharp.
-    const cell = Math.round(5 * dpr), dot = Math.max(1, Math.round(2 * dpr)), cols = Math.ceil(w / cell), rows = Math.ceil(h / cell);
-    const reach = Math.max(cols * 0.5, rows * 0.7), glow = (x, y, size) => Math.max(0, 1 - Math.hypot(x, y) / (reach * size)) ** 1.6;
+    const cell = Math.round(4 * dpr), dot = Math.max(1, Math.round(1.5 * dpr)), cols = Math.ceil(w / cell), rows = Math.ceil(h / cell);
     ctx.fillStyle = "#fff";
     for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
-      const light = 0.8 * glow(cols - x, y, 1.15) + 0.6 * glow(x, rows - y, 0.85);
-      if (light > (bayer[y % 8][x % 8] + 0.5) / 64) ctx.fillRect(x * cell, y * cell, dot, dot);
+      const light = Math.max(0, 1 - Math.hypot((cols - x) / (cols * 0.62), y / (rows * 0.95))) ** 1.3;
+      if (light * 0.85 <= (bayer[y % 8][x % 8] + 0.5) / 64) continue;
+      ctx.globalAlpha = Math.min(1, light * 2.2);
+      ctx.fillRect(x * cell, y * cell, dot, dot);
     }
   }
   draw();

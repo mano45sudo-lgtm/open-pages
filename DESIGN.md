@@ -10,7 +10,7 @@ Direction chosen by the user: the cleanest, most minimal interface possible.
 - **Theme:** light and dark, following the system until the visitor uses the button in the header. All colours are `light-dark()` pairs in style.css.
 - **Choices:** never show the full category list at once. The front page offers three groups; the category menu lives inside them.
 - **Header:** a sheet of glass across the full window that stays on screen, blurs what passes under it and ends in a fine lit edge.
-- **Background:** light from two opposite corners drawn as a crisp ordered dither (backdrop.js), dots on one even grid. Digital, like the flower and the shapes; no grain, paper or fabric textures, no patches.
+- **Background:** plain, with one light from the top right corner drawn as a fine ordered dither (backdrop.js). It dims as it thins out, never runs behind the lists, and scrolls away with the page. No grain, paper or fabric textures, no patches, no full-screen patterns.
 - **Corners and buttons:** near-square (4px) for the search box, menus and buttons; no pills. Buttons fill with a dithered edge on hover (media/wipe.png), amber on the main one.
 - **Alternatives:** twelve well-known products first, then one letter at a time. Never the full list at once.
 - **Bottom edge:** the page melts into a gradual blur at the bottom of the window (`.melt`), and clears at the end of the page so the footer stays readable.
