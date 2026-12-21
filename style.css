@@ -9,7 +9,7 @@
 [data-theme="light"] { color-scheme: light; }
 [data-theme="dark"] { color-scheme: dark; }
 * { box-sizing: border-box; }
-html { overflow-x: hidden; scroll-padding: 5rem 0 8rem; scrollbar-color: var(--line) var(--bg); -webkit-text-size-adjust: 100%; }
+html { overflow-x: hidden; scrollbar-gutter: stable; scroll-padding: 5rem 0 8rem; scrollbar-color: var(--line) var(--bg); -webkit-text-size-adjust: 100%; }
 body { --side: 1.5rem; --melt: 8.5rem; margin: 0; background: var(--bg); color: var(--ink); font: 1rem/1.5 "Hanken Grotesk", system-ui, sans-serif; }
 .intro, main, footer { width: min(100% - 2 * var(--side), 1032px); margin-inline: auto; }
 h1, h2, h3, p, ul, ol, dl, dd { margin: 0; padding: 0; font-weight: inherit; }

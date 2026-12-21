@@ -42,7 +42,7 @@
 | **Top 10 this month** | The listed tools that gained the most GitHub stars in the last month |
 | **Three groups** | AI tools (222), developer tools (212) and everyday apps (162), in 37 categories |
 | **Alternatives** | Pick a product such as Notion or Figma and see what can replace it. 197 products so far |
-| **Underrated** | Good tools with under 10,000 stars, all updated in the 90 days before the last check |
+| **Underrated** | Good tools with under 10,000 stars, all updated in the 90 days before the last check, grouped by what you want to do |
 | **Search** | By name, task or product. Press <kbd>/</kbd> to jump to it |
 | **Links for everything** | Every page, search and filter has its own address to share |
 | **Light and dark mode** | Follows your system until you choose |

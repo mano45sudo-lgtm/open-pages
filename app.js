@@ -88,6 +88,30 @@ function results(q) {
     : `<div class="empty"><h1 role="status">Nothing found for “${esc(q)}”</h1><p>Try a simpler word, like “video”, “notes” or “database”, or <a href="./">browse all tools</a>.</p></div>`;
 }
 
+// A row of choices that shows one small part of a long page at a time.
+const tabs = (label, items) => `<nav class="abc" aria-label="${label}">${items.map(([name, url, current]) => `<a href="${url}"${current ? ' aria-current="page"' : ""}>${name}</a>`).join("")}</nav>`;
+
+// The underrated tools, grouped by what someone wants to do. A category that is not named here
+// goes to the first group that takes in the rest of its kind, so no tool is ever left out.
+const purposes = [
+  { name: "AI helpers", note: "Assistants, and add-ons that let them do more for you.", categories: ["Agent skills", "Coding agents", "MCP servers and tools"], rest: "AI tools" },
+  { name: "AI memory and cost", note: "Help your AI remember things and use less of your limit.", categories: ["Memory and knowledge", "Token and context savers"] },
+  { name: "AI safety", note: "Keep AI agents away from your files and passwords.", categories: ["Agent safety and sandboxes"] },
+  { name: "Design and video", note: "Make pages, logos, pictures and videos look good.", categories: ["Design with AI", "Ready-made UI and icons", "Image, video and voice", "Photos, video and music", "Create and design"] },
+  { name: "Terminal", note: "Do more by typing commands, and do it faster.", categories: ["Terminal and command line", "Package and version managers", "Git and CI"] },
+  { name: "Build and launch", note: "Test an app, put it online and keep it running.", categories: [], rest: "Developer tools" },
+  { name: "Data", note: "Look through databases and see what the numbers say.", categories: ["Database apps", "Data and analytics"] },
+  { name: "Everyday", note: "Handy apps for home, files and work.", categories: [], rest: "Everyday apps" },
+];
+const named = new Set(purposes.flatMap((p) => p.categories));
+const purposeOf = (t) => purposes.find((p) => p.categories.includes(t.category) || (!named.has(t.category) && p.rest === groupOf(categories.find((c) => c.name === t.category)).name));
+function underratedPage(chosen) {
+  const purpose = purposes.find((p) => slug(p.name) === chosen), items = [...underrated].sort(byStars);
+  return heading("Underrated", purpose?.note ?? "Good tools that fewer people know about. Start with these, or pick what you need.") +
+    tabs("Underrated tools by purpose", [["Start here", "?view=underrated", !purpose], ...purposes.map((p) => [p.name, `?view=underrated&for=${slug(p.name)}`, p === purpose])]) +
+    `<h2 class="sr">${purpose?.name ?? "Start here"}</h2>` + list(purpose ? items.filter((t) => purposeOf(t) === purpose) : items.slice(0, 8));
+}
+
 // Two hundred names at once are too many, so the page opens on the best known and shows one letter at a time.
 const wellKnown = ["ChatGPT", "Notion", "Slack", "Figma", "Cursor", "GitHub", "Google Photos", "Adobe Photoshop", "Zapier", "Postman", "Google Analytics", "Docker Desktop"];
 const products = Map.groupBy(tools.flatMap((t) => t.alt.map((name) => ({ name, t }))), (x) => x.name);
@@ -95,9 +119,8 @@ const initial = (name) => (/[a-z]/i.test(name[0]) ? name[0].toUpperCase() : "0�
 const byLetter = Map.groupBy([...products.keys()].sort((a, b) => a.localeCompare(b)), initial);
 function alternatives(chosen) {
   const names = byLetter.get(chosen) ?? wellKnown.filter((n) => products.has(n));
-  const tab = (label, url, current) => `<a href="${url}"${current ? ' aria-current="page"' : ""}>${label}</a>`;
   return heading("Alternatives", "Pick a product you use to see the open source tools that can replace it.") +
-    `<nav class="abc" aria-label="Products by first letter">${tab("Popular", "?view=alternatives", !byLetter.has(chosen))}${[...byLetter.keys()].map((l) => tab(l, `?view=alternatives&letter=${encodeURIComponent(l)}`, l === chosen)).join("")}</nav>
+    tabs("Products by first letter", [["Popular", "?view=alternatives", !byLetter.has(chosen)], ...[...byLetter.keys()].map((l) => [l, `?view=alternatives&letter=${encodeURIComponent(l)}`, l === chosen])]) + `
     <h2 class="sr">${byLetter.has(chosen) ? chosen : "Popular"}</h2>
     <ul class="products">${names.map((n) => {
       const found = products.get(n).map((x) => x.t).sort(byStars);
@@ -152,7 +175,7 @@ function render() {
   } else if (alt && tools.some((t) => t.alt.includes(alt))) {
     const items = tools.filter((t) => t.alt.includes(alt));
     [title, html] = listing(`Alternatives to ${alt}`, `${plural(items.length, "open source tool")} with a similar purpose`, items);
-  } else if (view === "underrated") [title, html] = listing("Underrated", "Good tools with under 10,000 stars, all updated in the last 90 days.", underrated);
+  } else if (view === "underrated") [title, html] = ["Underrated", underratedPage(p.get("for"))];
   else if (view === "alternatives") [title, html] = ["Alternatives", alternatives(p.get("letter"))];
   else html = home();
 
