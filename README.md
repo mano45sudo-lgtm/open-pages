@@ -71,6 +71,7 @@ It writes its suggestions to `candidates.txt` for you to review. Nothing is adde
 | `data.js` | Made by `update-data.mjs`; don't edit it |
 | `index.html`, `style.css`, `app.js` | The site |
 | `hero.js` | The flower on the front page |
+| `backdrop.js` | The dithered light behind the page |
 | `dither.js` | The dithered robot, prompt and mug |
 | `serve.mjs` | The local preview server |
 | `PRODUCT.md`, `DESIGN.md` | Who the site is for, and the design rules |

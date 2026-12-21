@@ -4,13 +4,14 @@
   color-scheme: light dark;
   --bg: light-dark(#fff, #111112); --ink: light-dark(#161618, #f1f1f3); --soft: light-dark(#66666d, #a0a0a8);
   --line: light-dark(#e6e6e9, #2a2a2e); --field: light-dark(#f4f4f6, #1c1c1f); --edge: light-dark(#8b8b93, #66666e); --star: light-dark(#e8a200, #f0b429);
-  --light: light-dark(#0000000d, #ffffff17); --glass: light-dark(#fff, #1d1d20); --glint: light-dark(#fff, #ffffff2e); --rim: light-dark(#0000001a, #ffffff14);
+  --glass: light-dark(#fff, #1d1d20); --glint: light-dark(#0000002b, #ffffff38); --rim: light-dark(#0000001a, #ffffff14);
 }
 [data-theme="light"] { color-scheme: light; }
 [data-theme="dark"] { color-scheme: dark; }
 * { box-sizing: border-box; }
 html { overflow-x: hidden; scroll-padding: 5rem 0 8rem; scrollbar-color: var(--line) var(--bg); -webkit-text-size-adjust: 100%; }
-body { max-width: 1080px; margin: 0 auto; padding: 0 1.5rem; background: var(--bg); color: var(--ink); font: 1rem/1.5 "Hanken Grotesk", system-ui, sans-serif; }
+body { --side: 1.5rem; margin: 0; background: var(--bg); color: var(--ink); font: 1rem/1.5 "Hanken Grotesk", system-ui, sans-serif; }
+.intro, main, footer { width: min(100% - 2 * var(--side), 1032px); margin-inline: auto; }
 h1, h2, h3, p, ul, ol, dl, dd { margin: 0; padding: 0; font-weight: inherit; }
 ul, ol { list-style: none; }
 a { color: inherit; text-decoration: none; }
@@ -23,14 +24,13 @@ main:focus { outline: 0; }
 .skip { z-index: 6; position: absolute; left: 1rem; top: -4rem; padding: .5rem 1rem; background: var(--ink); color: var(--bg); border-radius: 6px; }
 .skip:focus { top: 1rem; }
 
-/* A sheet of glass that floats over the page: it blurs what passes under it and catches light along its top edge. */
-header { position: sticky; z-index: 5; top: .75rem; display: flex; align-items: center; gap: .75rem; margin: .75rem -1rem 0; padding: .45rem 1rem; border-radius: 6px; background: linear-gradient(color-mix(in srgb, var(--glass) 62%, transparent), color-mix(in srgb, var(--glass) 42%, transparent)); backdrop-filter: blur(16px) saturate(1.8); box-shadow: inset 0 1px 0 var(--glint), inset 0 0 0 1px var(--rim), 0 12px 32px -16px transparent; transition: box-shadow .3s; view-transition-name: header; }
-header.scrolled { box-shadow: inset 0 1px 0 var(--glint), inset 0 0 0 1px var(--rim), 0 12px 32px -16px light-dark(#0003, #000c); }
+/* A sheet of glass across the whole window: it blurs what passes under it and ends in a fine lit edge. */
+header { position: sticky; z-index: 5; top: 0; display: flex; align-items: center; gap: .75rem; padding: .6rem max(var(--side), 50% - 516px); background: linear-gradient(color-mix(in srgb, var(--glass) 62%, transparent), color-mix(in srgb, var(--glass) 42%, transparent)); backdrop-filter: blur(16px) saturate(1.8); box-shadow: inset 0 -1px 0 var(--rim), 0 12px 32px -20px transparent; transition: box-shadow .3s; view-transition-name: header; }
+header.scrolled { box-shadow: inset 0 -1px 0 var(--glint), 0 12px 32px -20px light-dark(#0003, #000c); }
 @media (prefers-reduced-transparency: reduce) { header { background: var(--bg); backdrop-filter: none; } }
-/* What scrolls past the glass fades out above it. */
-body::after { content: ""; position: fixed; z-index: 4; inset: 0 0 auto; height: 1.5rem; background: linear-gradient(var(--bg) 35%, transparent); pointer-events: none; }
-/* Soft light from the flower's side, under a fine film grain that keeps it smooth. */
-body::before { content: ""; position: fixed; z-index: -2; inset: 0; background: url(media/grain.png), radial-gradient(70rem 46rem at 80% -8%, var(--light), transparent 72%); pointer-events: none; }
+/* The dithered light (backdrop.js), kept faint enough to read over. */
+#backdrop { position: fixed; z-index: -2; inset: 0; width: 100vw; height: 100vh; opacity: .15; pointer-events: none; mask: linear-gradient(90deg, #000 calc(50% - 600px), #0007 calc(50% - 440px), #0007 calc(50% + 440px), #000 calc(50% + 600px)); }
+[data-theme="light"] #backdrop { filter: invert(1); }
 #theme { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; margin-right: -.6rem; padding: 0; border: 0; border-radius: 4px; background: none; color: var(--soft); cursor: pointer; }
 #theme:hover { background: var(--field); color: var(--ink); }
 #theme svg { width: 1.25rem; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
@@ -168,7 +168,7 @@ footer { padding: 1.5rem 0 3rem; border-top: 1px solid var(--line); color: var(-
   #bloom { inset: -.75rem 0 auto; width: min(23rem, 100%); margin: 0 auto; }
 }
 @media (max-width: 760px) {
-  body { padding: 0 1.25rem; }
+  body { --side: 1.25rem; }
   .doors { grid-template-columns: 1fr; gap: .5rem; }
   .doors a { display: flex; align-items: center; gap: 1.25rem; margin: 0 -.75rem; padding: .75rem; text-align: left; }
   .doors canvas { flex: none; width: 90px; height: 90px; margin: 0; }
@@ -183,7 +183,6 @@ footer { padding: 1.5rem 0 3rem; border-top: 1px solid var(--line); color: var(-
   .menus select { display: block; width: 100%; margin-top: .25rem; font-size: 1rem; }
   .menus label:only-child { grid-column: 1 / -1; }
   header nav a { padding: .6rem 0; }
-  header { margin-inline: -.75rem; padding-inline: .75rem; }
   .products { grid-template-columns: minmax(0, 1fr); }
   .abc { flex-wrap: nowrap; margin-inline: -1.25rem; padding-inline: .65rem; overflow-x: auto; scrollbar-width: none; }
   .abc a { flex: none; min-width: 2.75rem; padding-block: .6rem; }

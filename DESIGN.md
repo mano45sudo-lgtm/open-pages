@@ -9,8 +9,8 @@ Direction chosen by the user: the cleanest, most minimal interface possible.
 - **Motion:** the front page opens with the title and search on the left and a flower made of tiny digits (media/bloom.mp4, supplied by the user) on the right. It rises out of the page, blooms once, then keeps opening and closing a little. Its black ground is blended away, so no video frame shows; it turns to ink on white. It sinks and fades as the page scrolls. A robot, a prompt and a mug in dithered 3D (dither.js) mark the three groups and turn once on hover. The clicked logo grows into the tool's page. With reduced motion, everything stands still.
 - **Theme:** light and dark, following the system until the visitor uses the button in the header. All colours are `light-dark()` pairs in style.css.
 - **Choices:** never show the full category list at once. The front page offers three groups; the category menu lives inside them.
-- **Header:** a floating sheet of glass that stays on screen, blurs what passes under it and catches light on its top edge.
-- **Background:** one soft light from the flower's side under a very fine film grain (media/grain.png). No visible pattern.
+- **Header:** a sheet of glass across the full window that stays on screen, blurs what passes under it and ends in a fine lit edge.
+- **Background:** light from two opposite corners drawn as a crisp ordered dither (backdrop.js), dots on one even grid. Digital, like the flower and the shapes; no grain, paper or fabric textures, no patches.
 - **Corners and buttons:** near-square (4px) for the search box, menus and buttons; no pills. Buttons fill with a dithered edge on hover (media/wipe.png), amber on the main one.
 - **Alternatives:** twelve well-known products first, then one letter at a time. Never the full list at once.
 - **Bottom edge:** the page melts into a gradual blur at the bottom of the window (`.melt`), and clears at the end of the page so the footer stays readable.
