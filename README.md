@@ -73,3 +73,7 @@ It writes its suggestions to `candidates.txt` for you to review. Nothing is adde
 ## Credits
 
 Tool names and logos belong to their owners. Star counts and dates come from GitHub. The typeface is [Hanken Grotesk](https://github.com/marcologous/hanken-grotesk).
+
+## Licence
+
+The code is under the [MIT licence](LICENSE). It does not cover the tool logos, the flower video (`media/bloom.mp4`, also seen in the screenshots) or the typeface, which has its own open licence (SIL OFL 1.1).
