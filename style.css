@@ -163,19 +163,12 @@ main h1.count { font-size: 1rem; font-weight: 400; letter-spacing: 0; color: var
   .faq [open]::details-content { height: auto; }
 }
 
-/* One row of links, then the name rising out of the bottom of the page. The name stands in front of the
-   blur; the links always clear it. The blur never fades: that would switch it off, since browsers can't
-   blur what is behind a see-through element. */
-footer { color: var(--soft); font-size: .9375rem; }
-.base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 2rem; }
-.base nav { display: flex; flex-wrap: wrap; gap: .25rem 1.75rem; }
-.home .base a[href$=faq] { display: none; } /* it is right above */
-.base a, #up { padding: .4rem 0; transition: color .15s; }
-.base a:hover, #up:hover { color: var(--ink); }
-#up { display: inline-flex; align-items: center; gap: .4rem; border: 0; background: none; cursor: pointer; }
+/* One line, in front of the blur so it stays sharp. The blur never fades: that would switch it off, since
+   browsers can't blur what is behind a see-through element. */
+footer { position: relative; z-index: 5; display: flex; align-items: center; justify-content: space-between; padding: 1rem 0; border-top: 1px solid var(--line); font-size: .9375rem; }
+#up { display: inline-flex; align-items: center; gap: .4rem; padding: .4rem 0; border: 0; background: none; color: var(--soft); cursor: pointer; transition: color .15s; }
+#up:hover { color: var(--ink); }
 #up svg { width: .9rem; height: .9rem; fill: none; stroke: currentColor; stroke-width: 1.5; }
-#wordmark { position: relative; z-index: 5; display: block; width: 100%; margin-top: 3rem; opacity: .85; }
-[data-theme="light"] #wordmark { filter: invert(1); }
 
 /* The page melts away at the bottom of the window. Each layer blurs a little more than
    the one above and their edges overlap, so no single step shows. */
@@ -207,8 +200,6 @@ footer { color: var(--soft); font-size: .9375rem; }
   main { padding-top: 2rem; }
   .home main { padding-top: 3.5rem; }
   .faq { grid-template-columns: 1fr; gap: .25rem; }
-  #wordmark { margin-top: 4rem; }
-  .base nav { display: contents; }
   .tools { grid-template-columns: minmax(0, 1fr); }
   .ranked { grid-auto-flow: row; grid-template-rows: none; }
   .tool { gap: .75rem; }

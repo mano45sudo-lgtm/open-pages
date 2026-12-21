@@ -14,6 +14,6 @@ Direction chosen by the user: the cleanest, most minimal interface possible.
 - **Corners and buttons:** near-square (4px) for the search box, menus and buttons; no pills. Buttons fill with a dithered edge on hover (media/wipe.png), amber on the main one.
 - **Alternatives:** twelve well-known products first, then one letter at a time. Never the full list at once.
 - **FAQ:** about Open Pages itself, not open source in general. Six questions at most, at the end of the front page, one open at a time, answers of two or three plain sentences.
-- **Footer:** one row of links, no columns, lines or figures. Below it the name rises out of the bottom edge of the page in square dither dots, cut off by the edge: solid at the bottom, thinning upwards. Monochrome.
-- **Bottom edge:** the page melts into a gradual blur at the bottom of the window (`.melt`). It is always on and never fades; at the end of the page the wordmark stands in front of it.
+- **Footer:** one line: the name on the left, back to top on the right. No columns, links, figures or artwork.
+- **Bottom edge:** the page melts into a gradual blur at the bottom of the window (`.melt`). It is always on and never fades; the footer line stands in front of it.
 - **Words:** short sentences a non-developer understands.
