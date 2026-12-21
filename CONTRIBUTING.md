@@ -51,7 +51,9 @@ Your own tool is welcome. Just say that it is yours.
 
 ## The Underrated page
 
-Nobody picks these by hand. A listed tool appears there when it has under 10,000 stars and passes three checks: people download it every month, at least 10 people have helped build it, and it is looked after. The exact limits are at the top of [`find-underrated.mjs`](find-underrated.mjs).
+We pick these by hand: good tools that more people should know about. We look for ones with fewer stars that people really use and that are well looked after.
+
+To propose one, add its `owner/repo` to [`underrated.js`](underrated.js) in a pull request and say why it deserves the place. It has to be in `catalog.txt` too. The maintainers decide what goes on the page.
 
 ## Change the site
 

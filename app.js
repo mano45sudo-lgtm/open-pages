@@ -12,8 +12,8 @@ const categories = groups.flatMap((g) => g.categories);
 const byStars = (a, b) => b.stars - a.stars;
 const sorts = { stars: byStars, new: (a, b) => b.created.localeCompare(a.created), name: (a, b) => a.name.localeCompare(b.name) };
 const topTen = tools.filter((t) => t.month).sort((a, b) => b.month - a.month).slice(0, 10);
-// find-underrated.mjs gives a tool its proof only when it is used, liked and well looked after.
-const underrated = tools.filter((t) => t.proof).sort((a, b) => b.proof.score - a.proof.score);
+// Picked by hand in underrated.js, and shown in that order.
+const underrated = window.UNDERRATED.map((repo) => tools.find((t) => t.repo === repo)).filter(Boolean);
 const searchWords = Object.fromEntries(categories.map((c) => [c.name, c.words]));
 for (const t of tools) {
   t.main = `${t.name} ${t.about}`.toLowerCase();
@@ -30,7 +30,7 @@ const logo = (t) => (t.logo ? `<span class="logo"><img src="logos/${esc(encodeUR
 
 const row = (t, month, proof) => `<li><a class="tool" href="?tool=${esc(t.repo)}">
   ${logo(t)}
-  <span class="what"><strong>${esc(t.name)}</strong><span>${esc(t.about)}</span>${proof ? `<span class="proof">${compact.format(t.proof.month)} downloads a month</span>` : ""}</span>
+  <span class="what"><strong>${esc(t.name)}</strong><span>${esc(t.about)}</span>${proof && t.proof ? `<span class="proof">${compact.format(t.proof.month)} downloads a month</span>` : ""}</span>
   <span class="stars">${starIcon}<span class="sr">Stars: </span>${compact.format(t.stars)}${month ? `<small>+${compact.format(t.month)}<span class="sr"> this month</span></small>` : ""}</span>
 </a></li>`;
 
@@ -60,12 +60,12 @@ const categoryMenu = (group, current) => menu("category", "Show", current ? `?c=
   [[`?g=${slug(group.name)}`, `All ${group.name}`], ...group.categories.map((c) => [`?c=${slug(c.name)}`, c.name])]);
 
 const questions = [
-  ["What is Open Pages?", `A place to find good open source tools without digging through GitHub. It lists ${tools.length} of them, each explained in one plain sentence, for developers and everyone else.`],
-  ["How do tools get on Open Pages?", "They are picked by hand. A tool has to be something you can open, run or plug in to get a job done, so frameworks and code libraries are left out. Anyone can <a href=\"https://github.com/mano45sudo-lgtm/open-pages/issues/new/choose\">suggest one on GitHub</a>."],
-  ["How is the top 10 decided?", "They are the ten tools on this site that gained the most GitHub stars in the last month. Nobody picks them by hand, and they are not a ranking."],
-  ["What is the Underrated page?", "Good tools that fewer people know about. To be on <a href=\"?view=underrated\">Underrated</a>, a tool needs under 10,000 stars and has to pass three checks: people download it every month, at least 10 people have helped build it, and it is kept up to date with most reported issues closed."],
+  ["What is Open Pages?", `A place to find good open source tools without digging through GitHub. It lists ${tools.length} of them, each explained in one plain sentence. It is free, and you don't need an account.`],
+  ["How do tools get on Open Pages?", "Each one is checked by hand. It has to be open source, still looked after, and something you can use to get a job done, so frameworks and code libraries are left out."],
+  ["Can I add a tool or help out?", "Yes, Open Pages is open source and anyone can take part. <a href=\"https://github.com/mano45sudo-lgtm/open-pages/issues/new/choose\">Suggest a tool or report a mistake</a> with a short form, no coding needed. If you know GitHub, you can <a href=\"https://github.com/mano45sudo-lgtm/open-pages/blob/main/CONTRIBUTING.md\">add it yourself</a> with one line."],
+  ["How are the Underrated tools chosen?", "By hand. <a href=\"?view=underrated\">Underrated</a> is for tools that are really good but not well known yet. We look for ones that people use, that are kept up to date, and that deserve more attention than they get."],
+  ["How is the top 10 decided?", "By the numbers. They are the ten tools on this site that gained the most GitHub stars in the last month, in no special order."],
   ["Can I replace an app I use?", "Yes. Open <a href=\"?view=alternatives\">Alternatives</a> and pick the app, such as Notion or Figma, or type its name in the search box."],
-  ["Do I need an account?", "No. Open Pages is free and there is nothing to sign up for. Every tool links straight to its own website or GitHub page."],
 ];
 
 function home() {
@@ -110,10 +110,10 @@ const named = new Set(purposes.flatMap((p) => p.categories));
 const purposeOf = (t) => purposes.find((p) => t.repo === "julyx10/lap" ? p.name === "Everyday" : p.categories.includes(t.category) || (!named.has(t.category) && p.rest === groupOf(categories.find((c) => c.name === t.category)).name));
 function underratedPage(chosen) {
   const purpose = purposes.find((p) => slug(p.name) === chosen);
-  // The page opens on the strongest tool of each group.
+  // The page opens on the first pick of each group.
   const items = purpose ? underrated.filter((t) => purposeOf(t) === purpose) : purposes.map((p) => underrated.find((t) => purposeOf(t) === p)).filter(Boolean);
-  return heading("Underrated", purpose?.note ?? "Few stars, but well used and well looked after. Start with these, or pick what you need.") +
-    tabs("Underrated tools by purpose", [["Start here", "?view=underrated", !purpose], ...purposes.map((p) => [p.name, `?view=underrated&for=${slug(p.name)}`, p === purpose])]) +
+  return heading("Underrated", purpose?.note ?? "Good tools that more people should know about, picked by hand. Start with these, or pick what you need.") +
+    tabs("Underrated tools by purpose", [["Start here", "?view=underrated", !purpose], ...purposes.filter((p) => underrated.some((t) => purposeOf(t) === p)).map((p) => [p.name, `?view=underrated&for=${slug(p.name)}`, p === purpose])]) +
     `<h2 class="sr">${purpose?.name ?? "Start here"}</h2>` + `<ul class="tools">${items.map((t) => row(t, false, true)).join("")}</ul>`;
 }
 

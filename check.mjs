@@ -1,4 +1,5 @@
 // Checks catalog.txt: every line is well formed and listed once, and every new tool is a live, open source project.
+// Also checks that every pick in underrated.js is a listed tool.
 // Usage: node check.mjs   (also runs on every pull request)
 import { readFileSync } from "node:fs";
 
@@ -27,6 +28,14 @@ text("catalog.txt").forEach((line, i) => {
   if (!known.has(key)) added.push([at, repo]);
 });
 
+globalThis.window = {};
+(0, eval)(readFileSync("underrated.js", "utf8"));
+const picks = window.UNDERRATED, repos = new Set(text("catalog.txt").map((l) => l.split("|")[0]));
+picks.forEach((repo, i) => {
+  if (!repos.has(repo)) problems.push(`underrated.js: "${repo}" is not in catalog.txt, check the spelling and capitals`);
+  if (picks.indexOf(repo) !== i) problems.push(`underrated.js: ${repo} is there twice`);
+});
+
 const headers = { "user-agent": "open-pages-check", ...(process.env.GITHUB_TOKEN && { authorization: `Bearer ${process.env.GITHUB_TOKEN}` }) };
 for (const [at, repo] of added.slice(0, 50)) {
   const res = await fetch(`https://api.github.com/repos/${repo}`, { headers });
@@ -40,4 +49,4 @@ for (const [at, repo] of added.slice(0, 50)) {
 }
 
 if (problems.length) { console.error(`\n${problems.length} to fix:\n  ${problems.join("\n  ")}`); process.exit(1); }
-console.log(`${seen.size} tools, ${added.length} new. All good.`);
+console.log(`${seen.size} tools, ${added.length} new, ${picks.length} on Underrated. All good.`);

@@ -42,7 +42,7 @@
 | **Top 10 this month** | The listed tools that gained the most GitHub stars in the last month |
 | **Three groups** | AI tools (232), developer tools (223) and everyday apps (181), in 37 categories |
 | **Alternatives** | Pick a product such as Notion or Figma and see what can replace it. 197 products so far |
-| **Underrated** | Tools with under 10,000 stars that are really used, liked and looked after, grouped by what you want to do |
+| **Underrated** | Good tools that more people should know about, picked by hand and grouped by what you want to do |
 | **Search** | By name, task or product. Press <kbd>/</kbd> to jump to it |
 | **Links for everything** | Every page, search and filter has its own address to share |
 | **Light and dark mode** | Follows your system until you choose |
@@ -88,8 +88,8 @@ The maintainers do this after new tools are merged, so contributors don't have t
 | --- | --- |
 | `node update-data.mjs` | Checks every project on GitHub and writes `data.js`: stars, licence, dates, the monthly top 10 and any missing logos. Reports projects that have moved, been archived or have no clear licence |
 | `python shrink-logos.py` | Makes new logos smaller, and gives pale ones a dark background so they show |
-| `node find-underrated.mjs` | Run after `update-data.mjs`. Decides the Underrated page: monthly downloads (npm, PyPI, crates.io, Homebrew, Docker Hub, GitHub), at least 10 contributors, and 6 months old, updated in the last 60 days with 60% of issues closed. Add `--table` to see every result |
-| `node check.mjs` | Checks that `catalog.txt` is well formed and that new tools are live and open source. Runs on every pull request |
+| `node find-underrated.mjs` | Run after `update-data.mjs`. Helps to choose tools for the Underrated page and changes nothing on it. Looks up monthly downloads (npm, PyPI, crates.io, Homebrew, Docker Hub, GitHub), contributors and closed issues, and names good candidates that are not on the page yet. Add `--table` to see every result |
+| `node check.mjs` | Checks that `catalog.txt` and `underrated.js` are well formed and that new tools are live and open source. Runs on every pull request |
 | `node find-new.mjs` | Looks for popular projects that are not listed yet and writes them to `candidates.txt` for review. Adds nothing by itself |
 
 ## Deployment
@@ -108,6 +108,7 @@ The first command copies only the files visitors need into `dist/`; the second p
 | File | What it does |
 | --- | --- |
 | `catalog.txt` | The list of tools, edited by hand |
+| `underrated.js` | The Underrated page, picked by hand |
 | `not-tools.txt` | Projects reviewed and left out |
 | `licenses.json` | Licences GitHub can't identify by itself |
 | `data.js` | Made by `update-data.mjs` and `find-underrated.mjs` |
@@ -115,7 +116,7 @@ The first command copies only the files visitors need into `dist/`; the second p
 | `hero.js` | The flower on the front page |
 | `backdrop.js` | The slowly drifting dithered light behind the page |
 | `dither.js` | The dithered robot, prompt and mug |
-| `title.js` | The fine dots that drift through the Top 10 title |
+| `title.js` | The fine dots at the end of the Top 10 title |
 | `serve.mjs` | The local preview server |
 | `build.mjs`, `wrangler.jsonc` | Hosting on Cloudflare |
 | `PRODUCT.md`, `DESIGN.md` | Who the site is for, and the design rules |

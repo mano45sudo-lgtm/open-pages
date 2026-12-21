@@ -1,7 +1,8 @@
-// Decides which tools belong on the Underrated page, and writes the evidence into data.js.
+// Helps to choose tools for the Underrated page, which is picked by hand in underrated.js. This finds tools
+// worth a look and writes their monthly downloads and other facts into data.js. It never changes the list.
 // Usage: node find-underrated.mjs   (after update-data.mjs; needs the GitHub CLI, signed in)
 //
-// Few stars is only the starting point. A tool also has to pass all three checks:
+// It suggests a tool with few stars that passes all three checks:
 //   used    people download it, every month
 //   loved   enough people like it to help build it
 //   good    it has been around, it is looked after, and reported problems get solved
@@ -18,9 +19,11 @@ const GOOD = { months: 6, updatedDays: 60, solved: 0.6 };
 
 globalThis.window = {};
 (0, eval)(readFileSync("data.js", "utf8"));
+(0, eval)(readFileSync("underrated.js", "utf8"));
+const picked = new Set(window.UNDERRATED);
 const { TOOLS: tools, GROUPS: groups, CHECKED: checked } = window;
 const now = new Date(checked), days = (d) => (now - new Date(d)) / 864e5;
-const few = tools.filter((t) => t.stars < MAX_STARS);
+const few = tools.filter((t) => t.stars < MAX_STARS || picked.has(t.repo));
 const failed = [];
 
 async function json(url) {
@@ -123,14 +126,14 @@ for (const [t, f] of facts) {
   // Each check adds up to one point, so a huge number in one cannot make up for the others.
   const part = (value, bar) => Math.min(1, Math.log10(Math.max(1, value / bar)) / 2);
   const score = used && loved && good ? part(month, USED[via]) + part(f.people, LOVED.people) + (f.solved - GOOD.solved) / (1 - GOOD.solved) : 0;
-  if (score) t.proof = { month: Math.round(month), via, people: f.people, solved: Math.floor(f.solved * 100), score: Number(score.toFixed(2)) };
+  if (score || (picked.has(t.repo) && month >= 1)) t.proof = { month: Math.round(month), via, people: f.people, solved: Math.floor(f.solved * 100), score: Number(score.toFixed(2)) };
   table.push({ t, f, via, month, used, loved, good, score });
 }
 table.sort((a, b) => b.score - a.score || b.t.stars - a.t.stars);
 if (process.argv.includes("--table")) for (const r of table) console.log([r.score.toFixed(2), r.t.name, r.t.stars, `${Math.round(r.month)} ${r.via}`, `${r.f.people} people`, `${Math.round(r.f.solved * 100)}% of ${r.f.issues}`, `${Math.round(days(r.t.created))}d`, ["used", "loved", "good"].filter((k) => !r[k]).map((k) => "not " + k).join(", ")].join(" | "));
 
-const list = tools.filter((t) => t.proof);
+const list = table.filter((r) => r.score && !picked.has(r.t.repo)).map((r) => r.t.repo);
 if (failed.length > few.length / 10) { console.error(`Too many answers are missing (${failed.length}), so nothing was written:\n  ` + failed.slice(0, 10).join("\n  ")); process.exit(1); }
 writeFileSync("data.js", `window.CHECKED = "${checked}";\nwindow.GROUPS = ${JSON.stringify(groups)};\nwindow.TOOLS = ${JSON.stringify(tools).replaceAll("},{", "},\n{")};\n`);
-console.log(`${few.length} tools have under ${MAX_STARS} stars; ${list.length} pass all three checks.`);
+console.log(`${few.length} tools looked at. ${list.length} pass all three checks and are not on the Underrated page${list.length ? ":\n  " + list.join("\n  ") : "."}`);
 if (failed.length) console.log("No answer from:\n  " + failed.join("\n  "));
