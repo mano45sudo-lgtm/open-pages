@@ -10,7 +10,7 @@
 [data-theme="dark"] { color-scheme: dark; }
 * { box-sizing: border-box; }
 html { overflow-x: hidden; scroll-padding: 5rem 0 8rem; scrollbar-color: var(--line) var(--bg); -webkit-text-size-adjust: 100%; }
-body { --side: 1.5rem; margin: 0; background: var(--bg); color: var(--ink); font: 1rem/1.5 "Hanken Grotesk", system-ui, sans-serif; }
+body { --side: 1.5rem; --melt: 8.5rem; margin: 0; background: var(--bg); color: var(--ink); font: 1rem/1.5 "Hanken Grotesk", system-ui, sans-serif; }
 .intro, main, footer { width: min(100% - 2 * var(--side), 1032px); margin-inline: auto; }
 h1, h2, h3, p, ul, ol, dl, dd { margin: 0; padding: 0; font-weight: inherit; }
 ul, ol { list-style: none; }
@@ -143,12 +143,13 @@ dd a, .empty a { text-decoration: underline; text-decoration-color: var(--soft);
 .empty p { max-width: 34rem; margin-top: .5rem; color: var(--soft); }
 main h1.count { font-size: 1rem; font-weight: 400; letter-spacing: 0; color: var(--soft); }
 .count + .tools { margin-top: .75rem; }
-footer { padding: 1.5rem 0 3rem; border-top: 1px solid var(--line); color: var(--soft); font-size: .9375rem; }
+/* The space below the last line lets it scroll clear of the blur. The blur is always on: fading it would
+   switch it off, since browsers can't blur what is behind a see-through element. */
+footer { padding: 1.5rem 0 var(--melt); border-top: 1px solid var(--line); color: var(--soft); font-size: .9375rem; }
 
 /* The page melts away at the bottom of the window. Each layer blurs a little more than
    the one above and their edges overlap, so no single step shows. */
-.melt { position: fixed; z-index: 4; inset: auto 0 0; height: 8.5rem; pointer-events: none; transition: opacity .3s, visibility .3s; }
-.melt.clear { opacity: 0; visibility: hidden; }
+.melt { position: fixed; z-index: 4; inset: auto 0 0; height: var(--melt); pointer-events: none; }
 .melt i { position: absolute; inset: 0; }
 .melt i:nth-child(1) { backdrop-filter: blur(0.5px); mask: linear-gradient(transparent 0%, #000 16%, #000 32%, transparent 48%); }
 .melt i:nth-child(2) { backdrop-filter: blur(1px); mask: linear-gradient(transparent 16%, #000 32%, #000 48%, transparent 64%); }
@@ -157,7 +158,6 @@ footer { padding: 1.5rem 0 3rem; border-top: 1px solid var(--line); color: var(-
 .melt i:nth-child(5) { backdrop-filter: blur(8px); mask: linear-gradient(transparent 64%, #000 80%); }
 .melt i:nth-child(6) { backdrop-filter: blur(14px); mask: linear-gradient(transparent 80%, #000 100%); }
 .melt::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent, color-mix(in srgb, var(--bg) 18%, transparent) 45%, color-mix(in srgb, var(--bg) 82%, transparent)); }
-@media (max-width: 760px) { .melt { height: 6.5rem; } }
 @media (prefers-reduced-transparency: reduce) { .melt { display: none; } }
 
 ::view-transition-group(*) { animation-duration: .24s; animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
@@ -170,7 +170,7 @@ footer { padding: 1.5rem 0 3rem; border-top: 1px solid var(--line); color: var(-
   #bloom { inset: -.75rem 0 auto; width: min(23rem, 100%); margin: 0 auto; }
 }
 @media (max-width: 760px) {
-  body { --side: 1.25rem; }
+  body { --side: 1.25rem; --melt: 6.5rem; }
   .doors { grid-template-columns: 1fr; gap: .5rem; }
   .doors a { display: flex; align-items: center; gap: 1.25rem; margin: 0 -.75rem; padding: .75rem; text-align: left; }
   .doors canvas { flex: none; width: 90px; height: 90px; margin: 0; }

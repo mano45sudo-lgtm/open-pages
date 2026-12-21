@@ -212,21 +212,11 @@ document.addEventListener("error", (e) => {
 }, true);
 addEventListener("popstate", () => { shownRows = 60; render(); });
 
-// The header gains a line once the page moves; the blur at the bottom clears at the end of the page.
-// The end is measured only when the page changes size, never while scrolling.
-const header = document.querySelector("header"), melt = document.querySelector(".melt");
-let end = 0;
-function onScroll() {
-  header.classList.toggle("scrolled", scrollY > 8);
-  melt.classList.toggle("clear", scrollY > end);
-}
-function onResize() {
-  end = document.documentElement.scrollHeight - innerHeight - 60;
-  onScroll();
-}
+// The header gains a line once the page moves.
+const header = document.querySelector("header");
+const onScroll = () => header.classList.toggle("scrolled", scrollY > 8);
+onScroll();
 addEventListener("scroll", onScroll, { passive: true });
-addEventListener("resize", onResize);
-new ResizeObserver(onResize).observe(document.body);
 
 /* ---------- light and dark ---------- */
 

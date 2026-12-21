@@ -1,87 +1,119 @@
+<div align="center">
+
 # Open Pages
 
-Find a good open source tool. 596 useful tools, sorted by category and explained in plain words, for developers and everyone else.
+**Find a good open source tool.**
 
-**Live site: https://open-pages.lockdd.workers.dev**
+596 useful tools, sorted by category and explained in plain words, for developers and everyone else.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/dark.webp">
-  <img src="docs/light.webp" alt="The Open Pages front page: a search box beside a flower made of tiny digits">
-</picture>
+[![Live site](https://img.shields.io/badge/live-open--pages-e8a200?style=flat-square)](https://open-pages.lockdd.workers.dev)
+[![Tools: 596](https://img.shields.io/badge/tools-596-111111?style=flat-square)](catalog.txt)
+[![Licence: MIT](https://img.shields.io/badge/licence-MIT-111111?style=flat-square)](LICENSE)
+[![Hosted on Cloudflare](https://img.shields.io/badge/hosted_on-Cloudflare-f38020?style=flat-square&logo=cloudflare&logoColor=white)](#deployment)
+[![Dependencies: none](https://img.shields.io/badge/dependencies-none-111111?style=flat-square)](#getting-started)
+[![Contributions welcome](https://img.shields.io/badge/contributions-welcome-2ea44f?style=flat-square)](#contributing)
 
-## What's inside
+[**Visit the site**](https://open-pages.lockdd.workers.dev) · [Add a tool](#add-a-tool) · [Report a problem](https://github.com/mano45sudo-lgtm/open-pages/issues)
 
-- **Top 10 this month:** the listed tools that gained the most GitHub stars in the last month.
-- **Three groups:** AI tools (222), developer tools (212) and everyday apps (162), split into 37 categories.
-- **Alternatives:** pick a product such as Notion or Figma and see what can replace it. 197 products so far.
-- **Underrated:** good tools with under 10,000 stars, all updated in the 90 days before the last check.
-- **Search:** by name, task or product. Press `/` to jump to it.
-- Light and dark mode, and a link for every page, search and filter.
+<a href="https://open-pages.lockdd.workers.dev">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/dark.webp">
+    <img src="docs/light.webp" alt="The Open Pages front page: a search box beside a flower made of tiny digits">
+  </picture>
+</a>
 
-## Run it
+</div>
 
-You need [Node.js](https://nodejs.org). There is nothing to install.
+## Contents
 
-```
+- [Features](#features)
+- [What counts as a tool](#what-counts-as-a-tool)
+- [Getting started](#getting-started)
+- [Contributing](#contributing)
+- [Updating the data](#updating-the-data)
+- [Deployment](#deployment)
+- [Project structure](#project-structure)
+- [Licence and credits](#licence-and-credits)
+
+## Features
+
+| Feature | What you get |
+| --- | --- |
+| **Top 10 this month** | The listed tools that gained the most GitHub stars in the last month |
+| **Three groups** | AI tools (222), developer tools (212) and everyday apps (162), in 37 categories |
+| **Alternatives** | Pick a product such as Notion or Figma and see what can replace it. 197 products so far |
+| **Underrated** | Good tools with under 10,000 stars, all updated in the 90 days before the last check |
+| **Search** | By name, task or product. Press <kbd>/</kbd> to jump to it |
+| **Links for everything** | Every page, search and filter has its own address to share |
+| **Light and dark mode** | Follows your system until you choose |
+
+## What counts as a tool
+
+Something you can open, run or plug in to get a job done: apps, command-line tools, agents, skills and services you host yourself.
+
+Languages, frameworks, code libraries and databases are left out on purpose, however popular they are. [`not-tools.txt`](not-tools.txt) lists what was reviewed and left out.
+
+## Getting started
+
+You need [Node.js](https://nodejs.org). There is nothing else to install.
+
+```sh
+git clone https://github.com/mano45sudo-lgtm/open-pages.git
+cd open-pages
 node serve.mjs
 ```
 
-Then open http://localhost:4173.
+Then open <http://localhost:4173>.
 
-The site is plain HTML, CSS and JavaScript, so any static host can serve it.
+The site is plain HTML, CSS and JavaScript, with no framework and no packages.
 
-## Put it online
+## Contributing
 
-The live site runs on Cloudflare. After a change, sign in once with `npx wrangler login`, then:
+Suggestions, corrections and new tools are welcome. [Open an issue](https://github.com/mano45sudo-lgtm/open-pages/issues) to report a problem or suggest a tool, or send a pull request.
 
-```
+### Add a tool
+
+1. Check that it fits [what counts as a tool](#what-counts-as-a-tool) and is not already in [`catalog.txt`](catalog.txt).
+2. Add one line under the right `[category]`:
+
+   ```
+   owner/repo|Name|What it does, in one short sentence.|Product it replaces, Another product
+   ```
+
+   Leave the last part empty if it replaces nothing, but keep the `|` before it.
+3. [Update the data](#updating-the-data), look at the result with `node serve.mjs`, and open a pull request.
+
+Please don't edit `data.js` by hand: it is generated.
+
+## Updating the data
+
+This needs the [GitHub CLI](https://cli.github.com), signed in, and Python with [Pillow](https://python-pillow.github.io) for the logos.
+
+| Command | What it does |
+| --- | --- |
+| `node update-data.mjs` | Checks every project on GitHub and writes `data.js`: stars, licence, dates, the monthly top 10 and any missing logos. Reports projects that have moved, been archived or have no clear licence |
+| `python shrink-logos.py` | Makes new logos smaller, and gives pale ones a dark background so they show |
+| `node find-new.mjs` | Looks for popular projects that are not listed yet and writes them to `candidates.txt` for review. Adds nothing by itself |
+
+## Deployment
+
+The live site runs on [Cloudflare Workers](https://developers.cloudflare.com/workers/static-assets/) as static files. Sign in once with `npx wrangler login`, then:
+
+```sh
 node build.mjs
 npx wrangler deploy
 ```
 
-The first command copies only the files visitors need into `dist/`; the second puts them online.
+The first command copies only the files visitors need into `dist/`; the second puts them online. Any other static host can serve `dist/` too.
 
-## What counts as a tool
-
-Something you can open, run or plug in to get a job done: apps, command-line tools, agents, skills and services you host yourself. Languages, frameworks, code libraries and databases are left out on purpose, however popular they are. `not-tools.txt` lists what was reviewed and left out.
-
-## Add a tool
-
-Add one line to `catalog.txt`, under the right `[category]`:
-
-```
-owner/repo|Name|What it does, in one short sentence.|Product it replaces, Another product
-```
-
-Leave the last part empty if it replaces nothing, but keep the `|` before it. Then update the data.
-
-## Update the data
-
-This needs the [GitHub CLI](https://cli.github.com), signed in, and Python with [Pillow](https://python-pillow.github.io) for the logos.
-
-```
-node update-data.mjs
-python shrink-logos.py
-```
-
-The first command checks every project on GitHub and writes `data.js`: stars, licence, dates, the monthly top 10 and any missing logos. It also reports projects that have moved, been archived or have no clear licence. The second makes new logos smaller.
-
-To look for popular projects that are not listed yet:
-
-```
-node find-new.mjs
-```
-
-It writes its suggestions to `candidates.txt` for you to review. Nothing is added by itself.
-
-## Files
+## Project structure
 
 | File | What it does |
 | --- | --- |
 | `catalog.txt` | The list of tools, edited by hand |
 | `not-tools.txt` | Projects reviewed and left out |
 | `licenses.json` | Licences GitHub can't identify by itself |
-| `data.js` | Made by `update-data.mjs`; don't edit it |
+| `data.js` | Made by `update-data.mjs` |
 | `index.html`, `style.css`, `app.js` | The site |
 | `hero.js` | The flower on the front page |
 | `backdrop.js` | The slowly drifting dithered light behind the page |
@@ -90,10 +122,8 @@ It writes its suggestions to `candidates.txt` for you to review. Nothing is adde
 | `build.mjs`, `wrangler.jsonc` | Hosting on Cloudflare |
 | `PRODUCT.md`, `DESIGN.md` | Who the site is for, and the design rules |
 
-## Credits
+## Licence and credits
 
-Tool names and logos belong to their owners. Star counts and dates come from GitHub. The typeface is [Hanken Grotesk](https://github.com/marcologous/hanken-grotesk).
+The code is under the [MIT licence](LICENSE). It does not cover the tool logos, the flower video (`media/bloom.mp4`, also seen in the screenshots) or the typeface, [Hanken Grotesk](https://github.com/marcologous/hanken-grotesk), which has its own [open licence](fonts/OFL.txt).
 
-## Licence
-
-The code is under the [MIT licence](LICENSE). It does not cover the tool logos, the flower video (`media/bloom.mp4`, also seen in the screenshots) or the typeface, which has its own [open licence](fonts/OFL.txt).
+Tool names and logos belong to their owners. Star counts and dates come from GitHub.
