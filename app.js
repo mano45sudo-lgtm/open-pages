@@ -147,7 +147,7 @@ function detail(t) {
     ["Started", new Date(t.created).getUTCFullYear()],
   ].filter(([, v]) => v);
   return `<article class="detail">${logo(t)}<h1>${esc(t.name)}</h1><p class="about">${esc(t.about)}</p>
-      <p class="actions">${t.site ? `<a class="button solid" href="${esc(t.site)}">Visit website${arrow}</a>` : ""}<a class="button${t.site ? "" : " solid"}" href="${esc(github)}">${githubMark}View on GitHub</a></p>
+      <p class="actions">${t.site ? `<a class="cta" href="${esc(t.site)}"><span>Visit website</span>${arrow}</a>` : ""}<a class="cta${t.site ? " second" : ""}" href="${esc(github)}"><span>View on GitHub</span>${githubMark}</a></p>
       <dl>${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl></article>
     <section aria-labelledby="similar"><h2 id="similar">More in <a href="?c=${slug(t.category)}">${esc(t.category)}</a></h2><ul class="tools">${similar.map((s) => row(s)).join("")}</ul></section>`;
 }
