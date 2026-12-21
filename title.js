@@ -1,70 +1,83 @@
-// The "Top 10 this month" title. The words are ordinary text; this canvas lies over them and covers
-// some of it with fine dots in the colour of the page, so that the last word dissolves.
-// They form once, from the left, when they are first seen. After that nothing is drawn again.
-// Usage: <h2 class="topten">words<canvas></canvas></h2>, then window.drawTitle().
+// The titles. The words are ordinary text; a canvas lies over them and covers some of it with fine dots
+// in the colour of the page. One wave of dots travels through every title from left to right: the letters
+// thin out little by little, then close up again behind it. Sizes and speed are measured in letter heights,
+// so it looks and moves the same in all of them.
+// Usage: <h1 class="wave">words<canvas></canvas></h1>, then window.drawTitles().
 (() => {
-  const still = matchMedia("(prefers-reduced-motion: reduce)"), FORM = 1500, LAST = 0.64; // where the last word starts, across the title
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  const SPEED = 1.3, EVERY = 10.5, THIN = 3.4, CLOSE = 1.4, LEAST = 0.38; // letter heights a second, then letter heights, then ink left at the thinnest
   let bayer = [[0]];
   for (let n = 1; n < 8; n *= 2) bayer = Array.from({ length: n * 2 }, (_, y) => Array.from({ length: n * 2 }, (_, x) => 4 * bayer[y % n][x % n] + [[0, 2], [3, 1]][+(y >= n)][+(x >= n)]));
-  const small = document.createElement("canvas"), sctx = small.getContext("2d");
-  let canvas, ctx, image, cell, visible = false, born = 0, frame = 0, last = 0;
+  const items = new Map(), visible = new Set();
+  let scrolling = false, timer = 0, rest = 0;
 
-  function fit() {
-    if (!canvas?.isConnected) return;
-    const dpr = Math.min(devicePixelRatio || 1, 2), box = canvas.getBoundingClientRect();
+  function fit(canvas) {
+    const s = items.get(canvas), dpr = Math.min(devicePixelRatio || 1, 2), box = canvas.getBoundingClientRect();
+    if (!s || !box.width || !box.height) return;
     canvas.width = Math.round(box.width * dpr);
     canvas.height = Math.round(box.height * dpr);
-    if (!canvas.width || !canvas.height) return;
-    cell = Math.max(1, Math.round(1.5 * dpr)); // whole device pixels keep the dots sharp
-    small.width = Math.ceil(canvas.width / cell);
-    small.height = Math.ceil(canvas.height / cell);
-    image = sctx.createImageData(small.width, small.height);
+    s.cell = Math.max(1, Math.round(1.5 * dpr)); // whole device pixels keep the dots sharp
+    s.small.width = Math.ceil(canvas.width / s.cell);
+    s.small.height = Math.ceil(canvas.height / s.cell);
+    s.size = (parseFloat(getComputedStyle(canvas.parentNode).fontSize) * dpr) / s.cell; // a letter height, in dots
+    s.image = s.sctx.createImageData(s.small.width, s.small.height);
     const ground = getComputedStyle(document.body).backgroundColor.match(/[\d.]+/g).slice(0, 3).map(Number);
-    for (let i = 0; i < image.data.length; i += 4) image.data.set(ground, i);
-    draw(performance.now());
+    for (let i = 0; i < s.image.data.length; i += 4) s.image.data.set(ground, i);
+    draw(canvas, performance.now());
   }
 
-  function draw(now) {
-    if (!image) return;
-    const { width: cols, height: rows } = small, age = born ? now - born : 0;
-    const front = still.matches ? 9 : 1.6 * (1 - (1 - Math.min(1, age / FORM)) ** 3); // how far the words have formed
-    for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
-      const at = x / cols, threshold = (bayer[y % 8][x % 8] + 0.5) / 64;
-      const ink = Math.min((front - at) / 0.4, at < LAST ? 1.1 : 1 - 1.85 * (at - LAST)); // only the last word thins out
-      image.data[(y * cols + x) * 4 + 3] = 255 * Math.min(1, Math.max(0, (threshold - ink) * 64));
+  // How much ink is left at a distance behind the front of the wave.
+  function inkAt(behind) {
+    if (behind < CLOSE) { const k = behind / CLOSE; return 1.02 - (1.02 - LEAST) * k * k * (3 - 2 * k); }
+    return behind < CLOSE + THIN ? LEAST + ((1.02 - LEAST) * (behind - CLOSE)) / THIN : 1.02;
+  }
+
+  function draw(canvas, now) {
+    const s = items.get(canvas);
+    if (!s?.image) return;
+    const { width: cols, height: rows } = s.small, data = s.image.data;
+    // Standing still, the last letters are the thin ones.
+    const front = still.matches ? cols / s.size + CLOSE : (now / 1000) * SPEED;
+    for (let x = 0; x < cols; x++) {
+      const gap = front - x / s.size, ink = inkAt(still.matches ? gap : ((gap % EVERY) + EVERY) % EVERY);
+      for (let y = 0; y < rows; y++) data[(y * cols + x) * 4 + 3] = 255 * Math.min(1, Math.max(0, ((bayer[y % 8][x % 8] + 0.5) / 64 - ink) * 24));
     }
-    sctx.putImageData(image, 0, 0);
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    ctx.imageSmoothingEnabled = false;
-    ctx.drawImage(small, 0, 0, cols * cell, rows * cell);
+    s.sctx.putImageData(s.image, 0, 0);
+    s.ctx.clearRect(0, 0, canvas.width, canvas.height);
+    s.ctx.imageSmoothingEnabled = false;
+    s.ctx.drawImage(s.small, 0, 0, cols * s.cell, rows * s.cell);
   }
-  function tick(now) {
-    frame = 0;
-    if (now - last > 30) { last = now; draw(now); }
-    if (!still.matches && now - born <= FORM + 60) wake();
+
+  // Twenty frames a second, only for titles on screen, and none while the page is being scrolled.
+  function run() {
+    clearTimeout(timer);
+    if (visible.size && !scrolling && !still.matches) timer = setTimeout(() => requestAnimationFrame((now) => { for (const c of visible) draw(c, now); run(); }), 34);
   }
-  // Runs only until the words have formed.
-  function wake() { if (!frame && visible && canvas.isConnected) frame = requestAnimationFrame(tick); }
+  addEventListener("scroll", () => {
+    scrolling = true;
+    clearTimeout(timer);
+    clearTimeout(rest);
+    rest = setTimeout(() => { scrolling = false; run(); }, 160);
+  }, { passive: true });
 
-  const watcher = new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
-    if (visible) born ||= performance.now();
-    wake();
-  }, { threshold: 0.6 });
-  const resized = new ResizeObserver(fit);
+  const watcher = new IntersectionObserver((entries) => {
+    for (const { target, isIntersecting } of entries) isIntersecting && items.has(target) ? visible.add(target) : visible.delete(target);
+    run();
+  });
+  const resized = new ResizeObserver((entries) => { for (const { target } of entries) fit(target); });
 
-  window.drawTitle = () => {
-    const found = document.querySelector(".topten canvas");
-    if (!found || found === canvas) return;
-    watcher.disconnect();
-    resized.disconnect();
-    canvas = found;
-    ctx = canvas.getContext("2d");
-    born = 0;
-    watcher.observe(canvas);
-    resized.observe(canvas);
+  window.drawTitles = () => {
+    for (const c of items.keys()) if (!c.isConnected) { watcher.unobserve(c); resized.unobserve(c); visible.delete(c); items.delete(c); }
+    for (const c of document.querySelectorAll(".wave canvas")) {
+      if (items.has(c)) continue;
+      const small = document.createElement("canvas");
+      items.set(c, { ctx: c.getContext("2d"), small, sctx: small.getContext("2d") });
+      watcher.observe(c);
+      resized.observe(c);
+    }
   };
-  still.addEventListener("change", () => { last = 0; wake(); });
-  new MutationObserver(fit).observe(document.documentElement, { attributeFilter: ["data-theme"] });
-  window.drawTitle();
+  const refit = () => { for (const c of items.keys()) fit(c); run(); };
+  still.addEventListener("change", refit);
+  new MutationObserver(refit).observe(document.documentElement, { attributeFilter: ["data-theme"] });
+  window.drawTitles();
 })();

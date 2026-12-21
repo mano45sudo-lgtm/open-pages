@@ -46,7 +46,9 @@ const menu = (id, label, value, options) => `<div class="pick"><span id="${id}-l
   <button id="${id}" type="button" role="combobox" value="${esc(value)}" aria-haspopup="listbox" aria-expanded="false" aria-controls="${id}-list" aria-labelledby="${id}-label"><span>${esc(options.find(([v]) => v === value)[1])}</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></button>
   <ul id="${id}-list" role="listbox" aria-labelledby="${id}-label" hidden>${options.map(([v, name], i) => `<li id="${id}-${i}" role="option" data-value="${esc(v)}" aria-selected="${v === value}">${esc(name)}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg></li>`).join("")}</ul></div>`;
 const sortMenu = (sort) => menu("sort", "Sort by", sort, [["stars", "Most stars"], ["new", "Newest"], ["name", "Name"]]);
-const heading = (title, note, extra = "") => `<div class="heading"><div><h1>${esc(title)}</h1>${note ? `<p>${esc(note)}</p>` : ""}</div>${extra && `<div class="menus">${extra}</div>`}</div>`;
+// Every title is the same size and shares one moving wave of dots (title.js).
+const dots = '<canvas aria-hidden="true"></canvas>';
+const heading = (title, note, extra = "") => `<div class="heading"><div><h1 class="wave">${esc(title)}${dots}</h1>${note ? `<p>${esc(note)}</p>` : ""}</div>${extra && `<div class="menus">${extra}</div>`}</div>`;
 
 /* ---------- pages ---------- */
 
@@ -69,13 +71,13 @@ const questions = [
 ];
 
 function home() {
-  return `<section aria-labelledby="top"><h2 id="top" class="topten">Top 10 this month<canvas aria-hidden="true"></canvas></h2>
+  return `<section aria-labelledby="top"><h2 id="top" class="wave">Top 10 this month${dots}</h2>
       <p class="note">The tools listed here that gained the most GitHub stars in the last month.</p>
       <ul class="tools">${topTen.map((t) => row(t, true)).join("")}</ul></section>
     <section aria-labelledby="browse"><h2 id="browse" class="sr">Browse</h2>
       <ul class="doors">${groups.map((g) => `<li><a href="?g=${slug(g.name)}"><canvas data-shape="${doors[g.name][0]}" data-cells="90" aria-hidden="true"></canvas>
         <span><strong>${esc(g.name)}</strong><span>${esc(doors[g.name][1])}</span></span></a></li>`).join("")}</ul></section>
-    <section class="faq" aria-labelledby="faq"><h2 id="faq">FAQ</h2>
+    <section class="faq" aria-labelledby="faq"><h2 id="faq" class="wave">FAQ${dots}</h2>
       <div>${questions.map(([q, a]) => `<details name="faq"><summary>${q}</summary><p>${a}</p></details>`).join("")}</div></section>`;
 }
 
@@ -146,7 +148,7 @@ function detail(t) {
     ["Last updated", fullDate.format(new Date(t.pushed))],
     ["Started", new Date(t.created).getUTCFullYear()],
   ].filter(([, v]) => v);
-  return `<article class="detail">${logo(t)}<h1>${esc(t.name)}</h1><p class="about">${esc(t.about)}</p>
+  return `<article class="detail">${logo(t)}<h1 class="wave">${esc(t.name)}${dots}</h1><p class="about">${esc(t.about)}</p>
       <p class="actions">${t.site ? `<a class="cta" href="${esc(t.site)}"><span>Visit website</span>${arrow}</a>` : ""}<a class="cta${t.site ? " second" : ""}" href="${esc(github)}"><span>View on GitHub</span>${githubMark}</a></p>
       <dl>${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl></article>
     <section aria-labelledby="similar"><h2 id="similar">More in <a href="?c=${slug(t.category)}">${esc(t.category)}</a></h2><ul class="tools">${similar.map((s) => row(s)).join("")}</ul></section>`;
@@ -196,7 +198,7 @@ function render() {
   }
   page.innerHTML = html;
   window.dither?.(); // dither.js and title.js load last and draw the first page themselves
-  window.drawTitle?.();
+  window.drawTitles?.();
   loadAhead();
   const letters = page.querySelector(".abc"), chosen = letters?.querySelector("[aria-current]");
   if (chosen) letters.scrollLeft = chosen.offsetLeft - letters.offsetLeft - letters.clientWidth / 2 + chosen.offsetWidth / 2; // on phones the row scrolls sideways
