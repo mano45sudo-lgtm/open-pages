@@ -30,13 +30,9 @@ nav a:hover, nav a[aria-current] { color: var(--ink); text-decoration: none; }
 
 .title { display: none; margin-bottom: 1.5rem; font-size: 2.5rem; line-height: 1.1; font-weight: 600; letter-spacing: -.035em; text-wrap: balance; }
 .home .title { display: block; }
-.home .intro { --field: #201d18; --line: #3d382f; --soft: #b5afa3; --ink: #fff; --bg: #14120e; --star: #f0b429; position: relative; display: grid; align-content: center; justify-items: center; height: 29rem; padding: 0 1.5rem 3rem; overflow: hidden; border-radius: 20px; background: #0b0a08; color: var(--ink); text-align: center; }
-.home #q { border-color: var(--line); }
-.home #q:hover, .home #q:focus { border-color: var(--soft); }
-.home form { width: 100%; }
-.home .intro > :not(canvas) { position: relative; }
+.home .intro { position: relative; padding: 6rem 0 4rem; }
 canvas { display: block; image-rendering: pixelated; }
-.intro canvas { display: none; position: absolute; inset: 0 auto auto 0; color: var(--star); }
+.intro canvas { display: none; position: absolute; right: 0; top: 50%; width: 330px; height: 330px; margin-top: -165px; color: var(--star); }
 .home .intro canvas { display: block; }
 form { position: relative; max-width: 36rem; }
 form svg { position: absolute; left: 1rem; top: .9rem; width: 1.25rem; fill: none; stroke: var(--soft); stroke-width: 1.6; stroke-linecap: round; pointer-events: none; }
@@ -46,7 +42,7 @@ form svg { position: absolute; left: 1rem; top: .9rem; width: 1.25rem; fill: non
 #q:focus { outline: 0; border-color: var(--ink); background: var(--bg); }
 
 main { min-height: 60vh; padding: 3rem 0 5rem; }
-.home main { padding-top: 4rem; }
+.home main { padding-top: 5rem; }
 section + section, .detail + section { margin-top: 5rem; }
 h2, main h1 { font-size: 1.375rem; line-height: 1.25; font-weight: 600; letter-spacing: -.02em; }
 .note, .heading p { margin-top: .25rem; color: var(--soft); }
@@ -107,13 +103,14 @@ footer { padding: 1.5rem 0 3rem; border-top: 1px solid var(--line); color: var(-
 
 @media (max-width: 760px) {
   body { padding: 0 1.25rem; }
-  .home .intro { height: 25rem; padding: 0 1rem 2rem; }
+  .home .intro { padding: 1rem 0 0; }
+  .intro canvas { position: static; width: 220px; height: 220px; margin: 0 0 1rem -1rem; }
   .doors { grid-template-columns: 1fr; gap: .5rem; }
   .doors a { display: flex; align-items: center; gap: 1.25rem; margin: 0 -.75rem; padding: .75rem; text-align: left; }
   .doors canvas { flex: none; width: 90px; height: 90px; margin: 0; }
   .title { font-size: 2rem; }
   main { padding-top: 2rem; }
-  .home main { padding-top: 3rem; }
+  .home main { padding-top: 3.5rem; }
   .tools { grid-template-columns: minmax(0, 1fr); }
   .ranked { grid-auto-flow: row; grid-template-rows: none; }
   .tool { gap: .75rem; }
