@@ -63,7 +63,6 @@ const questions = [
   ["What is the Underrated page?", "Good tools that fewer people know about. Everything on <a href=\"?view=underrated\">Underrated</a> has under 10,000 stars and was updated in the 90 days before our last check."],
   ["Can I replace an app I use?", "Yes. Open <a href=\"?view=alternatives\">Alternatives</a> and pick the app, such as Notion or Figma, or type its name in the search box."],
   ["Do I need an account?", "No. Open Pages is free and there is nothing to sign up for. Every tool links straight to its own website or GitHub page."],
-  ["Can I sponsor Open Pages?", "Not yet, but sponsorship is coming soon. The details will be here when it opens."],
 ];
 
 function home() {
