@@ -72,6 +72,8 @@ dyad-sh/dyad|Dyad|Build apps by chatting, on your own computer.|Lovable, v0, Bol
 The-PR-Agent/pr-agent|PR-Agent|Reviews pull requests with AI.|CodeRabbit
 paperclipai/paperclip|Paperclip|Manage a team of AI agents like a company.|
 magnitudedev/magnitude|Magnitude|Coding agent focused on open models.|
+generalaction/emdash|Emdash Classic|Runs several coding agents side by side in one app.|
+asheshgoplani/agent-deck|Agent Deck|Manages all your AI coding sessions from one screen.|
 
 [Token and context savers] token tokens optimization optimisation optimize cost cheaper context engineering prompt
 rtk-ai/rtk|RTK|Trims command output before it reaches the model.|
@@ -84,6 +86,8 @@ repowise-dev/repowise|Repowise|Codebase index so agents open fewer files.|
 microsoft/TokenEconomizer|TokenEconomizer|Learns from past runs to control coding agent costs.|
 Javis603/token-monitor|Token Monitor|Desktop app that tracks tokens, costs and limits across devices.|
 ayghri/i-have-adhd|I Have ADHD|Makes coding agents put the answer first.|
+xiufengsun/TokenTracker|TokenTracker|Shows what your AI coding tools use and cost.|
+MinishLab/semble|Semble|Finds the right code for agents with far fewer tokens.|
 
 [MCP servers and tools] mcp model context protocol server claude
 upstash/context7|Context7|Gives agents current docs for the libraries you use.|
@@ -106,6 +110,8 @@ googleapis/mcp-toolbox|MCP Toolbox|Safely connects AI agents to your databases.|
 apify/apify-mcp-server|Apify MCP|Gives agents thousands of ready web scrapers.|
 HKUDS/CLI-Anything|CLI-Anything|Turns desktop software into commands agents can use.|
 iOfficeAI/OfficeCLI|OfficeCLI|Lets agents create and edit Word, Excel and PowerPoint files.|
+homeassistant-ai/ha-mcp|Home Assistant MCP|Lets AI control and automate your smart home.|
+taylorwilsdon/google_workspace_mcp|Google Workspace MCP|Lets AI use your Gmail, Calendar, Docs and Drive.|
 
 [Memory and knowledge] rag memory context embeddings documents
 thedotmack/claude-mem|claude-mem|Records what agents did and brings it back in later sessions.|
@@ -134,6 +140,7 @@ PaddlePaddle/PaddleOCR|PaddleOCR|Reads text from images and PDFs in many languag
 opendataloader-project/opendataloader-pdf|OpenDataLoader PDF|Pulls clean, ordered data out of PDFs.|
 AsyncFuncAI/deepwiki-open|DeepWiki Open|Writes a wiki for any code repository.|
 ahmedkhaleel2004/gitdiagram|GitDiagram|Draws a diagram of any GitHub project.|
+doobidoo/mcp-memory-service|MCP Memory Service|Gives AI assistants a memory that lasts between chats.|
 
 [Design with AI] design ui ux skill figma claude frontend
 pbakaus/impeccable|Impeccable|Design vocabulary and checks for coding agents.|
@@ -185,6 +192,7 @@ bytedance/deer-flow|DeerFlow|Agent that researches and builds over long tasks.|
 simstudioai/sim|Sim|Build AI agent workflows on a visual canvas.|Zapier
 HKUDS/nanobot|nanobot|A very small personal AI agent.|
 assafelovic/gpt-researcher|GPT Researcher|Researches a topic online and writes a report.|
+logancyang/obsidian-copilot|Copilot for Obsidian|Brings AI chat and agents into your Obsidian notes.|
 
 [Agent safety and sandboxes] security sandbox guardrails prompt injection
 NVIDIA/SkillSpector|SkillSpector|Scans agent skills for malicious or risky content.|
@@ -196,6 +204,8 @@ PrismorSec/prismor|Prismor|Watch, approve or block risky agent actions.|
 usestrix/strix|Strix|AI that tests your app for security holes.|
 KeygraphHQ/shannon|Shannon|AI security tester for web apps and APIs.|
 TecharoHQ/anubis|Anubis|Protects websites from aggressive AI crawlers.|Cloudflare Turnstile
+superradcompany/microsandbox|microsandbox|Runs untrusted code in a sealed-off virtual machine.|
+stacklok/toolhive|ToolHive|Runs and manages MCP servers in safe containers.|
 
 [LLM testing and gateways] evals evaluation observability prompt router proxy
 promptfoo/promptfoo|promptfoo|Tests your prompts and AI apps for mistakes and attacks.|
@@ -330,6 +340,9 @@ sharkdp/hyperfine|hyperfine|Measures how fast commands run.|
 asciinema/asciinema|asciinema|Records and shares terminal sessions.|
 pranshuparmar/witr|witr|Explains why a program is running.|
 schollz/croc|croc|Sends files between two computers securely.|
+htop-dev/htop|htop|Shows what is running on your computer.|
+ducaale/xh|xh|Sends web requests with short, friendly commands.|
+svenstaro/miniserve|miniserve|Shares a folder in the browser with one command.|
 
 [Package and version managers] install packages npm python node
 jdx/mise|mise|Manages language versions, env vars and tasks.|
@@ -363,6 +376,7 @@ cli/cli|GitHub CLI|Use GitHub from the terminal.|
 desktop/desktop|GitHub Desktop|Use Git without the command line.|GitKraken, Tower
 gitui-org/gitui|GitUI|Fast terminal app for Git.|
 dandavison/delta|delta|Makes Git changes easier to read.|
+gitify-app/gitify|Gitify|Puts your GitHub notifications in the menu bar.|
 
 [API and testing]
 hoppscotch/hoppscotch|Hoppscotch|Test REST, GraphQL and WebSocket APIs from the browser.|Postman
@@ -381,6 +395,8 @@ mobile-dev-inc/Maestro|Maestro|Simple tests for phone and web apps.|
 mitmproxy/mitmproxy|mitmproxy|See and change your app's web traffic.|Charles Proxy, Fiddler
 GoogleChrome/lighthouse|Lighthouse|Checks a website's speed and quality.|
 floci-io/floci|Floci|Fake AWS on your computer for testing.|LocalStack
+flawiddsouza/Restfox|Restfox|Simple API testing app that works offline.|Postman
+ChangemakerStudios/Papercut-SMTP|Papercut SMTP|Catches the test emails your app sends so you can check them.|
 
 [Database apps]
 duckdb/duckdb|DuckDB|Analytical SQL database that runs inside your process.|
@@ -396,6 +412,8 @@ qishibo/AnotherRedisDesktopManager|Another Redis Desktop Manager|Desktop app for
 drawdb-io/drawdb|drawDB|Draw your database design in the browser.|dbdiagram.io
 chartdb/chartdb|ChartDB|See your database as a diagram.|dbdiagram.io
 teableio/teable|Teable|Spreadsheet built on a real database.|Airtable
+HeidiSQL/HeidiSQL|HeidiSQL|Light app for MySQL, PostgreSQL, SQL Server and SQLite.|TablePlus, DataGrip
+pawelsalawa/letos|Letos|Opens and edits SQLite databases. Formerly SQLiteStudio.|TablePlus
 
 [Backends and logins]
 supabase/supabase|Supabase|Postgres with auth, storage, realtime and generated APIs.|Firebase
@@ -433,6 +451,8 @@ cloudflare/cloudflared|cloudflared|Connects local servers to Cloudflare safely.|
 coder/coder|Coder|Cloud workspaces on your own servers.|GitHub Codespaces
 dockur/windows|Windows in Docker|Runs Windows inside a container.|
 community-scripts/ProxmoxVE|Proxmox VE Helper-Scripts|One-command installs for Proxmox servers.|
+podman-desktop/podman-desktop|Podman Desktop|Manages containers and Kubernetes from a desktop app.|Docker Desktop
+xpf0000/FlyEnv|FlyEnv|Sets up a web development environment on your computer.|
 
 [Monitoring]
 grafana/grafana|Grafana|Dashboards for metrics, logs and traces.|Datadog
@@ -463,6 +483,7 @@ crowdsecurity/crowdsec|CrowdSec|Blocks attackers using shared community data.|
 lissy93/web-check|Web Check|Shows useful facts about any website.|
 MobSF/Mobile-Security-Framework-MobSF|MobSF|Security tests for phone apps.|
 WerWolv/ImHex|ImHex|Looks inside raw files byte by byte.|
+zizmorcore/zizmor|zizmor|Finds security problems in GitHub Actions.|
 
 [Data and analytics] notebook jupyter python data labelling
 jupyterlab/jupyterlab|JupyterLab|Interactive notebooks for data and code.|
@@ -524,6 +545,10 @@ kovidgoyal/calibre|calibre|Manage, convert and read ebooks.|
 Automattic/harper|Harper|Private grammar checker.|Grammarly
 LibreTranslate/LibreTranslate|LibreTranslate|Translate text on your own server.|Google Translate
 slidevjs/slidev|Slidev|Make slides from Markdown.|PowerPoint
+thewh1teagle/vibe|Vibe|Turns audio and video into text on your own computer.|Otter.ai
+cyanfish/naps2|NAPS2|Scans paper documents to PDF.|
+torakiki/pdfsam|PDFsam|Splits, merges and rotates PDF files.|Adobe Acrobat, Smallpdf
+pbek/QOwnNotes|QOwnNotes|Keeps notes as plain text files, with Nextcloud support.|Evernote
 
 [Photos, video and music] media player streaming screen recorder editor
 jub0t/Concat|Concat|Simple video editor that agents can also use.|CapCut
@@ -547,6 +572,12 @@ yt-dlp/yt-dlp|yt-dlp|Saves video and audio from many websites.|
 CapSoftware/Cap|Cap|Record your screen and share a link.|Loom
 alyssaxuu/screenity|Screenity|Screen recorder for Chrome.|Loom
 webadderallorg/Recordly|Recordly|Makes polished demo videos from your screen.|Screen Studio
+getopenscreen/openscreen|OpenScreen|Records your screen and turns it into a polished demo.|Screen Studio
+OpenShot/openshot-qt|OpenShot|Simple video editor for Windows, Mac and Linux.|Adobe Premiere Pro, CapCut
+tmoroney/auto-subs|AutoSubs|Makes subtitles on your own computer for your video editor.|
+WyattBlue/auto-editor|Auto-Editor|Cuts the silent parts out of videos automatically.|
+duongductrong/Snapzy|Snapzy|Takes screenshots and screen recordings on a Mac.|Snagit
+julyx10/lap|Lap|Browses and organises big photo collections offline.|Google Photos
 
 [Create and design] design drawing 3d art graphics
 penpot/penpot|Penpot|Design and prototyping in the browser.|Figma
@@ -561,6 +592,8 @@ audacity/audacity|Audacity|Record and edit sound.|Adobe Audition
 musescore/MuseScore|MuseScore Studio|Write and play sheet music.|Sibelius
 3b1b/manim|Manim|Animations that explain maths.|
 ImageMagick/ImageMagick|ImageMagick|Edits images from the command line.|
+JannisX11/blockbench|Blockbench|Makes simple, blocky 3D models.|
+pencil2d/pencil|Pencil2D|Makes hand-drawn 2D animations.|
 
 [Files and backup] cloud storage sync download convert
 FortoGraphy/prism-download-manager|Prism Download Manager|Fast downloads with browser support.|Internet Download Manager
@@ -580,6 +613,7 @@ files-community/Files|Files|Modern file manager for Windows.|
 qbittorrent/qBittorrent|qBittorrent|Torrent downloader without ads.|
 agalwood/Motrix|Motrix|Clean, full-featured download manager.|Internet Download Manager
 GopeedLab/gopeed|Gopeed|Fast download manager for every device.|Internet Download Manager
+mtkennerly/ludusavi|Ludusavi|Backs up your PC game saves.|
 
 [Teams and business] chat crm project management support marketing
 makeplane/plane|Plane|Issues, sprints and roadmaps.|Jira, Linear
@@ -615,6 +649,8 @@ mealie-recipes/mealie|Mealie|Recipe book and meal planner.|Paprika
 monicahq/monica|Monica|Remember details about friends and family.|
 reactive-resume/reactive-resume|Reactive Resume|Build a good-looking CV for free.|
 srbhr/Resume-Matcher|Resume Matcher|Fits your CV to a job advert.|
+go-vikunja/vikunja|Vikunja|To-do app you can host yourself, with lists and boards.|Todoist, Trello
+simonoppowa/OpenNutriTracker|OpenNutriTracker|Tracks calories and nutrition on your phone.|
 
 [Home and server] self-hosted homelab smart home dashboard
 home-assistant/core|Home Assistant|Controls all your smart home devices.|SmartThings, Google Home
@@ -648,6 +684,8 @@ rustdesk/rustdesk|RustDesk|Control another computer remotely.|TeamViewer, AnyDes
 GyulyVGC/sniffnet|Sniffnet|Shows what your computer sends and receives.|
 brave/brave-browser|Brave|Browser that blocks ads and trackers.|Google Chrome
 zen-browser/desktop|Zen Browser|Calm, private browser with side tabs.|Arc, Google Chrome
+Kunzisoft/KeePassDX|KeePassDX|Password manager for Android that keeps everything in one file.|1Password, LastPass
+onionshare/onionshare|OnionShare|Sends files privately over the Tor network.|
 
 [System and desktop] windows mac linux utility clipboard launcher screenshot
 Ray-lea/Argus|Argus|Modern task manager for Windows.|
@@ -676,3 +714,5 @@ utmapp/UTM|UTM|Runs other operating systems on a Mac or iPad.|Parallels, VMware 
 winboat-org/winboat|WinBoat|Runs Windows apps on Linux.|
 winsiderss/systeminformer|System Informer|Shows what is really running on Windows.|
 DevToys-app/DevToys|DevToys|Handy offline tools for developers.|
+CrossPaste/crosspaste-desktop|CrossPaste|Shares your clipboard between your computers.|Paste
+AutoDarkMode/Windows-Auto-Night-Mode|Auto Dark Mode|Switches Windows between light and dark by time of day.|

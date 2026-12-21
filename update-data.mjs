@@ -44,8 +44,8 @@ async function check(batch) {
     if (!t.license) problems.push(`${t.repo}: licence unknown`);
     Object.assign(t, { repo: r.nameWithOwner, stars: r.stargazerCount, pushed: r.pushedAt.slice(0, 10), created: r.createdAt.slice(0, 10) });
     owners[r.nameWithOwner] = { org: r.owner.__typename === "Organization", avatar: r.owner.avatarUrl };
-    // Skip homepages that are forums, package listings or broken; the listing then links to GitHub.
-    if (/^https?:\/\/(?!([^/]*\.)?(reddit|npmjs|prestd)\.com)/.test(r.homepageUrl ?? "") && !brokenSites.test(r.homepageUrl)) t.site = r.homepageUrl.replace(/[?&]utm_.*$/, "");
+    // Skip homepages that are forums, chat invites, package listings or broken; the listing then links to GitHub.
+    if (/^https?:\/\/(?!([^/]*\.)?(reddit|npmjs|prestd|discord)\.(com|gg))/.test(r.homepageUrl ?? "") && !brokenSites.test(r.homepageUrl)) t.site = r.homepageUrl.replace(/[?&]utm_.*$/, "");
   });
 }
 
@@ -89,7 +89,8 @@ async function siteIcon(t) {
   for (const l of links.sort((a, b) => score(b) - score(a)).slice(0, 3)) if (await save(t, new URL(l.href.replace(/&amp;/g, "&"), res.url)).catch(() => false)) return true;
   return false;
 }
-const queue = tools.filter((t) => owners[t.repo]);
+const blank = /^openinterpreter\/openinterpreter$/; // its icon is an empty white square
+const queue = tools.filter((t) => owners[t.repo] && !blank.test(t.repo));
 await Promise.all(Array.from({ length: 40 }, async () => {
   for (let t; (t = queue.shift()); ) {
     const key = t.repo.replace("/", "--"), { org, avatar } = owners[t.repo];

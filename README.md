@@ -4,10 +4,10 @@
 
 **Find a good open source tool.**
 
-596 useful tools, sorted by category and explained in plain words, for developers and everyone else.
+636 useful tools, sorted by category and explained in plain words, for developers and everyone else.
 
 [![Live site](https://img.shields.io/badge/live-open--pages-e8a200?style=flat-square)](https://open-pages.lockdd.workers.dev)
-[![Tools: 596](https://img.shields.io/badge/tools-596-111111?style=flat-square)](catalog.txt)
+[![Tools: 636](https://img.shields.io/badge/tools-636-111111?style=flat-square)](catalog.txt)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-111111?style=flat-square)](LICENSE)
 [![Hosted on Cloudflare](https://img.shields.io/badge/hosted_on-Cloudflare-f38020?style=flat-square&logo=cloudflare&logoColor=white)](#deployment)
 [![Dependencies: none](https://img.shields.io/badge/dependencies-none-111111?style=flat-square)](#getting-started)
@@ -40,7 +40,7 @@
 | Feature | What you get |
 | --- | --- |
 | **Top 10 this month** | The listed tools that gained the most GitHub stars in the last month |
-| **Three groups** | AI tools (222), developer tools (212) and everyday apps (162), in 37 categories |
+| **Three groups** | AI tools (232), developer tools (223) and everyday apps (181), in 37 categories |
 | **Alternatives** | Pick a product such as Notion or Figma and see what can replace it. 197 products so far |
 | **Underrated** | Tools with under 10,000 stars that are really used, liked and looked after, grouped by what you want to do |
 | **Search** | By name, task or product. Press <kbd>/</kbd> to jump to it |
@@ -119,7 +119,7 @@ The first command copies only the files visitors need into `dist/`; the second p
 | `hero.js` | The flower on the front page |
 | `backdrop.js` | The slowly drifting dithered light behind the page |
 | `dither.js` | The dithered robot, prompt and mug |
-| `count.js` | The dotted number in the Top 10 title |
+| `title.js` | The fine dots that drift through the Top 10 title |
 | `serve.mjs` | The local preview server |
 | `build.mjs`, `wrangler.jsonc` | Hosting on Cloudflare |
 | `PRODUCT.md`, `DESIGN.md` | Who the site is for, and the design rules |

@@ -28,10 +28,10 @@ const githubMark = `<svg class="mark" viewBox="0 0 16 16" aria-hidden="true"><pa
 const letter = (t) => `<span class="logo letter" aria-hidden="true">${esc(t.name.match(/[a-z0-9]/i)?.[0].toUpperCase() ?? "?")}</span>`;
 const logo = (t) => (t.logo ? `<span class="logo"><img src="logos/${esc(encodeURIComponent(t.logo))}" alt="" loading="lazy" decoding="async" data-repo="${esc(t.repo)}"></span>` : letter(t));
 
-const row = (t, rank, proof) => `<li><a class="tool" href="?tool=${esc(t.repo)}">
-  ${rank ? `<span class="rank">${rank}</span>` : ""}${logo(t)}
+const row = (t, month, proof) => `<li><a class="tool" href="?tool=${esc(t.repo)}">
+  ${logo(t)}
   <span class="what"><strong>${esc(t.name)}</strong><span>${esc(t.about)}</span>${proof ? `<span class="proof">${compact.format(t.proof.month)} downloads a month</span>` : ""}</span>
-  <span class="stars">${starIcon}<span class="sr">Stars: </span>${compact.format(t.stars)}${rank ? `<small>+${compact.format(t.month)}<span class="sr"> this month</span></small>` : ""}</span>
+  <span class="stars">${starIcon}<span class="sr">Stars: </span>${compact.format(t.stars)}${month ? `<small>+${compact.format(t.month)}<span class="sr"> this month</span></small>` : ""}</span>
 </a></li>`;
 
 let shownRows = 60, listed = [];
@@ -62,16 +62,16 @@ const categoryMenu = (group, current) => menu("category", "Show", current ? `?c=
 const questions = [
   ["What is Open Pages?", `A place to find good open source tools without digging through GitHub. It lists ${tools.length} of them, each explained in one plain sentence, for developers and everyone else.`],
   ["How do tools get on Open Pages?", "They are picked by hand. A tool has to be something you can open, run or plug in to get a job done, so frameworks and code libraries are left out."],
-  ["How is the top 10 decided?", "By the number of GitHub stars each listed tool gained in the last month. Nobody chooses the order."],
+  ["How is the top 10 decided?", "They are the ten tools on this site that gained the most GitHub stars in the last month. Nobody picks them by hand, and they are not a ranking."],
   ["What is the Underrated page?", "Good tools that fewer people know about. To be on <a href=\"?view=underrated\">Underrated</a>, a tool needs under 10,000 stars and has to pass three checks: people download it every month, at least 10 people have helped build it, and it is kept up to date with most reported issues closed."],
   ["Can I replace an app I use?", "Yes. Open <a href=\"?view=alternatives\">Alternatives</a> and pick the app, such as Notion or Figma, or type its name in the search box."],
   ["Do I need an account?", "No. Open Pages is free and there is nothing to sign up for. Every tool links straight to its own website or GitHub page."],
 ];
 
 function home() {
-  return `<section aria-labelledby="top"><h2 id="top"><span class="sr">Top 10 this month</span><span class="topten" aria-hidden="true"><span>Top</span><canvas id="count"></canvas><span>this month</span></span></h2>
+  return `<section aria-labelledby="top"><h2 id="top" class="topten">Top 10 this month<canvas aria-hidden="true"></canvas></h2>
       <p class="note">The tools listed here that gained the most GitHub stars in the last month.</p>
-      <ol class="tools ranked">${topTen.map((t, i) => row(t, i + 1)).join("")}</ol></section>
+      <ul class="tools">${topTen.map((t) => row(t, true)).join("")}</ul></section>
     <section aria-labelledby="browse"><h2 id="browse" class="sr">Browse</h2>
       <ul class="doors">${groups.map((g) => `<li><a href="?g=${slug(g.name)}"><canvas data-shape="${doors[g.name][0]}" data-cells="90" aria-hidden="true"></canvas>
         <span><strong>${esc(g.name)}</strong><span>${esc(doors[g.name][1])}</span></span></a></li>`).join("")}</ul></section>
@@ -101,20 +101,20 @@ const purposes = [
   { name: "AI memory and cost", note: "Help your AI remember things and use less of your limit.", categories: ["Memory and knowledge", "Token and context savers"] },
   { name: "AI safety", note: "Keep AI agents away from your files and passwords.", categories: ["Agent safety and sandboxes"] },
   { name: "Design and video", note: "Make pages, logos, pictures and videos look good.", categories: ["Design with AI", "Ready-made UI and icons", "Image, video and voice", "Photos, video and music", "Create and design"] },
-  { name: "Terminal", note: "Do more by typing commands, and do it faster.", categories: ["Terminal and command line", "Package and version managers", "Git and CI"] },
+  { name: "Terminal", note: "Do more by typing commands, and do it faster.", categories: ["Terminal and command line", "Package and version managers"] },
   { name: "Build and launch", note: "Test an app, put it online and keep it running.", categories: [], rest: "Developer tools" },
   { name: "Data", note: "Look through databases and see what the numbers say.", categories: ["Database apps", "Data and analytics"] },
   { name: "Everyday", note: "Handy apps for home, files and work.", categories: [], rest: "Everyday apps" },
 ];
 const named = new Set(purposes.flatMap((p) => p.categories));
-const purposeOf = (t) => purposes.find((p) => p.categories.includes(t.category) || (!named.has(t.category) && p.rest === groupOf(categories.find((c) => c.name === t.category)).name));
+const purposeOf = (t) => purposes.find((p) => t.repo === "julyx10/lap" ? p.name === "Everyday" : p.categories.includes(t.category) || (!named.has(t.category) && p.rest === groupOf(categories.find((c) => c.name === t.category)).name));
 function underratedPage(chosen) {
   const purpose = purposes.find((p) => slug(p.name) === chosen);
   // The page opens on the strongest tool of each group.
   const items = purpose ? underrated.filter((t) => purposeOf(t) === purpose) : purposes.map((p) => underrated.find((t) => purposeOf(t) === p)).filter(Boolean);
   return heading("Underrated", purpose?.note ?? "Few stars, but well used and well looked after. Start with these, or pick what you need.") +
     tabs("Underrated tools by purpose", [["Start here", "?view=underrated", !purpose], ...purposes.map((p) => [p.name, `?view=underrated&for=${slug(p.name)}`, p === purpose])]) +
-    `<h2 class="sr">${purpose?.name ?? "Start here"}</h2>` + `<ul class="tools">${items.map((t) => row(t, 0, true)).join("")}</ul>`;
+    `<h2 class="sr">${purpose?.name ?? "Start here"}</h2>` + `<ul class="tools">${items.map((t) => row(t, false, true)).join("")}</ul>`;
 }
 
 // Two hundred names at once are too many, so the page opens on the best known and shows one letter at a time.
@@ -195,8 +195,8 @@ function render() {
     else a.removeAttribute("aria-current");
   }
   page.innerHTML = html;
-  window.dither?.(); // dither.js and count.js load last and draw the first page themselves
-  window.drawCount?.();
+  window.dither?.(); // dither.js and title.js load last and draw the first page themselves
+  window.drawTitle?.();
   loadAhead();
   const letters = page.querySelector(".abc"), chosen = letters?.querySelector("[aria-current]");
   if (chosen) letters.scrollLeft = chosen.offsetLeft - letters.offsetLeft - letters.clientWidth / 2 + chosen.offsetWidth / 2; // on phones the row scrolls sideways

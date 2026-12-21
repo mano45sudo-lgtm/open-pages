@@ -96,5 +96,9 @@
   "fosrl/pangolin": "AGPL-3.0, some paid parts",
   "rxhanson/Rectangle": "MIT",
   "M2Team/NanaZip": "MIT",
-  "Anjok07/ultimatevocalremovergui": "MIT"
+  "Anjok07/ultimatevocalremovergui": "MIT",
+  "OpenShot/openshot-qt": "GPL-3.0",
+  "onionshare/onionshare": "GPL-3.0",
+  "pawelsalawa/letos": "GPL-3.0",
+  "cyanfish/naps2": "GPL-2.0"
 }

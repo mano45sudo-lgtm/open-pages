@@ -97,11 +97,12 @@ async function look(t) {
       const c = (await json(`https://crates.io/api/v1/crates/${rs}`))?.crate;
       if (own(c?.repository)) use["crates.io"] = c.recent_downloads / 3;
     })(),
-    ...[lower, `${name}/${name}`.toLowerCase()].map(async (n) => {
-      const i = await json(`https://hub.docker.com/v2/repositories/${n}/`);
-      if (i && (n === lower || own(i.full_description, i.description))) use["Docker Hub"] = Math.max(use["Docker Hub"] ?? 0, (i.pull_count / Math.max(30, days(i.date_registered ?? t.created))) * 30);
-    }),
   ]);
+  // Docker Hub limits how often it may be asked, so it only decides what the others leave open.
+  if (!Object.entries(use).some(([via, n]) => n >= USED[via])) await Promise.all([...new Set([lower, `${name}/${name}`.toLowerCase()])].map(async (n) => {
+    const i = await json(`https://hub.docker.com/v2/repositories/${n}/`);
+    if (i && (n === lower || own(i.full_description, i.description))) use["Docker Hub"] = Math.max(use["Docker Hub"] ?? 0, (i.pull_count / Math.max(30, days(i.date_registered ?? t.created))) * 30);
+  }));
   const issues = d.open.totalCount + d.closed.totalCount;
   return { use, people, solved: issues ? d.closed.totalCount / issues : 0, issues };
 }
