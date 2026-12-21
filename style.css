@@ -16,7 +16,7 @@ h1, h2, h3, p, ul, ol, dl, dd { margin: 0; padding: 0; font-weight: inherit; }
 ul, ol { list-style: none; }
 a { color: inherit; text-decoration: none; }
 a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .25em; }
-button, input, select { font: inherit; color: inherit; }
+button, input { font: inherit; color: inherit; }
 ::selection { background: var(--ink); color: var(--bg); }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
 main:focus { outline: 0; }
@@ -81,8 +81,29 @@ h2, main h1 { font-size: 1.375rem; line-height: 1.25; font-weight: 600; letter-s
 .note, .heading p { margin-top: .25rem; color: var(--soft); }
 .heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1rem; }
 .menus { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; color: var(--soft); }
-select { height: 2.25rem; padding: 0 .5rem; border: 1px solid var(--line); border-radius: 4px; background: var(--bg); color: var(--ink); cursor: pointer; }
-select:hover { border-color: var(--soft); }
+.pick { position: relative; display: flex; align-items: center; gap: .6rem; }
+.pick button { display: flex; align-items: center; justify-content: space-between; gap: .6rem; height: 2.25rem; padding: 0 .6rem 0 .75rem; border: 1px solid var(--line); border-radius: 4px; background: var(--bg); color: var(--ink); cursor: pointer; transition: border-color .15s; }
+.pick button:hover, .pick [aria-expanded=true] { border-color: var(--soft); }
+.pick button:focus-visible { border-radius: 4px; }
+.pick button span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pick svg { flex: none; width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.pick button svg { color: var(--soft); transition: rotate .3s cubic-bezier(.16, 1, .3, 1); }
+.pick [aria-expanded=true] svg { rotate: 180deg; }
+/* The list unrolls from under its button, in front of the blur at the bottom of the window. */
+.pick ul { position: absolute; z-index: 5; top: calc(100% + .4rem); right: 0; min-width: 11rem; max-width: calc(100vw - 2 * var(--side)); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; padding: .3rem; border: 1px solid var(--line); border-radius: 4px; background: var(--bg); color: var(--soft); box-shadow: 0 18px 40px -18px light-dark(#0003, #000c); animation: unroll .28s cubic-bezier(.16, 1, .3, 1); }
+/* The first of two lines up with its button, the last with the edge of the page. */
+.pick:first-child:not(:only-child) ul { right: auto; left: var(--from); }
+@keyframes unroll { from { opacity: 0; clip-path: inset(0 0 60% 0); transform: translateY(-.35rem); } to { clip-path: inset(0 0 0 0); } }
+.pick li { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: .4rem .55rem; border-radius: 2px; white-space: nowrap; cursor: pointer; }
+.pick li.active { background: var(--field); color: var(--ink); }
+.pick li[aria-selected=true] { color: var(--ink); }
+.pick li svg { visibility: hidden; }
+.pick li[aria-selected=true] svg { visibility: visible; }
+
+/* The number is drawn in dots by count.js and stands on the same line as the words. */
+.topten { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: .28em; font-size: clamp(2.5rem, 6.4vw, 4.25rem); line-height: 1; letter-spacing: -.04em; }
+#count { width: 3.1765em; aspect-ratio: 54 / 38; }
+h2:has(.topten) + .note { margin-top: 1rem; }
 
 .tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .25rem 3rem; margin-top: 1.25rem; }
 .ranked { grid-auto-flow: column; grid-template-rows: repeat(5, auto); }
@@ -205,10 +226,12 @@ footer { position: relative; z-index: 5; display: flex; align-items: center; jus
   .ranked { grid-auto-flow: row; grid-template-rows: none; }
   .tool { gap: .75rem; }
   .rank { width: 1rem; }
-  select { height: 2.75rem; }
   .menus { display: grid; grid-template-columns: 3fr 2fr; width: 100%; font-size: .9375rem; }
-  .menus select { display: block; width: 100%; margin-top: .25rem; font-size: 1rem; }
-  .menus label:only-child { grid-column: 1 / -1; }
+  .pick { display: block; min-width: 0; }
+  .pick button { width: 100%; height: 2.75rem; margin-top: .25rem; font-size: 1rem; }
+  .pick li { padding-block: .65rem; font-size: 1rem; }
+  .pick:first-child ul { min-width: 100%; }
+  .pick:only-child { grid-column: 1 / -1; }
   header nav a { padding: .6rem 0; }
   .products { grid-template-columns: minmax(0, 1fr); }
   .abc { flex-wrap: nowrap; margin-inline: -1.25rem; padding-inline: .65rem; overflow-x: auto; scrollbar-width: none; }

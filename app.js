@@ -41,8 +41,11 @@ function list(items) {
   return `<ul class="tools">${items.slice(0, shownRows).map((t) => row(t)).join("")}</ul>
     ${more > 0 ? `<button class="button" type="button" id="more">Show ${Math.min(more, 60)} more</button>` : ""}`;
 }
-const sortMenu = (sort) => `<label>Sort by <select id="sort">
-  ${[["stars", "Most stars"], ["new", "Newest"], ["name", "Name"]].map(([v, l]) => `<option value="${v}"${v === sort ? " selected" : ""}>${l}</option>`).join("")}</select></label>`;
+// Our own dropdown. The button keeps the focus and the arrow keys move through the list, as in a normal one.
+const menu = (id, label, value, options) => `<div class="pick"><span id="${id}-label">${label}</span>
+  <button id="${id}" type="button" role="combobox" value="${esc(value)}" aria-haspopup="listbox" aria-expanded="false" aria-controls="${id}-list" aria-labelledby="${id}-label"><span>${esc(options.find(([v]) => v === value)[1])}</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></button>
+  <ul id="${id}-list" role="listbox" aria-labelledby="${id}-label" hidden>${options.map(([v, name], i) => `<li id="${id}-${i}" role="option" data-value="${esc(v)}" aria-selected="${v === value}">${esc(name)}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg></li>`).join("")}</ul></div>`;
+const sortMenu = (sort) => menu("sort", "Sort by", sort, [["stars", "Most stars"], ["new", "Newest"], ["name", "Name"]]);
 const heading = (title, note, extra = "") => `<div class="heading"><div><h1>${esc(title)}</h1>${note ? `<p>${esc(note)}</p>` : ""}</div>${extra && `<div class="menus">${extra}</div>`}</div>`;
 
 /* ---------- pages ---------- */
@@ -53,8 +56,8 @@ const doors = {
   "Everyday apps": ["mug", "Notes, photos, files and more"],
 };
 const groupOf = (c) => groups.find((g) => g.categories.includes(c));
-const categoryMenu = (group, current) => `<label>Show <select id="category"><option value="?g=${slug(group.name)}">All ${esc(group.name)}</option>
-  ${group.categories.map((c) => `<option value="?c=${slug(c.name)}"${c === current ? " selected" : ""}>${esc(c.name)}</option>`).join("")}</select></label>`;
+const categoryMenu = (group, current) => menu("category", "Show", current ? `?c=${slug(current.name)}` : `?g=${slug(group.name)}`,
+  [[`?g=${slug(group.name)}`, `All ${group.name}`], ...group.categories.map((c) => [`?c=${slug(c.name)}`, c.name])]);
 
 const questions = [
   ["What is Open Pages?", `A place to find good open source tools without digging through GitHub. It lists ${tools.length} of them, each explained in one plain sentence, for developers and everyone else.`],
@@ -66,7 +69,7 @@ const questions = [
 ];
 
 function home() {
-  return `<section aria-labelledby="top"><h2 id="top">Top 10 this month</h2>
+  return `<section aria-labelledby="top"><h2 id="top"><span class="sr">Top 10 this month</span><span class="topten" aria-hidden="true"><span>Top</span><canvas id="count"></canvas><span>this month</span></span></h2>
       <p class="note">The tools listed here that gained the most GitHub stars in the last month.</p>
       <ol class="tools ranked">${topTen.map((t, i) => row(t, i + 1)).join("")}</ol></section>
     <section aria-labelledby="browse"><h2 id="browse" class="sr">Browse</h2>
@@ -192,7 +195,8 @@ function render() {
     else a.removeAttribute("aria-current");
   }
   page.innerHTML = html;
-  window.dither?.(); // dither.js loads last and draws the first page itself
+  window.dither?.(); // dither.js and count.js load last and draw the first page themselves
+  window.drawCount?.();
   loadAhead();
   const letters = page.querySelector(".abc"), chosen = letters?.querySelector("[aria-current]");
   if (chosen) letters.scrollLeft = chosen.offsetLeft - letters.offsetLeft - letters.clientWidth / 2 + chosen.offsetWidth / 2; // on phones the row scrolls sideways
@@ -224,17 +228,77 @@ document.addEventListener("click", (e) => {
   e.preventDefault();
   go(a.href, a);
 });
-document.addEventListener("change", (e) => {
-  const { id, value } = e.target;
-  if (id !== "sort" && id !== "category") return;
+/* ---------- dropdowns ---------- */
+
+let opened = null, typed = "", typedAt = 0; // the button of the open menu
+const optionsOf = (button) => [...$(button.getAttribute("aria-controls")).children];
+function mark(option) {
+  for (const o of option.parentElement.children) o.classList.toggle("active", o === option);
+  opened.setAttribute("aria-activedescendant", option.id);
+}
+function closeMenu() {
+  if (!opened) return;
+  $(opened.getAttribute("aria-controls")).hidden = true;
+  opened.setAttribute("aria-expanded", "false");
+  opened.removeAttribute("aria-activedescendant");
+  opened = null;
+}
+function openMenu(button) {
+  closeMenu();
+  opened = button;
+  const list = $(button.getAttribute("aria-controls")), options = optionsOf(button), chosen = options.find((o) => o.dataset.value === button.value);
+  list.style.maxHeight = `${Math.max(180, innerHeight - button.getBoundingClientRect().bottom - 24)}px`;
+  list.style.setProperty("--from", `${button.offsetLeft}px`);
+  list.hidden = false;
+  button.setAttribute("aria-expanded", "true");
+  mark(chosen);
+  chosen.scrollIntoView({ block: "nearest" });
+}
+function pick(option) {
+  const { id, value: before } = opened, value = option.dataset.value;
+  closeMenu();
+  if (value !== before) choose(id, value);
+}
+document.addEventListener("pointerdown", (e) => { if (opened && !e.target.closest(".pick")?.contains(opened)) closeMenu(); });
+document.addEventListener("focusout", (e) => { if (e.target === opened) closeMenu(); });
+document.addEventListener("mousedown", (e) => { if (e.target.closest("[role=listbox]")) e.preventDefault(); }); // the button keeps the focus
+document.addEventListener("pointermove", (e) => { const o = opened && e.target.closest?.("[role=option]"); if (o && !o.classList.contains("active")) mark(o); });
+document.addEventListener("click", (e) => {
+  const button = e.target.closest("[role=combobox]"), option = e.target.closest("[role=option]");
+  if (option && opened) pick(option);
+  else if (button) button === opened ? closeMenu() : openMenu(button);
+});
+document.addEventListener("keydown", (e) => {
+  const button = e.target.closest?.("[role=combobox]");
+  if (!button || e.ctrlKey || e.metaKey) return;
+  const open = button === opened, options = optionsOf(button), at = options.findIndex((o) => o.classList.contains("active"));
+  const move = (i) => { if (!open) openMenu(button); const o = options[Math.max(0, Math.min(options.length - 1, i))]; mark(o); o.scrollIntoView({ block: "nearest" }); };
+  const now = Date.now(), searching = now - typedAt < 600 && typed;
+  if (e.key === "ArrowDown") open && !e.altKey ? move(at + 1) : openMenu(button);
+  else if (e.key === "ArrowUp") open ? (e.altKey ? pick(options[at]) : move(at - 1)) : openMenu(button);
+  else if (e.key === "Home") move(0);
+  else if (e.key === "End") move(options.length - 1);
+  else if (open && e.key === "PageDown") move(at + 8);
+  else if (open && e.key === "PageUp") move(at - 8);
+  else if (open && (e.key === "Enter" || (e.key === " " && !searching))) pick(options[at]);
+  else if (open && e.key === "Escape") closeMenu();
+  else if (/^[a-z0-9 ]$/i.test(e.key) && (e.key !== " " || searching)) {
+    typed = (searching || "") + e.key.toLowerCase();
+    typedAt = now;
+    const found = options.findIndex((o) => o.textContent.toLowerCase().startsWith(typed));
+    if (found >= 0) move(found);
+  } else return;
+  e.preventDefault();
+});
+function choose(id, value) {
   const url = new URL(id === "category" ? value : location.href, location.href), sort = id === "sort" ? value : $("sort").value;
   if (sort === "stars") url.searchParams.delete("sort");
   else url.searchParams.set("sort", sort);
   history[id === "sort" ? "replaceState" : "pushState"](null, "", url);
   shownRows = 60;
   render();
-  $(id).focus();
-});
+  $(id).focus({ preventScroll: true });
+}
 search.addEventListener("input", () => {
   const searching = new URLSearchParams(location.search).has("q");
   const url = search.value.trim() ? `?q=${encodeURIComponent(search.value)}` : location.pathname;
@@ -244,7 +308,7 @@ search.addEventListener("input", () => {
 });
 $("form").addEventListener("submit", (e) => { e.preventDefault(); search.blur(); });
 document.addEventListener("keydown", (e) => {
-  if (e.key === "/" && !e.ctrlKey && !e.metaKey && !e.target.matches("input, select, textarea")) { e.preventDefault(); search.focus(); }
+  if (e.key === "/" && !e.ctrlKey && !e.metaKey && !e.target.matches("input, textarea")) { e.preventDefault(); search.focus(); }
 });
 // A logo that fails to load becomes a letter.
 document.addEventListener("error", (e) => {
