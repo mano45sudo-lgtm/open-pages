@@ -143,6 +143,26 @@ dd a, .empty a { text-decoration: underline; text-decoration-color: var(--soft);
 .empty p { max-width: 34rem; margin-top: .5rem; color: var(--soft); }
 main h1.count { font-size: 1rem; font-weight: 400; letter-spacing: 0; color: var(--soft); }
 .count + .tools { margin-top: .75rem; }
+/* Questions at the end of the front page. One is open at a time. */
+.faq { display: grid; grid-template-columns: 1fr 2fr; gap: 1rem 3rem; }
+.faq h2 { padding-top: .95rem; }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq details:last-child { border: 0; }
+.faq summary { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 1rem 0; font-weight: 500; list-style: none; cursor: pointer; }
+.faq summary::-webkit-details-marker { display: none; }
+/* A plus that turns into a minus. */
+.faq summary::after { content: ""; flex: none; width: .8rem; height: .8rem; background: linear-gradient(currentColor 0 0) center / 100% 1.5px no-repeat, linear-gradient(currentColor 0 0) center / 1.5px 100% no-repeat; color: var(--soft); }
+.faq summary:hover::after, .faq [open] summary::after { color: var(--ink); }
+.faq [open] summary::after { background-size: 100% 1.5px, 1.5px 0; }
+.faq details p { max-width: 38rem; padding: 0 2.5rem 1.25rem 0; color: var(--soft); }
+.faq p a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .25em; }
+@media (prefers-reduced-motion: no-preference) {
+  .faq { interpolate-size: allow-keywords; }
+  .faq summary::after { transition: background-size .25s; }
+  .faq details::details-content { height: 0; overflow: clip; transition: height .25s cubic-bezier(.2, .8, .2, 1), content-visibility .25s allow-discrete; }
+  .faq [open]::details-content { height: auto; }
+}
+
 /* The space below the last line lets it scroll clear of the blur. The blur is always on: fading it would
    switch it off, since browsers can't blur what is behind a see-through element. */
 footer { padding: 1.5rem 0 var(--melt); border-top: 1px solid var(--line); color: var(--soft); font-size: .9375rem; }
@@ -176,6 +196,7 @@ footer { padding: 1.5rem 0 var(--melt); border-top: 1px solid var(--line); color
   .doors canvas { flex: none; width: 90px; height: 90px; margin: 0; }
   main { padding-top: 2rem; }
   .home main { padding-top: 3.5rem; }
+  .faq { grid-template-columns: 1fr; gap: .25rem; }
   .tools { grid-template-columns: minmax(0, 1fr); }
   .ranked { grid-auto-flow: row; grid-template-rows: none; }
   .tool { gap: .75rem; }

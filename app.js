@@ -56,13 +56,24 @@ const groupOf = (c) => groups.find((g) => g.categories.includes(c));
 const categoryMenu = (group, current) => `<label>Show <select id="category"><option value="?g=${slug(group.name)}">All ${esc(group.name)}</option>
   ${group.categories.map((c) => `<option value="?c=${slug(c.name)}"${c === current ? " selected" : ""}>${esc(c.name)}</option>`).join("")}</select></label>`;
 
+const questions = [
+  ["What does open source mean?", "The code is public, so anyone can read it, use it and help improve it. Each tool has a licence that says what you may do with it."],
+  ["Are the tools free?", "Nearly always. Some also have paid extras or a paid online version, and some AI tools need a paid account with a model provider. If part of a tool’s code is paid, its page says so next to “Licence”."],
+  ["Are they safe to use?", "Open Pages does not test the code. Before you install something, look at its GitHub page, check that it was updated recently, and download it only from there or from its own website."],
+  ["How are the tools chosen?", "By hand. Each one has to be something you can open, run or plug in to get a job done. Programming languages, frameworks and code libraries are left out, however popular they are."],
+  ["What do the stars mean?", "People on GitHub star the projects they like, so stars show how popular a tool is, not how good it is. For good tools that fewer people know, see <a href=\"?view=underrated\">Underrated</a>."],
+  ["How do I replace an app I already use?", "Open <a href=\"?view=alternatives\">Alternatives</a> and pick the app, or type its name in the search box."],
+];
+
 function home() {
   return `<section aria-labelledby="top"><h2 id="top">Top 10 this month</h2>
       <p class="note">The tools listed here that gained the most GitHub stars in the last month.</p>
       <ol class="tools ranked">${topTen.map((t, i) => row(t, i + 1)).join("")}</ol></section>
     <section aria-labelledby="browse"><h2 id="browse" class="sr">Browse</h2>
       <ul class="doors">${groups.map((g) => `<li><a href="?g=${slug(g.name)}"><canvas data-shape="${doors[g.name][0]}" data-cells="90" aria-hidden="true"></canvas>
-        <span><strong>${esc(g.name)}</strong><span>${esc(doors[g.name][1])}</span></span></a></li>`).join("")}</ul></section>`;
+        <span><strong>${esc(g.name)}</strong><span>${esc(doors[g.name][1])}</span></span></a></li>`).join("")}</ul></section>
+    <section class="faq" aria-labelledby="faq"><h2 id="faq">FAQ</h2>
+      <div>${questions.map(([q, a]) => `<details name="faq"><summary>${q}</summary><p>${a}</p></details>`).join("")}</div></section>`;
 }
 
 function results(q) {
