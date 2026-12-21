@@ -1,5 +1,5 @@
-// The front-page background: a field of round dots that swell into a star, with
-// star-shaped ripples spreading out from it. Drawn in one WebGL shader.
+// The front-page background: a field of small round dots. A star shows as one
+// brighter edge that dissolves inward, and faint star-shaped ripples leave it. Drawn in one WebGL shader.
 (() => {
   const canvas = document.getElementById("field"), intro = canvas.parentElement, root = document.documentElement;
   const still = matchMedia("(prefers-reduced-motion: reduce)");
@@ -20,9 +20,9 @@ void main(){
   vec2 dot_=(floor(at/cell)+.5)*cell, p=(dot_-center)/radius;
   float a=sin(time*.25)*.16, c=cos(a), s=sin(a);
   float d=star(mat2(c,-s,s,c)*vec2(p.x,-p.y))-.05;
-  float inside=smoothstep(.05,-.16,d);
-  float wave=pow(.5+.5*cos((d*1.7-time*.22)*6.28318),3.)*exp(-max(d,0.)*.62);
-  float r=mix(.09+.24*wave, .4+.07*sin(time*.9-d*9.), inside);
+  float inside=smoothstep(.03,-.05,d), glow=inside*mix(.22,1.,exp(-max(-d,0.)*6.5));
+  float wave=pow(.5+.5*cos((d*1.7-time*.22)*6.28318),3.)*exp(-max(d,0.)*.8)*.75;
+  float r=mix(.09+.17*wave, .1+.24*glow, inside);
   float near=exp(-dot(dot_-pointer,dot_-pointer)/9000.)*touch;
   r+=near*.16*(1.-inside);
   r*=smoothstep(0.,.5,reveal-length(p)); // spreads out from the star on arrival
@@ -30,7 +30,7 @@ void main(){
   r*=smoothstep(4.,110.,length(max(q,0.)));
   r*=smoothstep(56.,120.,dot_.y)*smoothstep(size.y,size.y-130.,dot_.y);
   float edge=(r*cell-length(at-dot_))*dpr, alpha=clamp(edge+.5,0.,1.)*step(.02,r);
-  float warm=clamp(inside+wave*1.3*exp(-max(d,0.)*.35)+near,0.,1.);
+  float warm=clamp(inside*(.35+glow)+wave*exp(-max(d,0.)*.35)+near,0.,1.);
   alpha*=mix(.45,1.,warm);
   gl_FragColor=vec4(mix(grey,amber,warm)*alpha,alpha);
 }`;
@@ -64,10 +64,10 @@ void main(){
     canvas.height = Math.round(box.height * dpr);
     gl.viewport(0, 0, canvas.width, canvas.height);
     const title = intro.querySelector(".title").getBoundingClientRect(), form = intro.querySelector("form").getBoundingClientRect();
-    const radius = phone ? 100 : Math.min(215, (hero.right - form.right - 40) / 2);
+    const radius = phone ? 96 : Math.min(185, (hero.right - form.right - 40) / 2);
     const text = { left: form.left, right: form.right, top: title.top, bottom: form.bottom };
     gl.uniform1f(u.dpr, dpr);
-    gl.uniform1f(u.cell, phone ? 9 : 11);
+    gl.uniform1f(u.cell, phone ? 7 : 9);
     gl.uniform1f(u.radius, radius);
     gl.uniform2f(u.size, box.width, box.height);
     gl.uniform2f(u.center, hero.right - box.left - radius - (phone ? 6 : 0), phone ? 186 : (text.top + text.bottom) / 2 - box.top + 14);

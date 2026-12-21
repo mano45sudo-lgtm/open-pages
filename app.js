@@ -183,6 +183,8 @@ document.addEventListener("error", (e) => {
 }, true);
 addEventListener("popstate", () => { shownRows = 60; render(); });
 
+addEventListener("scroll", () => document.querySelector("header").classList.toggle("scrolled", scrollY > 8), { passive: true });
+
 /* ---------- light and dark ---------- */
 
 const root = document.documentElement, systemDark = matchMedia("(prefers-color-scheme: dark)");
