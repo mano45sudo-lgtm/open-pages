@@ -258,6 +258,4 @@ systemDark.addEventListener("change", () => {
 });
 setTheme(root.dataset.theme);
 
-$("total").textContent = tools.length;
-$("checked").textContent = fullDate.format(new Date(checked));
 render();

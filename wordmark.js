@@ -1,6 +1,7 @@
-// The name across the foot of the page, drawn in the same square dither dots as the light behind it.
-// It is written in from the left the first time it is seen, slow swells pass through it, and the dots
-// gather under the pointer. Worked out at one pixel per dot, then scaled up and cut into dots.
+// The name at the foot of the page, drawn in the same square dither dots as the light behind it. It rises
+// out of the bottom edge each time it comes into view and stays cut off by it: solid at the edge, thinning
+// upwards. Slow swells pass through it, and the dots gather under the pointer.
+// Worked out at one pixel per dot, then scaled up and cut into dots.
 (() => {
   const canvas = document.getElementById("wordmark"), ctx = canvas.getContext("2d"), WORD = "Open Pages";
   const small = document.createElement("canvas"), sctx = small.getContext("2d", { willReadFrequently: true });
@@ -22,7 +23,7 @@
     const size = (100 * cols) / (box.actualBoundingBoxLeft + box.actualBoundingBoxRight);
     font(size);
     box = sctx.measureText(WORD);
-    const rows = Math.ceil(box.actualBoundingBoxAscent + box.actualBoundingBoxDescent) + 1;
+    const rows = Math.ceil(box.actualBoundingBoxAscent * 1.07); // the page edge cuts through the tails; any higher and the p reads as an n
     small.width = cols;
     small.height = rows;
     font(size); // setting a canvas's size resets its font
@@ -35,7 +36,7 @@
       const i = (y * cols + x) * 4 + 3;
       image.data[i] = 0;
       if (ink[i] < 110) continue;
-      lit.push({ i, x, y, threshold: (bayer[y % 8][x % 8] + 0.5) / 64, light: 0.92 - 0.5 * (y / rows), from: x / cols });
+      lit.push({ i, x, y, threshold: (bayer[y % 8][x % 8] + 0.5) / 64, light: 0.34 + 0.72 * (y / rows) });
     }
     canvas.width = w;
     canvas.height = rows * cell;
@@ -48,18 +49,19 @@
 
   function draw(now) {
     const t = now / 1000, data = image.data, reach = small.width * 0.11;
-    const written = still.matches ? 2 : seen ? ((now - seen) / 1500) * 1.3 : 0;
+    const risen = still.matches ? 1 : seen ? 1 - (1 - Math.min(1, (now - seen) / 2400)) ** 3 : 0;
     pull += ((over ? 1 : 0) - pull) * 0.15;
     for (const d of lit) {
       let light = d.light + 0.16 * Math.sin(d.x * 0.034 - t * 0.6 + d.y * 0.022) + 0.08 * Math.sin(d.x * 0.016 + t * 0.4);
       if (pull > 0.01) light += pull * 0.7 * Math.max(0, 1 - Math.hypot(d.x - px, d.y - py) / reach);
-      light *= Math.min(1, Math.max(0, (written - d.from) / 0.3));
+      light *= risen;
       data[d.i] = 255 * Math.min(1, Math.max(0, (light - d.threshold) * 14));
     }
     sctx.putImageData(image, 0, 0);
     ctx.globalCompositeOperation = "copy";
     ctx.imageSmoothingEnabled = false;
-    ctx.drawImage(small, 0, 0, small.width * cell, small.height * cell);
+    // It climbs in whole dots, so it stays on the grid.
+    ctx.drawImage(small, 0, Math.round((1 - risen) * small.height) * cell, small.width * cell, small.height * cell);
     ctx.globalCompositeOperation = "destination-in";
     ctx.fillStyle = dots;
     ctx.fillRect(0, 0, canvas.width, canvas.height);
@@ -74,7 +76,7 @@
   function run() {
     cancelAnimationFrame(frame);
     if (!image) return;
-    if (visible && !still.matches) { seen ||= performance.now(); frame = requestAnimationFrame(tick); } else draw(performance.now());
+    if (visible && !still.matches) { seen ||= performance.now(); frame = requestAnimationFrame(tick); } else { seen = 0; draw(performance.now()); }
   }
 
   canvas.addEventListener("pointermove", (e) => {
