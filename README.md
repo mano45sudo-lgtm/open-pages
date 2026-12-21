@@ -76,4 +76,4 @@ Tool names and logos belong to their owners. Star counts and dates come from Git
 
 ## Licence
 
-The code is under the [MIT licence](LICENSE). It does not cover the tool logos, the flower video (`media/bloom.mp4`, also seen in the screenshots) or the typeface, which has its own open licence (SIL OFL 1.1).
+The code is under the [MIT licence](LICENSE). It does not cover the tool logos, the flower video (`media/bloom.mp4`, also seen in the screenshots) or the typeface, which has its own [open licence](fonts/OFL.txt).
