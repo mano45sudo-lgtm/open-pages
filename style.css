@@ -34,13 +34,13 @@ nav { display: flex; gap: 1.5rem; color: var(--soft); }
 nav a { padding: .25rem 0; }
 nav a:hover, nav a[aria-current] { color: var(--ink); text-decoration: none; }
 
-.title { display: none; margin-bottom: 1.5rem; font-size: clamp(2.25rem, 5.4vw, 4rem); line-height: 1.02; font-weight: 600; letter-spacing: -.04em; text-wrap: balance; }
+.title { display: none; margin-bottom: 2rem; font-size: clamp(2.25rem, 5.6vw, 4.25rem); line-height: 1.02; font-weight: 600; letter-spacing: -.04em; text-wrap: balance; }
 .home .title { display: block; }
-.home .intro { position: relative; display: grid; align-content: center; height: 29rem; }
-.home .title, .home form { width: min(46vw, 31rem); }
+.home .intro { position: relative; display: grid; align-content: center; justify-items: center; height: 27rem; text-align: center; }
+.home form { width: 100%; max-width: 34rem; }
 canvas { display: block; image-rendering: pixelated; }
 /* The dot field fills the whole width behind the header and the search. */
-#field { display: none; position: absolute; z-index: -1; top: -4.25rem; left: calc(50% - 50vw); width: 100vw; height: calc(100% + 7rem); border: 0 solid var(--soft); color: var(--star); pointer-events: none; }
+#field { display: none; position: absolute; z-index: -1; top: -4.25rem; left: calc(50% - 50vw); width: 100vw; height: calc(100% + 5rem); border: 0 solid var(--soft); color: var(--star); pointer-events: none; }
 .home #field { display: block; }
 .line { display: inline-block; white-space: nowrap; }
 form { position: relative; max-width: 36rem; }
@@ -130,8 +130,7 @@ footer { padding: 1.5rem 0 3rem; border-top: 1px solid var(--line); color: var(-
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .16s; }
 
 @media (max-width: 600px) {
-  .home .intro { display: block; height: auto; padding-top: 16.5rem; }
-  .home .title, .home form { width: 100%; }
+  .home .intro { height: 21rem; }
 }
 @media (max-width: 760px) {
   body { padding: 0 1.25rem; }

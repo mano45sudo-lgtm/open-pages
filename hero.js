@@ -1,5 +1,5 @@
-// The front-page background: a field of small round dots. A star shows as one
-// brighter edge that dissolves inward, and faint star-shaped ripples leave it. Drawn in one WebGL shader.
+// The front-page background: small round dots that drift in from both sides like a
+// soft swell and fade out before they reach the title and search. One WebGL shader.
 (() => {
   const canvas = document.getElementById("field"), intro = canvas.parentElement, root = document.documentElement;
   const still = matchMedia("(prefers-reduced-motion: reduce)");
@@ -7,31 +7,25 @@
   if (!gl) return;
 
   const fragment = `precision highp float;
-uniform vec2 size, center, pointer; uniform vec4 words; uniform vec3 amber, grey;
-uniform float dpr, cell, radius, time, reveal, touch;
-float star(vec2 p){ // signed distance to a five-pointed star of radius 1
-  vec2 k1=vec2(.809017,-.587785), k2=vec2(-k1.x,k1.y);
-  p.x=abs(p.x); p-=2.*max(dot(k1,p),0.)*k1; p-=2.*max(dot(k2,p),0.)*k2; p.x=abs(p.x); p.y-=1.;
-  vec2 ba=.5*vec2(-k1.y,k1.x)-vec2(0.,1.); float h=clamp(dot(p,ba)/dot(ba,ba),0.,1.);
-  return length(p-ba*h)*sign(p.y*ba.x-p.x*ba.y);
-}
+uniform vec2 size, pointer; uniform vec4 words; uniform vec3 amber, grey;
+uniform float dpr, cell, time, reveal, touch, narrow;
 void main(){
   vec2 at=vec2(gl_FragCoord.x,size.y*dpr-gl_FragCoord.y)/dpr;
-  vec2 dot_=(floor(at/cell)+.5)*cell, p=(dot_-center)/radius;
-  float a=sin(time*.25)*.16, c=cos(a), s=sin(a);
-  float d=star(mat2(c,-s,s,c)*vec2(p.x,-p.y))-.05;
-  float inside=smoothstep(.03,-.05,d), glow=inside*mix(.22,1.,exp(-max(-d,0.)*6.5));
-  float wave=pow(.5+.5*cos((d*1.7-time*.22)*6.28318),3.)*exp(-max(d,0.)*.8)*.75;
-  float r=mix(.09+.17*wave, .1+.24*glow, inside);
+  vec2 dot_=(floor(at/cell)+.5)*cell, p=dot_/110.;
+  float side=abs(dot_.x-words.x)/(size.x*.5);
+  side=max(side,narrow*abs(dot_.y-words.y)/(size.y*.42)); // on phones, above and below too
+  float swell=.5+.5*sin(p.x*.55+1.5*sin(p.y*.5+time*.16)+.9*sin(p.x*.32-p.y*.4-time*.11)+time*.13);
+  float crest=swell*swell*swell;
+  float r=(.07+.2*crest)*smoothstep(.12,1.05,side);
   float near=exp(-dot(dot_-pointer,dot_-pointer)/9000.)*touch;
-  r+=near*.16*(1.-inside);
-  r*=smoothstep(0.,.5,reveal-length(p)); // spreads out from the star on arrival
+  r+=near*.16;
+  r*=smoothstep(0.,.6,reveal-1.+side); // arrives from the sides
   vec2 q=abs(dot_-words.xy)-words.zw;    // clear space around the title and search
-  r*=smoothstep(4.,110.,length(max(q,0.)));
+  r*=smoothstep(8.,mix(170.,80.,narrow),length(max(q,0.)));
   r*=smoothstep(56.,120.,dot_.y)*smoothstep(size.y,size.y-130.,dot_.y);
-  float edge=(r*cell-length(at-dot_))*dpr, alpha=clamp(edge+.5,0.,1.)*step(.02,r);
-  float warm=clamp(inside*(.35+glow)+wave*exp(-max(d,0.)*.35)+near,0.,1.);
-  alpha*=mix(.45,1.,warm);
+  float edge=(r*cell-length(at-dot_))*dpr, alpha=clamp(edge+.5,0.,1.)*smoothstep(.015,.085,r);
+  float warm=clamp(crest*crest*.9+near,0.,1.);
+  alpha*=mix(.4,.95,warm);
   gl_FragColor=vec4(mix(grey,amber,warm)*alpha,alpha);
 }`;
   const program = gl.createProgram();
@@ -57,20 +51,18 @@ void main(){
     // As wide as the page without its scrollbar, which CSS alone cannot say.
     canvas.style.width = `${root.clientWidth}px`;
     canvas.style.left = `${(intro.clientWidth - root.clientWidth) / 2}px`;
-    const box = canvas.getBoundingClientRect(), hero = intro.getBoundingClientRect();
+    const box = canvas.getBoundingClientRect();
     if (!box.width) return;
     const dpr = Math.min(devicePixelRatio || 1, 2), phone = box.width <= 600;
     canvas.width = Math.round(box.width * dpr);
     canvas.height = Math.round(box.height * dpr);
     gl.viewport(0, 0, canvas.width, canvas.height);
     const title = intro.querySelector(".title").getBoundingClientRect(), form = intro.querySelector("form").getBoundingClientRect();
-    const radius = phone ? 96 : Math.min(185, (hero.right - form.right - 40) / 2);
-    const text = { left: form.left, right: form.right, top: title.top, bottom: form.bottom };
+    const text = { left: Math.min(form.left, title.left), right: Math.max(form.right, title.right), top: title.top, bottom: form.bottom };
     gl.uniform1f(u.dpr, dpr);
-    gl.uniform1f(u.cell, phone ? 7 : 9);
-    gl.uniform1f(u.radius, radius);
+    gl.uniform1f(u.narrow, phone ? 1 : 0);
+    gl.uniform1f(u.cell, phone ? 8 : 10);
     gl.uniform2f(u.size, box.width, box.height);
-    gl.uniform2f(u.center, hero.right - box.left - radius - (phone ? 6 : 0), phone ? 186 : (text.top + text.bottom) / 2 - box.top + 14);
     gl.uniform4f(u.words, (text.left + text.right) / 2 - box.left, (text.top + text.bottom) / 2 - box.top, (text.right - text.left) / 2, (text.bottom - text.top) / 2);
     redraw();
   }
@@ -82,7 +74,7 @@ void main(){
     eased.x += (pointer.x - eased.x) * 0.22;
     eased.y += (pointer.y - eased.y) * 0.22;
     gl.uniform1f(u.time, still.matches ? 1 : age);
-    gl.uniform1f(u.reveal, 9 * (1 - (1 - Math.min(age / 2.2, 1)) ** 2));
+    gl.uniform1f(u.reveal, 1.7 * (1 - (1 - Math.min(age / 1.6, 1)) ** 3));
     gl.uniform1f(u.touch, touch);
     gl.uniform2f(u.pointer, eased.x, eased.y);
     gl.uniform3f(u.amber, ...rgb(style.color));
