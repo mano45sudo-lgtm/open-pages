@@ -57,12 +57,12 @@ const categoryMenu = (group, current) => `<label>Show <select id="category"><opt
   ${group.categories.map((c) => `<option value="?c=${slug(c.name)}"${c === current ? " selected" : ""}>${esc(c.name)}</option>`).join("")}</select></label>`;
 
 const questions = [
-  ["What does open source mean?", "The code is public, so anyone can read it, use it and help improve it. Each tool has a licence that says what you may do with it."],
-  ["Are the tools free?", "Nearly always. Some also have paid extras or a paid online version, and some AI tools need a paid account with a model provider. If part of a tool’s code is paid, its page says so next to “Licence”."],
-  ["Are they safe to use?", "Open Pages does not test the code. Before you install something, look at its GitHub page, check that it was updated recently, and download it only from there or from its own website."],
-  ["How are the tools chosen?", "By hand. Each one has to be something you can open, run or plug in to get a job done. Programming languages, frameworks and code libraries are left out, however popular they are."],
-  ["What do the stars mean?", "People on GitHub star the projects they like, so stars show how popular a tool is, not how good it is. For good tools that fewer people know, see <a href=\"?view=underrated\">Underrated</a>."],
-  ["How do I replace an app I already use?", "Open <a href=\"?view=alternatives\">Alternatives</a> and pick the app, or type its name in the search box."],
+  ["What is Open Pages?", `A place to find good open source tools without digging through GitHub. It lists ${tools.length} of them, each explained in one plain sentence, for developers and everyone else.`],
+  ["How do tools get on Open Pages?", "They are picked by hand. A tool has to be something you can open, run or plug in to get a job done, so frameworks and code libraries are left out."],
+  ["How is the top 10 decided?", "By the number of GitHub stars each listed tool gained in the last month. Nobody chooses the order."],
+  ["What is the Underrated page?", "Good tools that fewer people know about. Everything on <a href=\"?view=underrated\">Underrated</a> has under 10,000 stars and was updated in the 90 days before our last check."],
+  ["Can I replace an app I use?", "Yes. Open <a href=\"?view=alternatives\">Alternatives</a> and pick the app, such as Notion or Figma, or type its name in the search box."],
+  ["Do I need an account?", "No. Open Pages is free and there is nothing to sign up for. Every tool links straight to its own website or GitHub page."],
 ];
 
 function home() {

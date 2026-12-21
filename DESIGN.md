@@ -13,6 +13,6 @@ Direction chosen by the user: the cleanest, most minimal interface possible.
 - **Background:** plain, with one light from the top right corner drawn as a fine ordered dither (backdrop.js). Slow swells drift out from the corner and dots fade softly as they pass; it holds still for reduced motion and stops off screen. It dims as it thins out, never runs behind the lists, and scrolls away with the page. No grain, paper or fabric textures, no patches, no full-screen patterns.
 - **Corners and buttons:** near-square (4px) for the search box, menus and buttons; no pills. Buttons fill with a dithered edge on hover (media/wipe.png), amber on the main one.
 - **Alternatives:** twelve well-known products first, then one letter at a time. Never the full list at once.
-- **FAQ:** six at most, at the end of the front page, one open at a time, answers of two or three plain sentences.
+- **FAQ:** about Open Pages itself, not open source in general. Six questions at most, at the end of the front page, one open at a time, answers of two or three plain sentences.
 - **Bottom edge:** the page melts into a gradual blur at the bottom of the window (`.melt`). It is always on and never fades; the space under the footer lets the last line scroll clear of it.
 - **Words:** short sentences a non-developer understands.
