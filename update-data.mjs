@@ -101,6 +101,9 @@ await Promise.all(Array.from({ length: 40 }, async () => {
 }));
 
 const good = tools.filter((t) => t.stars !== undefined);
+// Keep what find-underrated.mjs found last time until it runs again.
+const proofs = new Map([...readFileSync("data.js", "utf8").matchAll(/"repo":"([^"]+)".*?"proof":(\{[^}]*\})/g)].map(([, repo, proof]) => [repo, JSON.parse(proof)]));
+for (const t of good) if (proofs.has(t.repo)) t.proof = proofs.get(t.repo);
 const checked = new Date().toISOString().slice(0, 10);
 writeFileSync("data.js", `window.CHECKED = "${checked}";\nwindow.GROUPS = ${JSON.stringify(groups)};\nwindow.TOOLS = ${JSON.stringify(good, null, 0).replaceAll('},{', '},\n{')};\n`);
 console.log(`${good.length} tools written, ${good.filter((t) => t.logo).length} with a logo.`);

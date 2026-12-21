@@ -7,13 +7,13 @@ const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 const compact = new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 });
 const fullDate = new Intl.DateTimeFormat("en", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 const plural = (n, word) => `${n.toLocaleString("en")} ${word}${n === 1 ? "" : "s"}`;
-const daysOld = (d) => (new Date(checked) - new Date(d)) / 864e5;
 
 const categories = groups.flatMap((g) => g.categories);
 const byStars = (a, b) => b.stars - a.stars;
 const sorts = { stars: byStars, new: (a, b) => b.created.localeCompare(a.created), name: (a, b) => a.name.localeCompare(b.name) };
 const topTen = tools.filter((t) => t.month).sort((a, b) => b.month - a.month).slice(0, 10);
-const underrated = tools.filter((t) => t.stars < 10000 && daysOld(t.pushed) <= 90);
+// find-underrated.mjs gives a tool its proof only when it is used, liked and well looked after.
+const underrated = tools.filter((t) => t.proof).sort((a, b) => b.proof.score - a.proof.score);
 const searchWords = Object.fromEntries(categories.map((c) => [c.name, c.words]));
 for (const t of tools) {
   t.main = `${t.name} ${t.about}`.toLowerCase();
@@ -28,9 +28,9 @@ const githubMark = `<svg class="mark" viewBox="0 0 16 16" aria-hidden="true"><pa
 const letter = (t) => `<span class="logo letter" aria-hidden="true">${esc(t.name.match(/[a-z0-9]/i)?.[0].toUpperCase() ?? "?")}</span>`;
 const logo = (t) => (t.logo ? `<span class="logo"><img src="logos/${esc(encodeURIComponent(t.logo))}" alt="" loading="lazy" decoding="async" data-repo="${esc(t.repo)}"></span>` : letter(t));
 
-const row = (t, rank) => `<li><a class="tool" href="?tool=${esc(t.repo)}">
+const row = (t, rank, proof) => `<li><a class="tool" href="?tool=${esc(t.repo)}">
   ${rank ? `<span class="rank">${rank}</span>` : ""}${logo(t)}
-  <span class="what"><strong>${esc(t.name)}</strong><span>${esc(t.about)}</span></span>
+  <span class="what"><strong>${esc(t.name)}</strong><span>${esc(t.about)}</span>${proof ? `<span class="proof">${compact.format(t.proof.month)} downloads a month</span>` : ""}</span>
   <span class="stars">${starIcon}<span class="sr">Stars: </span>${compact.format(t.stars)}${rank ? `<small>+${compact.format(t.month)}<span class="sr"> this month</span></small>` : ""}</span>
 </a></li>`;
 
@@ -60,7 +60,7 @@ const questions = [
   ["What is Open Pages?", `A place to find good open source tools without digging through GitHub. It lists ${tools.length} of them, each explained in one plain sentence, for developers and everyone else.`],
   ["How do tools get on Open Pages?", "They are picked by hand. A tool has to be something you can open, run or plug in to get a job done, so frameworks and code libraries are left out."],
   ["How is the top 10 decided?", "By the number of GitHub stars each listed tool gained in the last month. Nobody chooses the order."],
-  ["What is the Underrated page?", "Good tools that fewer people know about. Everything on <a href=\"?view=underrated\">Underrated</a> has under 10,000 stars and was updated in the 90 days before our last check."],
+  ["What is the Underrated page?", "Good tools that fewer people know about. To be on <a href=\"?view=underrated\">Underrated</a>, a tool needs under 10,000 stars and has to pass three checks: people download it every month, at least 10 people have helped build it, and it is kept up to date with most reported issues closed."],
   ["Can I replace an app I use?", "Yes. Open <a href=\"?view=alternatives\">Alternatives</a> and pick the app, such as Notion or Figma, or type its name in the search box."],
   ["Do I need an account?", "No. Open Pages is free and there is nothing to sign up for. Every tool links straight to its own website or GitHub page."],
 ];
@@ -106,10 +106,12 @@ const purposes = [
 const named = new Set(purposes.flatMap((p) => p.categories));
 const purposeOf = (t) => purposes.find((p) => p.categories.includes(t.category) || (!named.has(t.category) && p.rest === groupOf(categories.find((c) => c.name === t.category)).name));
 function underratedPage(chosen) {
-  const purpose = purposes.find((p) => slug(p.name) === chosen), items = [...underrated].sort(byStars);
-  return heading("Underrated", purpose?.note ?? "Good tools that fewer people know about. Start with these, or pick what you need.") +
+  const purpose = purposes.find((p) => slug(p.name) === chosen);
+  // The page opens on the strongest tool of each group.
+  const items = purpose ? underrated.filter((t) => purposeOf(t) === purpose) : purposes.map((p) => underrated.find((t) => purposeOf(t) === p)).filter(Boolean);
+  return heading("Underrated", purpose?.note ?? "Few stars, but well used and well looked after. Start with these, or pick what you need.") +
     tabs("Underrated tools by purpose", [["Start here", "?view=underrated", !purpose], ...purposes.map((p) => [p.name, `?view=underrated&for=${slug(p.name)}`, p === purpose])]) +
-    `<h2 class="sr">${purpose?.name ?? "Start here"}</h2>` + list(purpose ? items.filter((t) => purposeOf(t) === purpose) : items.slice(0, 8));
+    `<h2 class="sr">${purpose?.name ?? "Start here"}</h2>` + `<ul class="tools">${items.map((t) => row(t, 0, true)).join("")}</ul>`;
 }
 
 // Two hundred names at once are too many, so the page opens on the best known and shows one letter at a time.
@@ -133,6 +135,9 @@ function detail(t) {
   const github = `https://github.com/${t.repo}`;
   const facts = [
     ["Stars", t.stars.toLocaleString("en") + (t.month ? ` (+${t.month.toLocaleString("en")} this month)` : "")],
+    ["Downloads", t.proof && `About ${compact.format(t.proof.month)} a month from ${esc(t.proof.via)}`],
+    ["Built by", t.proof && plural(t.proof.people, "person").replace("persons", "people")],
+    ["Issues closed", t.proof && `${t.proof.solved}%`],
     ["Replaces", t.alt.map((a) => `<a href="?alt=${encodeURIComponent(a)}">${esc(a)}</a>`).join(", ")],
     ["Licence", esc(t.license ?? "See GitHub")],
     ["Last updated", fullDate.format(new Date(t.pushed))],

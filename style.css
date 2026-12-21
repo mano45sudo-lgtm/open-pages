@@ -96,6 +96,7 @@ select:hover { border-color: var(--soft); }
 .what { flex: 1; min-width: 0; }
 .what strong { display: block; font-weight: 600; letter-spacing: -.01em; line-height: 1.35; overflow-wrap: anywhere; }
 .what span { display: block; color: var(--soft); font-size: .9375rem; line-height: 1.4; text-wrap: pretty; }
+.what .proof { margin-top: .15rem; color: var(--ink); font-size: .875rem; }
 .stars { flex: none; line-height: 1.45; font-size: .9375rem; font-variant-numeric: tabular-nums; text-align: right; }
 .stars small { display: block; color: var(--soft); font-size: .875rem; }
 .star { width: .85rem; height: .85rem; margin-right: .3rem; fill: var(--star); vertical-align: -.05rem; }

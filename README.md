@@ -42,7 +42,7 @@
 | **Top 10 this month** | The listed tools that gained the most GitHub stars in the last month |
 | **Three groups** | AI tools (222), developer tools (212) and everyday apps (162), in 37 categories |
 | **Alternatives** | Pick a product such as Notion or Figma and see what can replace it. 197 products so far |
-| **Underrated** | Good tools with under 10,000 stars, all updated in the 90 days before the last check, grouped by what you want to do |
+| **Underrated** | Tools with under 10,000 stars that are really used, liked and looked after, grouped by what you want to do |
 | **Search** | By name, task or product. Press <kbd>/</kbd> to jump to it |
 | **Links for everything** | Every page, search and filter has its own address to share |
 | **Light and dark mode** | Follows your system until you choose |
@@ -93,6 +93,7 @@ This needs the [GitHub CLI](https://cli.github.com), signed in, and Python with 
 | --- | --- |
 | `node update-data.mjs` | Checks every project on GitHub and writes `data.js`: stars, licence, dates, the monthly top 10 and any missing logos. Reports projects that have moved, been archived or have no clear licence |
 | `python shrink-logos.py` | Makes new logos smaller, and gives pale ones a dark background so they show |
+| `node find-underrated.mjs` | Run after `update-data.mjs`. Decides the Underrated page: monthly downloads (npm, PyPI, crates.io, Homebrew, Docker Hub, GitHub), at least 10 contributors, and 6 months old, updated in the last 60 days with 60% of issues closed. Add `--table` to see every result |
 | `node find-new.mjs` | Looks for popular projects that are not listed yet and writes them to `candidates.txt` for review. Adds nothing by itself |
 
 ## Deployment
@@ -113,7 +114,7 @@ The first command copies only the files visitors need into `dist/`; the second p
 | `catalog.txt` | The list of tools, edited by hand |
 | `not-tools.txt` | Projects reviewed and left out |
 | `licenses.json` | Licences GitHub can't identify by itself |
-| `data.js` | Made by `update-data.mjs` |
+| `data.js` | Made by `update-data.mjs` and `find-underrated.mjs` |
 | `index.html`, `style.css`, `app.js` | The site |
 | `hero.js` | The flower on the front page |
 | `backdrop.js` | The slowly drifting dithered light behind the page |
