@@ -1,0 +1,964 @@
+# One tool per line: repo|name|what it does|proprietary products it can replace
+# Headings: == group ==, then [category] search words
+
+== AI tools ==
+
+[Agent skills] skill skills skill.md claude code codex cursor prompt plugin workflow
+anthropics/skills|Anthropic Skills|Official example skills, including documents, design and testing.|
+obra/superpowers|Superpowers|Skills that give coding agents a full method: plan, test, review.|
+addyosmani/agent-skills|Agent Skills by Addy Osmani|Engineering skills covering the path from spec to shipping.|
+garrytan/gstack|gstack|Review, QA and safety guardrail skills for agent-written code.|
+DietrichGebert/ponytail|Ponytail|Makes agents write the smallest change that solves the task.|
+github/spec-kit|Spec Kit|Write the spec first, then let the agent build from it.|
+Fission-AI/OpenSpec|OpenSpec|Lightweight spec-driven development for AI assistants.|
+bmad-code-org/BMAD-METHOD|BMAD Method|Agile-style planning and building with specialised agents.|
+OthmanAdi/planning-with-files|Planning with Files|Keeps the plan in Markdown so agents can resume after a context reset.|
+vercel-labs/skills|skills CLI|Installs skills into many coding agents with one npx command.|
+microsoft/apm|Agent Package Manager|Declare, share and install agent skills and config like dependencies.|
+agentskills/agentskills|Agent Skills spec|The specification and docs behind SKILL.md files.|
+yusufkaraaslan/Skill_Seekers|Skill Seekers|Turns docs sites, repos and PDFs into skills.|
+virgiliojr94/book-to-skill|Book to Skill|Turns books and long documents into on-demand skills.|
+davila7/claude-code-templates|Claude Code Templates|Registry and installer for agents, commands, hooks and skills.|
+wshobson/agents|Agents by wshobson|Large set of plugins, agents and commands for coding assistants.|
+Jeffallan/claude-skills|Full-Stack Skills|Specialised skills for full-stack developers.|
+blader/humanizer|Humanizer|Edits text so it reads less like AI wrote it.|
+mvanhorn/last30days-skill|Last 30 Days|Researches what people recently said about any topic.|
+coreyhaines31/marketingskills|Marketing Skills|Copywriting, SEO, analytics and conversion skills.|
+phuryn/pm-skills|PM Skills|Product management skills from discovery to launch.|
+obsidianmd/obsidian-skills|Obsidian Skills|Teaches agents to work with Obsidian notes and canvases.|
+K-Dense-AI/scientific-agent-skills|Scientific Agent Skills|Skills for research, data and scientific libraries.|
+DenisSergeevitch/agents-best-practices|Agents Best Practices|A skill for designing agent harnesses, for any provider.|
+EricJujianZou/rederive|Rederive|Quizzes you until you can explain the code AI wrote for you.|
+JetBrains/go-modern-guidelines|Modern Go Guidelines|Helps agents write current Go instead of old patterns.|
+oil-oil/beautify-github-readme|Beautify GitHub README|A skill for making project READMEs clear and good-looking.|
+mattpocock/skills|Matt Pocock's Skills|Everyday engineering skills for coding agents.|
+affaan-m/ECC|ECC|A big setup of skills, memory and safety rules for coding agents.|
+anthropics/claude-plugins-official|Claude Code Plugins|Anthropic's official list of Claude Code plugins.|
+msitarzewski/agency-agents|Agency Agents|Ready-made AI specialists for design, code and marketing.|
+alirezarezvani/claude-skills|Claude Skills Library|Hundreds of skills for engineering, product and business.|
+AgriciDaniel/claude-seo|Claude SEO|Checks and improves a website's search ranking.|
+Donchitos/Claude-Code-Game-Studios|Claude Code Game Studios|A team of AI agents for making games.|
+mukul975/Anthropic-Cybersecurity-Skills|Cybersecurity Skills|Security skills for AI agents.|
+
+[Coding agents] ai coding vibe coding claude code codex assistant
+anomalyco/opencode|OpenCode|Coding agent for the terminal that works with any model.|Cursor
+openai/codex|Codex CLI|OpenAI's coding agent for the terminal.|
+google-gemini/gemini-cli|Gemini CLI|Google's AI agent for the terminal.|
+cline/cline|Cline|Coding agent for your editor, terminal or own app.|Cursor, GitHub Copilot
+OpenHands/OpenHands|OpenHands|Autonomous software development agents.|Devin
+aaif-goose/goose|goose|Extensible local agent that installs, runs, edits and tests.|
+earendil-works/pi|Pi|Minimal coding agent and toolkit you can build on.|
+QwenLM/qwen-code|Qwen Code|Coding agent with subagents and skills, for many models.|
+SWE-agent/mini-swe-agent|mini-SWE-agent|A tiny agent that solves GitHub issues.|
+pingdotgg/t3code|T3 Code|Control Claude Code, Codex and others from any device.|
+stablyai/orca|Orca|Run several coding agents side by side.|
+BloopAI/vibe-kanban|Vibe Kanban|Plan and review coding agent work on a board.|
+coder/xum|Xum|Desktop app for isolated, parallel coding agents.|
+agent-of-empires/agent-of-empires|Agent of Empires|Manage many agent sessions from the terminal or your phone.|
+matt1398/claude-devtools|claude-devtools|Inspect Claude Code sessions, tool calls and token use.|
+alibaba/open-code-review|Open Code Review|Code review that mixes fixed rules with AI.|CodeRabbit
+agavra/tuicr|tuicr|Review code changes in the terminal with Vim keys.|
+nyldn/claude-octopus|Claude Octopus|Puts several models on one task and shows where they disagree.|
+cloudflare/vibesdk|VibeSDK|Build your own app-from-a-prompt platform.|Lovable, Bolt
+continuedev/continue|Continue|AI coding assistant for your editor.|GitHub Copilot
+Aider-AI/aider|Aider|Pair programming with AI in your terminal.|Cursor
+farion1231/cc-switch|CC Switch|Switch settings and providers across coding agents in one app.|
+openinterpreter/openinterpreter|Open Interpreter|Coding agent built for open models.|
+Kilo-Org/kilocode|Kilo Code|Coding agent for your editor and terminal.|Cursor
+can1357/oh-my-pi|oh-my-pi|Terminal coding agent with editor smarts built in.|
+codewhale-hq/Codewhale|Codewhale|Coding agent for terminal, web and desktop, with any model.|
+1jehuang/jcode|jcode|Fast coding agent made for running many at once.|
+herdrdev/herdr|herdr|Keeps your coding agents running and organised.|
+getpaseo/paseo|Paseo|Run several coding agents from your computer or phone.|
+slopus/happy|Happy|Use Claude Code and Codex from your phone.|
+manaflow-ai/cmux|cmux|Mac terminal made for running many agents.|
+coleam00/Archon|Archon|Build repeatable workflows for AI coding.|
+jarrodwatts/claude-hud|Claude HUD|Shows context use and progress inside Claude Code.|
+steipete/CodexBar|CodexBar|Shows your Codex and Claude usage in the Mac menu bar.|
+winfunc/opcode|opcode|Desktop app for Claude Code.|
+dyad-sh/dyad|Dyad|Build apps by chatting, on your own computer.|Lovable, v0, Bolt
+The-PR-Agent/pr-agent|PR-Agent|Reviews pull requests with AI.|CodeRabbit
+SWE-agent/SWE-agent|SWE-agent|Fixes GitHub issues on its own.|Devin
+paperclipai/paperclip|Paperclip|Manage a team of AI agents like a company.|
+magnitudedev/magnitude|Magnitude|Coding agent focused on open models.|
+
+[Token and context savers] token tokens optimization optimisation optimize cost cheaper context engineering prompt
+rtk-ai/rtk|RTK|Trims command output before it reaches the model.|
+headroomlabs-ai/headroom|Headroom|Compresses tool output, logs, files and search results for agents.|
+JuliusBrussee/caveman|Caveman|Makes agents answer in fewer words to save tokens.|
+toon-format/toon|TOON|A compact data format that uses fewer tokens than JSON.|
+yamadashy/repomix|Repomix|Packs a repository into one AI-friendly file.|
+microsoft/LLMLingua|LLMLingua|Shortens prompts while keeping what matters.|
+yvgude/lean-ctx|LeanCTX|Picks and compresses the context a task needs.|
+manojmallick/sigmap|SigMap|Gives agents code signatures instead of whole files.|
+repowise-dev/repowise|Repowise|Codebase index so agents open fewer files.|
+microsoft/TokenEconomizer|TokenEconomizer|Learns from past runs to control coding agent costs.|
+Javis603/token-monitor|Token Monitor|Desktop app that tracks tokens, costs and limits across devices.|
+ayghri/i-have-adhd|I Have ADHD|Makes coding agents put the answer first.|
+
+[MCP servers and tools] mcp model context protocol server claude
+upstash/context7|Context7|Gives agents current docs for the libraries you use.|
+github/github-mcp-server|GitHub MCP|Lets agents work with repos, issues and pull requests.|
+ChromeDevTools/chrome-devtools-mcp|Chrome DevTools MCP|Lets agents debug and profile pages in Chrome.|
+microsoft/playwright-mcp|Playwright MCP|Browser control for agents through Playwright.|
+modelcontextprotocol/servers|MCP reference servers|Reference servers from the protocol's maintainers.|
+oraios/serena|Serena|Finds and edits code by symbol, like an IDE does.|
+GLips/Figma-Context-MCP|Figma Context MCP|Gives coding agents the layout data from Figma files.|
+PrefectHQ/fastmcp|FastMCP|The quick way to build MCP servers in Python.|
+modelcontextprotocol/inspector|MCP Inspector|Test and debug MCP servers.|
+openclaw/mcporter|MCPorter|Call MCP servers from TypeScript or package them as CLIs.|
+IBM/mcp-context-forge|ContextForge|Gateway and registry in front of MCP servers and APIs.|
+googleworkspace/cli|Google Workspace CLI|Drive, Gmail, Calendar and more from the command line.|
+KnockOutEZ/wigolo|wigolo|Local-first web search, fetch and crawl for agents.|
+callstack/agent-device|agent-device|Lets agents control and test mobile apps on devices.|
+IvanMurzak/Unity-MCP|Unity MCP|Lets agents build and test inside the Unity editor.|
+samuelgursky/davinci-resolve-mcp|DaVinci Resolve MCP|Control DaVinci Resolve Studio from an agent.|
+czlonkowski/n8n-mcp|n8n-MCP|Lets AI assistants build and debug n8n workflows.|
+ahujasid/mcp-for-blender|MCP for Blender|Control Blender 3D by chatting with AI.|
+CoplayDev/unity-mcp|MCP for Unity|Control the Unity editor with AI.|
+googleapis/mcp-toolbox|MCP Toolbox|Safely connects AI agents to your databases.|
+apify/apify-mcp-server|Apify MCP|Gives agents thousands of ready web scrapers.|
+modelcontextprotocol/python-sdk|MCP Python SDK|Official kit for building MCP servers in Python.|
+modelcontextprotocol/typescript-sdk|MCP TypeScript SDK|Official kit for building MCP servers in TypeScript.|
+HKUDS/CLI-Anything|CLI-Anything|Turns desktop software into commands agents can use.|
+iOfficeAI/OfficeCLI|OfficeCLI|Lets agents create and edit Word, Excel and PowerPoint files.|
+
+[Memory and knowledge] rag memory context embeddings documents
+thedotmack/claude-mem|claude-mem|Records what agents did and brings it back in later sessions.|
+mem0ai/mem0|Mem0|Memory layer for AI agents and apps.|
+topoteretes/cognee|Cognee|Agent memory built on a knowledge graph.|
+supermemoryai/supermemory|Supermemory|Memory and context engine that can run locally.|
+gastownhall/beads|Beads|Issue tracker that works as long-term memory for coding agents.|
+MemoriLabs/Memori|Memori|Turns agent runs and chats into structured memory.|
+EverMind-AI/EverOS|EverOS|One local Markdown memory shared by all your agents.|
+basicmachines-co/basic-memory|Basic Memory|Lets AI chats read and write notes you own.|
+plastic-labs/honcho|Honcho|Memory library for agents that remember their users.|
+eugeniughelbur/obsidian-second-brain|Obsidian Second Brain|Agent memory kept as plain notes in your Obsidian vault.|
+Graphify-Labs/graphify|Graphify|Turns code and docs into a map you can ask questions about.|
+KnowifyLab/Understand-Anything|Understand Anything|Explore a codebase as an interactive knowledge graph.|
+DeusData/codebase-memory-mcp|Codebase Memory|Local code graph that agents can query over MCP.|
+vitali87/code-graph-rag|Code Graph RAG|Ask questions about a large codebase.|
+braedonsaunders/codeflow|CodeFlow|Paste a GitHub link and get an architecture map.|
+infiniflow/ragflow|RAGFlow|Retrieval engine with deep document understanding.|
+HKUDS/LightRAG|LightRAG|Finds answers in your documents, simply and fast.|
+VectifyAI/PageIndex|PageIndex|Document retrieval by reasoning, without a vector database.|
+docling-project/docling|Docling|Converts documents into clean data for AI.|LlamaParse
+microsoft/markitdown|MarkItDown|Converts Office files, PDFs and more to Markdown.|
+MODSetter/SurfSense|SurfSense|Private AI research over your own documents.|NotebookLM
+MemPalace/mempalace|MemPalace|Long-term memory for AI, stored on your computer.|
+volcengine/OpenViking|OpenViking|One store for an agent's memory, files and skills.|
+getzep/graphiti|Graphiti|Memory that tracks how facts change over time.|
+tirth8205/code-review-graph|Code Review Graph|Maps your code so agents read only what matters.|
+microsoft/graphrag|GraphRAG|Answers questions by linking facts across your documents.|
+chroma-core/chroma|Chroma|Simple search database for AI apps.|Pinecone
+khoj-ai/khoj|Khoj|Personal AI that answers from your notes and the web.|
+onyx-dot-app/onyx|Onyx|AI chat and search over your company's documents.|Glean
+Cinnamon/kotaemon|Kotaemon|Chat with your documents.|NotebookLM
+Tencent/WeKnora|WeKnora|Turns documents into a knowledge base you can ask.|
+datalab-to/marker|Marker|Converts PDFs to Markdown quickly and accurately.|
+PaddlePaddle/PaddleOCR|PaddleOCR|Reads text from images and PDFs in many languages.|
+opendataloader-project/opendataloader-pdf|OpenDataLoader PDF|Pulls clean, ordered data out of PDFs.|
+google/langextract|LangExtract|Pulls structured facts out of long text.|
+AsyncFuncAI/deepwiki-open|DeepWiki Open|Writes a wiki for any code repository.|
+ahmedkhaleel2004/gitdiagram|GitDiagram|Draws a diagram of any GitHub project.|
+memvid/memvid|Memvid|Packs an AI's memory into one portable file.|
+
+[Design with AI] design ui ux skill figma claude frontend
+pbakaus/impeccable|Impeccable|Design vocabulary and checks for coding agents.|
+Leonxlnx/taste-skill|Taste Skill|Pushes agents towards art direction instead of default looks.|
+nextlevelbuilder/ui-ux-pro-max-skill|UI UX Pro Max|Searchable styles, palettes and UX rules for agents.|
+emilkowalski/skills|Emil Kowalski's Skills|Interface and animation skills for designers and engineers.|
+google-labs-code/design.md|DESIGN.md|A file format that describes your visual identity to agents.|
+google-labs-code/stitch-skills|Stitch Skills|Skills for designing with Google Stitch.|
+nexu-io/open-design|Open Design|Local-first AI workspace for prototypes, decks and motion.|Claude Design
+onlook-dev/onlook|Onlook|Edit React apps visually, with AI.|
+Manavarya09/design-extract|Design Extract|Extracts a site's design tokens with one command.|
+dominikmartn/hue|Hue|Learns a brand and turns it into a design system.|
+plugin87/ux-ui-agent-skills|UX UI Agent Skills|Design tokens and accessibility checks for agents.|
+Owl-Listener/designer-skills|Designer Skills|Design skills from research to systems and handoff.|
+bitjaru/styleseed|StyleSeed|A design method packaged as one agent skill.|
+cathrynlavery/diagram-design|Diagram Design|Editorial-quality diagrams made by coding agents.|
+tt-a1i/archify|Archify|Turns ideas or codebases into interactive diagrams.|
+DayuanJiang/next-ai-draw-io|Next AI Draw.io|Create draw.io diagrams by chatting.|Lucidchart
+kaankiziltug/logo-design-skill|Logo Design Skill|Logo principles and process for AI agents.|
+21st-dev/magic-mcp|Magic MCP|Finds and adds React components from inside your agent.|v0
+VoltAgent/awesome-design-md|Awesome DESIGN.md|Ready design guides that agents can follow.|
+thesysdev/openui|OpenUI|Lets AI answer with real interface parts, not just text.|
+a2ui-project/a2ui|A2UI|A standard way for agents to draw interfaces.|
+hugohe3/ppt-master|PPT Master|Turns documents into editable PowerPoint slides.|Gamma
+zarazhangrui/frontend-slides|Frontend Slides|Makes web slides with your coding agent.|Gamma
+earthtojake/text-to-cad|Text to CAD|Designs physical parts from a written description.|
+GrapesJS/grapesjs|GrapesJS|Drag-and-drop page builder you can add to your app.|
+
+[Web access for agents] browser scraping crawl automation web
+citrolabs/ego-lite|ego lite|Browser that agents can share with you.|
+browser-use/browser-use|Browser Use|Lets AI agents use websites.|
+vercel-labs/agent-browser|agent-browser|Browser automation command line made for agents.|
+browserbase/stagehand|Stagehand|Browser automation that mixes code with plain language.|
+Skyvern-AI/skyvern|Skyvern|Automates browser workflows using AI and vision.|UiPath
+lightpanda-io/browser|Lightpanda|Fast, lightweight browser made for scripts and agents.|
+steel-dev/steel-browser|Steel|Browser API and sandbox for AI apps.|Browserbase
+alibaba/page-agent|Page Agent|Adds a plain-language agent inside your web page.|
+nanobrowser/nanobrowser|Nanobrowser|AI web automation as a Chrome extension.|
+firecrawl/firecrawl|Firecrawl|Turns websites into clean data for AI.|
+unclecode/crawl4ai|Crawl4AI|Web crawler that outputs AI-ready Markdown.|
+D4Vinci/Scrapling|Scrapling|Scraping library that copes when pages change.|
+getmaxun/maxun|Maxun|Turn websites into APIs without code.|Browse AI
+openclaw/Peekaboo|Peekaboo|Lets agents take and read Mac screenshots.|
+Panniantong/Agent-Reach|Agent Reach|Lets agents read and search social sites and the web.|
+ScrapeGraphAI/Scrapegraph-ai|ScrapeGraphAI|Scrapes a page from a plain-language request.|
+trycua/cua|Cua|Safe virtual desktops where agents can use a computer.|
+vercel-labs/agent-desktop|agent-desktop|Lets agents use desktop apps.|
+apify/crawlee|Crawlee|Reliable web scraping toolkit for Node.js.|
+scrapy/scrapy|Scrapy|The classic Python web scraping framework.|
+gocolly/colly|Colly|Fast web scraping for Go.|
+NaiboWang/EasySpider|EasySpider|Scrape websites visually, without code.|Octoparse
+dgtlmoon/changedetection.io|changedetection.io|Tells you when a web page changes.|Visualping
+ItzCrazyKns/Vane|Vane|AI search engine you can host yourself.|Perplexity
+
+[Agent frameworks] build agents sdk framework llm
+langchain-ai/langgraph|LangGraph|Build stateful agents as graphs.|
+pydantic/pydantic-ai|Pydantic AI|Typed Python framework for agents.|
+crewAIInc/crewAI|CrewAI|Teams of role-playing agents that work together.|
+mastra-ai/mastra|Mastra|TypeScript framework for agents and AI workflows.|
+vercel/ai|AI SDK|TypeScript toolkit for AI features and chat interfaces.|
+huggingface/smolagents|smolagents|Small library for agents that think in code.|
+stanfordnlp/dspy|DSPy|Program language models, then let it tune the prompts.|
+run-llama/llama_index|LlamaIndex|Connect documents and data to language models.|
+0xPlaygrounds/rig|Rig|Build AI applications in Rust.|
+evalstate/fast-agent|fast-agent|Build and evaluate agents with strong MCP support.|
+ComposioHQ/composio|Composio|Ready-made app connections and login for agents.|
+assistant-ui/assistant-ui|assistant-ui|React components for AI chat.|
+CopilotKit/CopilotKit|CopilotKit|Put AI copilots and generated UI inside your app.|
+flohoeller/affectui|AffectUI|React components for showing what agents are doing.|
+openclaw/openclaw|OpenClaw|Personal AI assistant that runs on your own machine.|
+NousResearch/hermes-agent|Hermes Agent|Personal agent that learns as you use it.|
+langchain-ai/langchain|LangChain|Popular toolkit for building AI apps and agents.|
+langflow-ai/langflow|Langflow|Build AI workflows by connecting blocks.|
+bytedance/deer-flow|DeerFlow|Agent that researches and builds over long tasks.|
+agno-agi/agno|Agno|Python framework for fast, multi-agent systems.|
+openai/openai-agents-python|OpenAI Agents SDK|OpenAI's light framework for building agents.|
+agentscope-ai/agentscope|AgentScope|Build agents whose steps you can see.|
+simstudioai/sim|Sim|Build AI agent workflows on a visual canvas.|Zapier
+deepset-ai/haystack|Haystack|Python framework for search and AI question answering.|
+HKUDS/nanobot|nanobot|A very small personal AI agent.|
+assafelovic/gpt-researcher|GPT Researcher|Researches a topic online and writes a report.|
+
+[Agent safety and sandboxes] security sandbox guardrails prompt injection
+NVIDIA/SkillSpector|SkillSpector|Scans agent skills for malicious or risky content.|
+nolabs-ai/nono|nono|Limits what an AI agent can touch on your system.|
+eugene1g/agent-safehouse|Agent Safehouse|Sandboxes local agents so they only reach what they need.|
+smol-machines/smolvm|smolvm|Portable virtual machines for running agents safely.|
+e2b-dev/runtime|E2B Runtime|Safe cloud computers where agents can run code.|
+BitMiracle-AI/Dormice|Dormice|Safe places for agents to run code, on your own machine.|E2B Cloud
+strukto-ai/mirage|Mirage|Virtual filesystem that mounts S3, Drive and Slack for agents.|
+PrismorSec/prismor|Prismor|Watch, approve or block risky agent actions.|
+NVIDIA-NeMo/Guardrails|NeMo Guardrails|Programmable safety rules for language model apps.|
+usestrix/strix|Strix|AI that tests your app for security holes.|
+KeygraphHQ/shannon|Shannon|AI security tester for web apps and APIs.|
+opensandbox-group/OpenSandbox|OpenSandbox|Safe, isolated spaces for running AI agents.|E2B Cloud
+firecracker-microvm/firecracker|Firecracker|Starts tiny, secure virtual machines in moments.|
+TecharoHQ/anubis|Anubis|Protects websites from aggressive AI crawlers.|Cloudflare Turnstile
+
+[LLM testing and gateways] evals evaluation observability prompt router proxy
+promptfoo/promptfoo|promptfoo|Tests your prompts and AI apps for mistakes and attacks.|
+langfuse/langfuse|Langfuse|See what your AI app is doing and how well it answers.|LangSmith
+comet-ml/opik|Opik|Debug, evaluate and monitor AI apps.|LangSmith
+vibrantlabsai/ragas|Ragas|Evaluation for retrieval and agent apps.|
+traceloop/openllmetry|OpenLLMetry|Records what your AI app does, step by step.|
+mlflow/mlflow|MLflow|Track, evaluate and manage models and agents.|Weights & Biases
+gepa-ai/gepa|GEPA|Improves prompts and code by reflecting on failures.|
+BerriAI/litellm|LiteLLM|Use many AI providers through one connection.|OpenRouter
+Portkey-AI/gateway|Portkey Gateway|Fast AI gateway with routing and guardrails.|OpenRouter
+katanemo/plano|Plano|Sends each agent request to the right model and tracks it.|
+mangiucugna/json_repair|json_repair|Fixes the broken JSON that language models return.|
+QuantumNous/new-api|New API|One gateway for managing many AI providers.|OpenRouter
+AlexsJones/llmfit|llmfit|Tells you which AI models your computer can run.|
+microsoft/SkillOpt|SkillOpt|Automatically improves agent skills by testing them.|
+
+[Local models] llm offline private self-hosted gpu inference fine-tune
+Niko1221/Strata|Strata|Runs big AI models on an ordinary computer.|LM Studio
+ollama/ollama|Ollama|Run language models on your own machine.|
+ggml-org/llama.cpp|llama.cpp|Runs AI models on ordinary computers.|
+vllm-project/vllm|vLLM|Serves AI models to many users at high speed.|
+unslothai/unsloth|Unsloth|Fine-tune and run models faster with less memory.|
+mudler/LocalAI|LocalAI|Local, API-compatible engine for text, voice and images.|OpenAI API
+janhq/jan|Jan|Offline AI chat app for your desktop.|ChatGPT, LM Studio
+Mintplex-Labs/anything-llm|AnythingLLM|Chat with your documents using local or hosted models.|ChatGPT
+LibreChat-AI/LibreChat|LibreChat|One chat app for many AI providers, on your own server.|ChatGPT
+CherryHQ/cherry-studio|Cherry Studio|Desktop workspace for models and agents.|ChatGPT
+exo-explore/exo|exo|Runs large models across several of your devices.|
+MakazhanAlpamys/Soup|Soup|Fine-tune models from a single YAML file.|
+Lightning-AI/LitServe|LitServe|Build custom model servers in Python.|
+huggingface/transformers|Transformers|The standard library for using and training AI models.|
+hiyouga/LlamaFactory|LlamaFactory|Fine-tune many models with little or no code.|
+sgl-project/sglang|SGLang|Fast server for large AI models.|
+chatboxai/chatbox|Chatbox|Simple desktop chat app for many AI models.|ChatGPT
+ChatGPTNextWeb/NextChat|NextChat|Light AI chat app you can host in minutes.|ChatGPT
+SillyTavern/SillyTavern|SillyTavern|Chat interface for roleplay and storytelling with AI.|
+mozilla-ai/llamafile|llamafile|Runs an AI model from one single file.|
+jundot/omlx|oMLX|Runs AI models fast on Apple Silicon Macs.|LM Studio
+mlc-ai/web-llm|WebLLM|Runs AI models inside the browser.|
+
+[Image, video and voice] generative diffusion tts speech audio remotion
+Comfy-Org/ComfyUI|ComfyUI|Node-based studio for image and video models.|Midjourney
+invoke-ai/InvokeAI|InvokeAI|Image and video generation with a proper canvas.|Midjourney
+LykosAI/StabilityMatrix|Stability Matrix|Installs and manages image generation apps.|
+mcmonkeyprojects/SwarmUI|SwarmUI|Friendly interface on top of ComfyUI.|
+heygen-com/hyperframes|HyperFrames|Make and edit videos from code with your agent.|
+nexu-io/html-video|html-video|Turns HTML, CSS and data into MP4 videos.|
+kajisho5/ffmpeg-skill|FFmpeg Skill|Local video editing tools for coding agents.|
+howseen-ai/claude-motion-design|Claude Motion Design|Motion design videos made from HTML by an agent.|After Effects
+zhouxiaoka/autoclip|AutoClip|Cuts long videos into short clips locally.|OpusClip
+ggml-org/whisper.cpp|whisper.cpp|Speech to text on almost any device.|
+SYSTRAN/faster-whisper|faster-whisper|Speeds up Whisper transcription.|
+k2-fsa/sherpa-onnx|sherpa-onnx|Offline speech recognition and voices for apps.|
+OpenBMB/VoxCPM|VoxCPM|Multilingual speech generation and voice design.|ElevenLabs
+Neywa-Labs/mlx-audio|mlx-audio|Speech tools tuned for Apple Silicon.|
+dograh-hq/dograh|Dograh|Build AI phone and voice assistants on your own server.|Vapi, Retell
+openai/whisper|Whisper|Turns speech into text in many languages.|
+debpalash/VoiceStudio|VoiceStudio|Create and edit AI voices on your own computer.|ElevenLabs
+cjpais/Handy|Handy|Type by speaking, fully offline.|Wispr Flow, Superwhisper
+Zackriya-Solutions/meetily|Meetily|Private AI notes for your meetings.|Otter.ai, Granola
+OpenMontageInc/OpenMontage|OpenMontage|Makes and edits videos with AI agents.|
+QwenAudio/CosyVoice|CosyVoice|Text-to-speech in many languages.|ElevenLabs
+Wan-Video/Wan2.2|Wan|Creates video from text or images.|Runway, Sora
+huggingface/diffusers|Diffusers|Python library for AI image and video models.|
+upscayl/upscayl|Upscayl|Makes small images bigger and sharper with AI.|Topaz Gigapixel
+danielgatis/rembg|rembg|Removes image backgrounds.|remove.bg
+jianchang512/pyvideotrans|pyVideoTrans|Translates and dubs videos into other languages.|HeyGen
+Anjok07/ultimatevocalremovergui|Ultimate Vocal Remover|Separates vocals from music.|LALAL.AI
+Vincentwei1021/video-shotcraft|Video Shotcraft|Makes product promo videos with your coding agent.|
+
+== Developer tools ==
+
+[Web frameworks] frontend backend react javascript python website
+react/react|React|Build user interfaces from reusable pieces.|
+vercel/next.js|Next.js|Full framework for building React websites.|
+vuejs/core|Vue|Friendly framework for building web interfaces.|
+sveltejs/svelte|Svelte|Build web apps with very little code.|
+angular/angular|Angular|Google's complete framework for large web apps.|
+withastro/astro|Astro|Build fast content websites.|
+nuxt/nuxt|Nuxt|Full framework for building Vue websites.|
+solidjs/solid|SolidJS|Fast, simple framework for web interfaces.|
+preactjs/preact|Preact|A tiny version of React.|
+fastapi/fastapi|FastAPI|Build fast Python APIs with automatic docs.|
+django/django|Django|Complete Python framework for websites.|
+pallets/flask|Flask|Small, simple Python web framework.|
+laravel/framework|Laravel|Popular PHP framework for web apps.|
+rails/rails|Ruby on Rails|Build full web apps quickly in Ruby.|
+nestjs/nest|NestJS|Structured framework for Node.js servers.|
+expressjs/express|Express|Minimal web server for Node.js.|
+honojs/hono|Hono|Tiny web framework that runs anywhere.|
+gin-gonic/gin|Gin|Fast web framework for Go.|
+spring-projects/spring-boot|Spring Boot|Build Java services with little setup.|
+elysiajs/elysia|Elysia|Fast TypeScript web framework for Bun.|
+streamlit/streamlit|Streamlit|Turn Python scripts into shareable web apps.|
+gradio-app/gradio|Gradio|Quick web demos for AI models.|
+reflex-dev/reflex|Reflex|Build web apps using only Python.|
+TanStack/query|TanStack Query|Fetches and caches data in web apps.|
+pmndrs/zustand|Zustand|Simple state management for React.|
+trpc/trpc|tRPC|Type-safe APIs between your own frontend and backend.|
+gohugoio/hugo|Hugo|Builds static websites in milliseconds.|
+11ty/buildawesome|Eleventy|Simple static site generator.|
+
+[UI components and motion] react design system animation frontend icons
+shadcn-ui/ui|shadcn/ui|Accessible components you copy into your project and own.|
+magicuidesign/magicui|Magic UI|Animated components for landing pages.|
+radix-ui/primitives|Radix Primitives|Accessible React parts that you style yourself.|
+lucide-icons/lucide|Lucide|Consistent icon set for the web.|
+motiondivision/motion|Motion|Animation library for React and JavaScript.|
+pmndrs/react-three-fiber|React Three Fiber|Build 3D scenes with React.|
+formkit/auto-animate|AutoAnimate|Adds smooth transitions with one line.|
+unovue/reka-ui|Reka UI|Accessible building blocks for Vue.|
+knadh/oat|Oat|Tiny UI library made of plain semantic HTML.|
+codse/animata|Animata|Copy-and-paste animations and interactions.|
+gkurt/tegaki|Tegaki|Handwriting animation for any font.|
+guillermolg00/morphicons|Morphicons|Morphs any line icon into any other.|
+lucasmarkes/hairline|Hairline|Isometric line figures that react to the pointer.|
+bilalgursen/liquid-glass|Liquid Glass|Glass-style React controls drawn with WebGL.|
+Avijit07x/animateicons|AnimateIcons|Animated icons for React, Vue and Angular.|
+storybookjs/storybook|Storybook|Build and document interface components in isolation.|
+tailwindlabs/tailwindcss|Tailwind CSS|Style pages using small ready-made classes.|
+mui/material-ui|Material UI|Large set of React components in Google's style.|
+ant-design/ant-design|Ant Design|React components for business apps.|
+twbs/bootstrap|Bootstrap|The classic kit for building responsive pages.|
+saadeghi/daisyui|daisyUI|Simple, themeable components for Tailwind.|
+chakra-ui/chakra-ui|Chakra UI|Accessible React components that are easy to style.|
+mantinedev/mantine|Mantine|Over a hundred React components and helpers.|
+element-plus/element-plus|Element Plus|Component library for Vue 3.|
+mrdoob/three.js|Three.js|Show 3D graphics in the browser.|
+juliangarnier/anime|Anime.js|Light animation library for the web.|
+darkroomengineering/lenis|Lenis|Smooth scrolling for websites.|
+simple-icons/simple-icons|Simple Icons|Logos of popular brands as clean icons.|
+tabler/tabler-icons|Tabler Icons|Thousands of free line icons.|
+recharts/recharts|Recharts|Easy charts for React.|
+apache/echarts|Apache ECharts|Powerful interactive charts for the web.|Highcharts
+d3/d3|D3|Build any data visualisation you can imagine.|
+xyflow/xyflow|React Flow|Build node-based editors and diagrams.|
+satnaing/shadcn-admin|Shadcn Admin|Ready-made admin dashboard design.|
+ueberdosis/tiptap|Tiptap|Add a rich text editor to your app.|
+resend/react-email|React Email|Build good-looking emails with React.|
+mjmlio/mjml|MJML|Write emails that look right in every inbox.|
+
+[Apps and games] mobile desktop ios android game engine
+flutter/flutter|Flutter|One codebase for phone, web and desktop apps.|
+react/react-native|React Native|Build iPhone and Android apps with React.|
+expo/expo|Expo|The easiest way to start with React Native.|
+tauri-apps/tauri|Tauri|Build small, fast desktop apps with web tech.|
+electron/electron|Electron|Build desktop apps with JavaScript and HTML.|
+wailsapp/wails|Wails|Build desktop apps with Go and web tech.|
+tw93/Pake|Pake|Turns any website into a small desktop app.|
+ionic-team/capacitor|Capacitor|Turns web apps into phone apps.|
+AvaloniaUI/Avalonia|Avalonia|Build .NET apps for every platform.|
+JetBrains/compose-multiplatform|Compose Multiplatform|Build one Kotlin interface for phone, desktop and web.|
+godotengine/godot|Godot|Full 2D and 3D game engine.|Unity
+bevyengine/bevy|Bevy|Simple game engine written in Rust.|
+raysan5/raylib|raylib|Easy library for learning to make games.|
+phaserjs/phaser|Phaser|Make 2D games for the browser.|
+4ian/GDevelop|GDevelop|Make games without coding.|GameMaker
+Genymobile/scrcpy|scrcpy|See and control your Android phone from a computer.|
+fastlane/fastlane|fastlane|Automates building and releasing phone apps.|
+
+[Languages and runtimes] programming language
+microsoft/TypeScript|TypeScript|JavaScript with types that catch mistakes early.|
+rust-lang/rust|Rust|Fast language that prevents memory bugs.|
+golang/go|Go|Simple language for fast services and tools.|
+python/cpython|Python|The easy-to-read, general-purpose language.|
+nodejs/node|Node.js|Runs JavaScript outside the browser.|
+denoland/deno|Deno|Runs JavaScript and TypeScript, with safety built in.|
+oven-sh/bun|Bun|Runs JavaScript very fast, with common tools included.|
+JuliaLang/julia|Julia|Fast language for science and maths.|MATLAB
+gleam-lang/gleam|Gleam|Friendly, type-safe language for reliable systems.|
+
+[Editors]
+neovim/neovim|Neovim|Vim rebuilt to be extended, scripted in Lua.|
+zed-industries/zed|Zed|Fast native editor with live collaboration.|Sublime Text
+helix-editor/helix|Helix|Modal terminal editor with language support built in.|
+VSCodium/vscodium|VSCodium|VS Code builds without Microsoft telemetry.|Visual Studio Code
+coder/code-server|code-server|Run VS Code on a server and open it in a browser.|GitHub Codespaces
+microsoft/vscode|VS Code (source)|The open source code behind Visual Studio Code.|
+vim/vim|Vim|The classic keyboard-driven text editor.|
+notepad-plus-plus/notepad-plus-plus|Notepad++|Fast text and code editor for Windows.|
+micro-editor/micro|micro|Terminal text editor with familiar shortcuts.|
+lapce/lapce|Lapce|Fast code editor written in Rust.|
+LazyVim/LazyVim|LazyVim|Ready-made Neovim setup.|
+voideditor/void|Void|AI code editor you control.|Cursor
+eclipse-theia/theia|Theia|Build your own web or desktop code editor.|
+
+[Terminal and command line]
+ghostty-org/ghostty|Ghostty|Fast, native, GPU-accelerated terminal.|
+alacritty/alacritty|Alacritty|Minimal GPU-accelerated terminal.|
+tmux/tmux|tmux|Keep and split terminal sessions.|
+starship/starship|Starship|A quick, customisable prompt for any shell.|
+junegunn/fzf|fzf|Fuzzy finder for files, history and anything else.|
+BurntSushi/ripgrep|ripgrep|Searches code recursively and respects gitignore.|
+sharkdp/bat|bat|A file viewer with syntax highlighting and Git marks.|
+casey/just|just|Save and run project commands.|
+sxyazi/yazi|Yazi|Very fast terminal file manager.|
+zellij-org/zellij|Zellij|Terminal workspace with helpful on-screen hints.|
+Wilfred/difftastic|Difftastic|Diffs that understand code structure.|
+alexpasmantier/television|Television|Fast fuzzy finder with channels for files, Git and more.|
+PaulJuliusMartinez/jless|jless|Read and search JSON in the terminal.|
+domcyrus/rustnet|RustNet|Shows which apps are using your network.|
+matthart1983/netwatch|NetWatch|Network diagnostics in your terminal.|
+productdevbook/port-killer|Port Killer|Find and free busy ports.|
+red-data-tools/YouPlot|YouPlot|Draws charts in the terminal from piped data.|
+unhappychoice/gitlogue|gitlogue|Replays Git history like a film in your terminal.|
+charmbracelet/vhs|VHS|Records terminal demos from a script.|
+ohmyzsh/ohmyzsh|Oh My Zsh|Themes and plugins for the Zsh shell.|
+microsoft/terminal|Windows Terminal|Modern terminal for Windows.|
+kovidgoyal/kitty|kitty|Fast terminal with images, tabs and splits.|
+wezterm/wezterm|WezTerm|Terminal you can shape with Lua.|
+Eugeny/tabby|Tabby|Terminal with a built-in SSH manager.|Termius
+warpdotdev/warp|Warp|Modern terminal with AI built in.|
+fish-shell/fish-shell|fish|Friendly shell with smart suggestions.|
+nushell/nushell|Nushell|Shell that treats output as tables of data.|
+PowerShell/PowerShell|PowerShell|Shell and scripting for every system.|
+JanDeDobbeleer/oh-my-posh|Oh My Posh|Good-looking prompt for any shell.|
+ajeetdsouza/zoxide|zoxide|Jump to folders you use often.|
+atuinsh/atuin|Atuin|Searchable shell history, synced between machines.|
+sharkdp/fd|fd|Finds files quickly.|
+eza-community/eza|eza|A nicer way to list files.|
+jqlang/jq|jq|Search and change JSON from the command line.|
+antonmedv/fx|fx|Browse JSON in your terminal.|
+yorukot/superfile|superfile|Good-looking terminal file manager.|
+aristocratos/btop|btop|Shows processor, memory and disk use.|
+nicolargo/glances|Glances|Watch your system from the terminal or browser.|
+fastfetch-cli/fastfetch|Fastfetch|Shows your system details in the terminal.|
+tldr-pages/tldr|tldr|Short, clear examples for terminal commands.|
+nvbn/thefuck|The Fuck|Fixes your last mistyped command.|
+charmbracelet/glow|Glow|Reads Markdown nicely in the terminal.|
+charmbracelet/gum|Gum|Adds menus and prompts to shell scripts.|
+charmbracelet/bubbletea|Bubble Tea|Build terminal apps in Go.|
+ratatui/ratatui|Ratatui|Build terminal apps in Rust.|
+Textualize/textual|Textual|Build terminal and web apps in Python.|
+Textualize/rich|Rich|Colour, tables and progress bars for Python output.|
+sharkdp/hyperfine|hyperfine|Measures how fast commands run.|
+asciinema/asciinema|asciinema|Records and shares terminal sessions.|
+google/zx|zx|Write shell scripts in JavaScript.|
+pranshuparmar/witr|witr|Explains why a program is running.|
+curl/curl|curl|Sends and downloads data from web addresses.|
+schollz/croc|croc|Sends files between two computers securely.|
+
+[Package and version managers] install packages npm python node
+jdx/mise|mise|Manages language versions, env vars and tasks.|
+flox/flox|Flox|Reproducible dev environments you can share.|
+topgrade-rs/topgrade|Topgrade|Upgrades everything on your machine at once.|
+astral-sh/uv|uv|Very fast Python package and project manager.|
+Homebrew/brew|Homebrew|Installs apps and tools on Mac and Linux.|
+ScoopInstaller/Scoop|Scoop|Installs command-line tools on Windows.|
+microsoft/winget-cli|WinGet|Microsoft's app installer for Windows.|
+Devolutions/UniGetUI|UniGetUI|One simple window for Windows app installers.|
+pnpm/pnpm|pnpm|Fast JavaScript package manager that saves disk space.|
+python-poetry/poetry|Poetry|Manages Python projects and packages.|
+pyenv/pyenv|pyenv|Switch between Python versions.|
+nvm-sh/nvm|nvm|Switch between Node.js versions.|
+asdf-vm/asdf|asdf|One version manager for every language.|
+NixOS/nix|Nix|Packages and setups that work the same everywhere.|
+verdaccio/verdaccio|Verdaccio|Host your own private npm packages.|
+
+[Code quality and build tools] lint format bundler build monorepo
+renovatebot/renovate|Renovate|Opens pull requests to update dependencies.|
+astral-sh/ruff|Ruff|Very fast Python linter and formatter.|
+biomejs/biome|Biome|One fast tool to format and lint web projects.|
+fallow-rs/fallow|Fallow|Finds dead and duplicated code in TypeScript projects.|
+ast-grep/ast-grep|ast-grep|Search and rewrite code by structure.|
+vitejs/vite|Vite|Starts and builds web projects very quickly.|
+evanw/esbuild|esbuild|Packs JavaScript files for the web, extremely fast.|
+webpack/webpack|webpack|Packs JavaScript files for the web, highly adjustable.|
+vercel/turborepo|Turborepo|Speeds up builds in large projects.|
+nrwl/nx|Nx|Manages many projects in one repository.|
+eslint/eslint|ESLint|Finds problems in JavaScript code.|
+prettier/prettier|Prettier|Formats your code the same way every time.|
+psf/black|Black|Formats Python code automatically.|
+python/mypy|mypy|Checks types in Python code.|
+koalaman/shellcheck|ShellCheck|Finds mistakes in shell scripts.|
+golangci/golangci-lint|golangci-lint|Runs many Go code checks at once.|
+semantic-release/semantic-release|semantic-release|Handles version numbers and releases for you.|
+compiler-explorer/compiler-explorer|Compiler Explorer|See the machine code your program becomes.|
+
+[Git and CI]
+go-gitea/gitea|Gitea|Host your own code, like a small private GitHub.|GitHub, Bitbucket
+gogs/gogs|Gogs|Tiny code hosting for your own server.|GitHub
+jesseduffield/lazygit|lazygit|Terminal interface for everyday Git.|GitKraken, Tower
+jenkinsci/jenkins|Jenkins|Automation server with a very large plugin library.|CircleCI
+woodpecker-ci/woodpecker|Woodpecker CI|Simple container-based CI.|CircleCI, Travis CI
+argoproj/argo-cd|Argo CD|GitOps deployments for Kubernetes.|
+dagger/dagger|Dagger|Write build and test steps in code and run them anywhere.|CircleCI
+nektos/act|act|Run GitHub Actions on your own machine.|
+jj-vcs/jj|Jujutsu|Git-compatible version control that is easier to use.|
+bahdotsh/wrkflw|wrkflw|Validate and run GitHub Actions locally.|
+wfxr/forgit|forgit|Interactive Git commands powered by fzf.|
+initialcommit-com/git-sim|Git-Sim|Shows what a Git command will do before you run it.|
+git/git|Git|Tracks every change to your code.|
+cli/cli|GitHub CLI|Use GitHub from the terminal.|
+desktop/desktop|GitHub Desktop|Use Git without the command line.|GitKraken, Tower
+gitui-org/gitui|GitUI|Fast terminal app for Git.|
+dandavison/delta|delta|Makes Git changes easier to read.|
+harness/harness|Harness Open Source|Code hosting with automatic builds and tests.|GitHub
+
+[API and testing]
+hoppscotch/hoppscotch|Hoppscotch|Test REST, GraphQL and WebSocket APIs from the browser.|Postman
+usebruno/bruno|Bruno|API client that saves collections as plain files in your repo.|Postman
+Kong/insomnia|Insomnia|Desktop client for REST, GraphQL, gRPC and WebSockets.|Postman
+httpie/cli|HTTPie|Command-line HTTP client with readable syntax and coloured output.|
+microsoft/playwright|Playwright|Browser testing across Chromium, Firefox and WebKit.|BrowserStack Automate
+cypress-io/cypress|Cypress|End-to-end and component tests that run inside the browser.|
+grafana/k6|k6|Load tests written in JavaScript and run from the command line.|LoadRunner, BlazeMeter
+mockoon/mockoon|Mockoon|Run mock REST APIs locally in seconds.|
+swagger-api/swagger-ui|Swagger UI|Interactive API docs generated from an OpenAPI file.|
+scalar/scalar|Scalar|Modern API reference pages with a built-in request client.|ReadMe
+stoplightio/prism|Prism|Turns an OpenAPI file into a mock server.|
+mock-server/mockserver-monorepo|MockServer|Mock and inspect HTTP services in tests.|
+hey-api/hey-api|Hey API|Generates typed SDKs and validators from API specs.|
+Julien-cpsn/ATAC|ATAC|A Postman-like API client in the terminal.|Postman
+Orange-OpenSource/hurl|Hurl|Run and test HTTP requests written in plain text.|
+mountain-loop/yaak|Yaak|Clean desktop app for testing APIs.|Postman
+typicode/json-server|JSON Server|Creates a fake API from a JSON file.|
+vitest-dev/vitest|Vitest|Fast tests for modern JavaScript projects.|
+jestjs/jest|Jest|Popular JavaScript testing framework.|
+SeleniumHQ/selenium|Selenium|Automates browsers for testing.|
+puppeteer/puppeteer|Puppeteer|Controls Chrome and Firefox from code.|
+appium/appium|Appium|Automated tests for phone apps.|
+mobile-dev-inc/Maestro|Maestro|Simple tests for phone and web apps.|
+mswjs/msw|MSW|Fakes API replies while you build and test.|
+OpenAPITools/openapi-generator|OpenAPI Generator|Creates API code from a description file.|
+Redocly/redoc|Redoc|Clean API reference pages.|ReadMe
+Kong/kong|Kong Gateway|Controls and protects API traffic.|Apigee
+locustio/locust|Locust|Load tests written in Python.|LoadRunner
+mitmproxy/mitmproxy|mitmproxy|See and change your app's web traffic.|Charles Proxy, Fiddler
+GoogleChrome/lighthouse|Lighthouse|Checks a website's speed and quality.|
+floci-io/floci|Floci|Fake AWS on your computer for testing.|LocalStack
+
+[Databases]
+postgres/postgres|PostgreSQL|The general-purpose relational database.|Oracle Database, SQL Server
+valkey-io/valkey|Valkey|In-memory key-value store, forked from Redis.|Redis Enterprise
+duckdb/duckdb|DuckDB|Analytical SQL database that runs inside your process.|
+ClickHouse/ClickHouse|ClickHouse|Column database for real-time analytics on large data.|Snowflake, BigQuery
+dbeaver/dbeaver|DBeaver|Desktop client for nearly any SQL database.|DataGrip, TablePlus
+qdrant/qdrant|Qdrant|Vector database for similarity search.|Pinecone
+meilisearch/meilisearch|Meilisearch|Fast, typo-tolerant search engine with a simple API.|Algolia
+typesense/typesense|Typesense|In-memory search engine tuned for instant results.|Algolia
+baserow/baserow|Baserow|Build databases and small apps without code.|Airtable
+drizzle-team/drizzle-orm|Drizzle ORM|Use databases from TypeScript, close to plain SQL.|
+prisma/orm|Prisma|Use databases from Node.js and TypeScript.|
+TabularisDB/tabularis|Tabularis|Desktop SQL workspace with a plugin system.|TablePlus, DataGrip
+clidey/whodb|WhoDB|Light database explorer in the browser.|TablePlus
+tconbeer/harlequin|Harlequin|A SQL editor for your terminal.|
+Maxteabag/sqlit|sqlit|Friendly terminal interface for SQL databases.|
+dolthub/dolt|Dolt|SQL database you can branch and merge like Git.|
+electric-sql/pglite|PGlite|Postgres that runs in the browser or Node.|
+sqlite/sqlite|SQLite|Small database stored in a single file.|
+redis/redis|Redis|Very fast in-memory data store.|
+elastic/elasticsearch|Elasticsearch|Search and analyse large amounts of data.|
+tursodatabase/turso|Turso|A new, SQLite-compatible database in Rust.|
+milvus-io/milvus|Milvus|Large-scale search database for AI.|Pinecone
+neo4j/neo4j|Neo4j|Stores data as connected graphs.|
+influxdata/influxdb|InfluxDB|Database for metrics and events over time.|
+questdb/questdb|QuestDB|Very fast database for time-based data.|
+pingcap/tidb|TiDB|MySQL-compatible database that scales out.|Amazon Aurora
+neondatabase/neon|Neon|Postgres that scales up and down by itself.|Amazon Aurora
+sqlitebrowser/sqlitebrowser|DB Browser for SQLite|View and edit SQLite files.|
+beekeeper-studio/beekeeper-studio|Beekeeper Studio|Easy desktop app for databases.|TablePlus, DataGrip
+qishibo/AnotherRedisDesktopManager|Another Redis Desktop Manager|Desktop app for browsing Redis.|
+drawdb-io/drawdb|drawDB|Draw your database design in the browser.|dbdiagram.io
+chartdb/chartdb|ChartDB|See your database as a diagram.|dbdiagram.io
+teableio/teable|Teable|Spreadsheet built on a real database.|Airtable
+
+[Data and pipelines] etl big data science notebook streaming
+apache/airflow|Apache Airflow|Schedules and monitors data jobs in Python.|
+apache/spark|Apache Spark|Processes very large data sets.|Databricks
+apache/kafka|Apache Kafka|Moves streams of events between systems.|Amazon Kinesis
+apache/flink|Apache Flink|Processes live data as it arrives.|
+PrefectHQ/prefect|Prefect|Runs and watches Python data jobs.|
+dagster-io/dagster|Dagster|Builds and tracks data jobs.|
+dbt-labs/dbt|dbt|Transforms data in your warehouse with SQL.|
+pandas-dev/pandas|pandas|Work with tables of data in Python.|
+pola-rs/polars|Polars|Very fast data tables for Python and Rust.|
+jupyterlab/jupyterlab|JupyterLab|Interactive notebooks for data and code.|
+marimo-team/marimo|marimo|Python notebooks that stay in sync.|
+plotly/dash|Dash|Build data dashboards in Python.|
+HumanSignal/label-studio|Label Studio|Label images, text and audio for AI training.|Labelbox
+ultralytics/ultralytics|Ultralytics YOLO|Finds objects in images and video.|
+
+[Backend and auth]
+supabase/supabase|Supabase|Postgres with auth, storage, realtime and generated APIs.|Firebase
+appwrite/appwrite|Appwrite|Ready-made logins, database and storage for your app.|Firebase
+keycloak/keycloak|Keycloak|One login for all your apps.|Auth0, Okta
+zitadel/zitadel|ZITADEL|Logins and passkeys for apps with many customers.|Auth0, Okta
+ory/kratos|Ory Kratos|Adds sign-up and login to your app, with your own design.|Auth0
+better-auth/better-auth|Better Auth|Authentication framework for TypeScript apps.|Clerk, Auth0
+hasura/graphql-engine|Hasura|Instant GraphQL APIs over your databases.|AWS AppSync
+strapi/strapi|Strapi|Manage content in one place and show it on any site or app.|Contentful
+payloadcms/payload|Payload|Code-first CMS that lives inside a Next.js app.|Contentful, Sanity
+novuhq/novu|Novu|One API for email, SMS, push and in-app notifications.|Knock, OneSignal
+prest/prest|pREST|Instant REST and MCP APIs over Postgres.|
+triggerdotdev/trigger.dev|Trigger.dev|Long-running background jobs and AI workflows.|
+AmanVarshney01/create-better-t-stack|Better T Stack|Starts a TypeScript project with the tools you pick.|
+goauthentik/authentik|authentik|One login for all your apps.|Okta, Auth0
+authelia/authelia|Authelia|Adds login and two-step checks to your sites.|Okta
+nextauthjs/next-auth|Auth.js|Login for web apps.|Auth0
+TryGhost/Ghost|Ghost|Publish a blog, newsletter and memberships.|Substack, Medium
+PostgREST/postgrest|PostgREST|Turns a Postgres database into an API.|
+medusajs/medusa|Medusa|Build your own online store.|Shopify
+saleor/saleor|Saleor|Online store engine for developers.|Shopify
+livekit/livekit|LiveKit|Add live video, voice and AI to your app.|Twilio, Agora
+temporalio/temporal|Temporal|Runs long jobs that survive crashes.|AWS Step Functions
+
+[Deploy and hosting]
+coollabsio/coolify|Coolify|Deploy apps and databases to your own servers.|Heroku, Vercel, Netlify
+dokku/dokku|Dokku|Git-push deploys on a single server.|Heroku
+caprover/caprover|CapRover|App platform with one-click installs and automatic HTTPS.|Heroku
+kubernetes/kubernetes|Kubernetes|Schedule and scale containers across machines.|Amazon ECS
+k3s-io/k3s|K3s|Lightweight Kubernetes in a single binary.|
+opentofu/opentofu|OpenTofu|Set up servers and cloud services from files. Based on Terraform.|Terraform
+pulumi/pulumi|Pulumi|Set up cloud services using ordinary code.|AWS CloudFormation, Terraform
+ansible/ansible|Ansible|Configure servers over SSH, no agents needed.|
+caddyserver/caddy|Caddy|Web server that sets up HTTPS on its own.|
+traefik/traefik|Traefik|Sends web traffic to the right app, automatically.|
+portainer/portainer|Portainer|Web interface for managing containers.|Docker Desktop
+podman-container-tools/podman|Podman|Run containers without a daemon or root.|Docker Desktop
+basecamp/kamal|Kamal|Zero-downtime container deploys to any server.|Heroku
+Dokploy/dokploy|Dokploy|Deploy apps and databases with a clean dashboard.|Heroku, Vercel, Netlify
+psviderski/uncloud|Uncloud|Run containers across a few servers, without Kubernetes.|
+kubero-dev/kubero|Kubero|Heroku-style deploys on your Kubernetes cluster.|Heroku
+elliothux/open-compute|Open Compute|Run Cloudflare Workers apps on your own servers.|Cloudflare Workers
+skyhook-io/radar|Radar|Kubernetes interface that agents can use too.|
+metalbear-co/mirrord|mirrord|Run local code as if it were inside your cluster.|
+moby/moby|Docker Engine|Packs apps into containers that run anywhere.|
+docker/compose|Docker Compose|Runs several containers from one file.|
+jesseduffield/lazydocker|lazydocker|Manage Docker from the terminal.|Docker Desktop
+wagoodman/dive|dive|Shows what takes up space in a container image.|
+abiosoft/colima|Colima|Runs containers on a Mac.|Docker Desktop
+louislam/dockge|Dockge|Simple web page for managing Docker Compose.|
+helm/helm|Helm|Installs apps on Kubernetes.|
+derailed/k9s|K9s|Manage Kubernetes from the terminal.|
+kubernetes/minikube|minikube|Runs Kubernetes on your own computer.|
+rancher/rancher|Rancher|Manage many Kubernetes clusters.|
+nginx/nginx|NGINX|Fast web server and load balancer.|
+NginxProxyManager/nginx-proxy-manager|Nginx Proxy Manager|Set up web addresses and HTTPS with clicks.|
+1Panel-dev/1Panel|1Panel|Manage a Linux server from the browser.|cPanel
+fatedier/frp|frp|Makes a local server reachable from the internet.|ngrok
+cloudflare/cloudflared|cloudflared|Connects local servers to Cloudflare safely.|
+coder/coder|Coder|Cloud workspaces on your own servers.|GitHub Codespaces
+dockur/windows|Windows in Docker|Runs Windows inside a container.|
+community-scripts/ProxmoxVE|Proxmox VE Helper-Scripts|One-command installs for Proxmox servers.|
+seaweedfs/seaweedfs|SeaweedFS|Stores billions of files across servers.|Amazon S3
+
+[Monitoring]
+grafana/grafana|Grafana|Dashboards for metrics, logs and traces.|Datadog
+prometheus/prometheus|Prometheus|Collects metrics and fires alerts.|Datadog, New Relic
+SigNoz/signoz|SigNoz|Logs, metrics and traces in one place, built on OpenTelemetry.|Datadog, New Relic
+netdata/netdata|Netdata|Per-second server metrics with almost no setup.|Datadog
+louislam/uptime-kuma|Uptime Kuma|Tells you when your websites go down.|UptimeRobot, Pingdom
+open-telemetry/opentelemetry-collector|OpenTelemetry Collector|Receives and forwards telemetry to any backend.|
+grafana/loki|Loki|Log storage that indexes labels instead of full text.|Splunk
+jaegertracing/jaeger|Jaeger|Follows a request through many services to find slow spots.|
+openobserve/openobserve|OpenObserve|Logs, metrics and traces on cheap object storage.|Splunk, Datadog
+TwiN/gatus|Gatus|Health checks and status page from one config file.|Pingdom, UptimeRobot
+henrygd/beszel|Beszel|Lightweight server monitoring with history and alerts.|Datadog
+amir20/dozzle|Dozzle|Live container logs in the browser.|
+muety/wakapi|Wakapi|Shows how much time you spend coding.|WakaTime
+VictoriaMetrics/VictoriaMetrics|VictoriaMetrics|Fast, low-cost storage for metrics.|Datadog
+elastic/kibana|Kibana|Charts and search for Elasticsearch data.|Splunk
+influxdata/telegraf|Telegraf|Collects metrics from almost anything.|
+vectordotdev/vector|Vector|Collects and routes logs and metrics.|
+apache/skywalking|Apache SkyWalking|Finds slow parts in large systems.|New Relic
+allinurl/goaccess|GoAccess|Live report from your web server logs.|
+
+[Security]
+aquasecurity/trivy|Trivy|Scans containers, code and cloud config for problems.|Snyk
+gitleaks/gitleaks|Gitleaks|Finds secrets committed to Git.|GitGuardian
+semgrep/semgrep|Semgrep|Static analysis with rules that look like code.|Checkmarx, Snyk
+zaproxy/zaproxy|ZAP|Web application security scanner.|Burp Suite
+openbao/openbao|OpenBao|Secrets management, forked from Vault.|HashiCorp Vault
+Infisical/infisical|Infisical|Share secrets and config across teams and services.|Doppler, HashiCorp Vault
+getsops/sops|SOPS|Encrypts values inside YAML, JSON and env files.|
+wazuh/wazuh|Wazuh|Threat detection and security monitoring.|Splunk
+gchq/CyberChef|CyberChef|Encode, decrypt and convert data in the browser.|
+NationalSecurityAgency/ghidra|Ghidra|Takes apart software to study how it works.|IDA Pro
+trufflesecurity/trufflehog|TruffleHog|Finds leaked passwords and keys.|GitGuardian
+projectdiscovery/nuclei|Nuclei|Scans systems for known security holes.|Nessus
+fail2ban/fail2ban|Fail2Ban|Blocks repeated failed login attempts.|
+CISOfy/lynis|Lynis|Checks how secure your Linux or Mac is.|
+crowdsecurity/crowdsec|CrowdSec|Blocks attackers using shared community data.|
+chaitin/SafeLine|SafeLine|Firewall that protects your web apps.|Cloudflare WAF
+osquery/osquery|osquery|Ask questions about a computer using SQL.|
+lissy93/web-check|Web Check|Shows useful facts about any website.|
+MobSF/Mobile-Security-Framework-MobSF|MobSF|Security tests for phone apps.|
+WerWolv/ImHex|ImHex|Looks inside raw files byte by byte.|
+
+[Analytics]
+PostHog/posthog|PostHog|Product analytics, session replay and feature flags.|Mixpanel, Amplitude, LaunchDarkly
+plausible/analytics|Plausible|Simple web analytics without cookies.|Google Analytics
+umami-software/umami|Umami|Small, privacy-focused web analytics.|Google Analytics
+matomo-org/matomo|Matomo|Full web analytics on your own server.|Google Analytics
+metabase/metabase|Metabase|Ask questions of your data and share dashboards.|Tableau, Looker
+apache/superset|Apache Superset|Data exploration and dashboards at scale.|Tableau, Power BI
+Unleash/unleash|Unleash|Feature flags with gradual rollouts.|LaunchDarkly
+growthbook/growthbook|GrowthBook|Feature flags and A/B tests on your own data.|LaunchDarkly, Optimizely
+getredash/redash|Redash|Query your data and share charts.|Looker
+Swetrix/swetrix|Swetrix|Private, cookieless website analytics.|Google Analytics
+
+[Automation and internal tools]
+activepieces/activepieces|Activepieces|Visual automation between apps.|Zapier, Make
+windmill-labs/windmill|Windmill|Turns scripts into workflows and internal tools.|Retool, Zapier
+node-red/node-red|Node-RED|Wire together devices, APIs and services visually.|Zapier
+appsmithorg/appsmith|Appsmith|Build internal tools by dragging components.|Retool
+dagucloud/dagu|Dagu|Workflow scheduler in one binary, defined in YAML.|
+kestra-io/kestra|Kestra|Automates and schedules any kind of work.|
+huginn/huginn|Huginn|Agents that watch the web and act for you.|Zapier, IFTTT
+ToolJet/ToolJet|ToolJet|Build internal tools with drag and drop.|Retool
+Budibase/budibase|Budibase|Build internal apps and automations quickly.|Retool
+
+[Docs and diagrams] documentation markdown comments
+mermaid-js/mermaid|Mermaid|Diagrams written as text.|Lucidchart
+meta/docusaurus|Docusaurus|Documentation sites from Markdown.|GitBook, ReadMe
+squidfunk/mkdocs-material|Material for MkDocs|Polished documentation sites from Markdown.|GitBook
+umputun/remark42|Remark42|Privacy-focused comments for your site.|Disqus
+
+== Everyday apps ==
+
+[Notes and documents] notes pdf wiki office writing
+FrigadeHQ/yogurt|Yogurt|Private AI meeting notes that stay on your Mac.|Granola
+AppFlowy-IO/AppFlowy|AppFlowy|Notes, wikis and projects with local data.|Notion
+papra-hq/papra|Papra|Minimal document archive.|
+laurent22/joplin|Joplin|Private notes that sync across devices.|Evernote
+logseq/logseq|Logseq|Notes that link together like an outline.|Roam Research
+usememos/memos|Memos|Quick notes on your own server.|Google Keep
+siyuan-note/siyuan|SiYuan|Private notes and knowledge base.|Notion
+TriliumNext/Trilium|Trilium|Organise a large personal knowledge base.|Evernote
+toeverything/AFFiNE|AFFiNE|Docs, whiteboards and tables in one place.|Notion, Miro
+docmost/docmost|Docmost|Team wiki and documents.|Confluence, Notion
+BookStackApp/BookStack|BookStack|Simple wiki organised like books.|Confluence
+requarks/wiki|Wiki.js|Fast, good-looking wiki.|Confluence
+suitenumerique/docs|Docs|Write documents together.|Google Docs
+marktext/marktext|MarkText|Clean Markdown writing app.|Typora
+Stirling-Tools/Stirling-PDF|Stirling PDF|Edit, merge, split and convert PDFs.|Adobe Acrobat
+alam00000/bentopdf|BentoPDF|Private PDF tools in your browser.|Adobe Acrobat, Smallpdf
+sumatrapdfreader/sumatrapdf|SumatraPDF|Small, fast PDF and ebook reader.|Adobe Acrobat
+ocrmypdf/OCRmyPDF|OCRmyPDF|Makes scanned PDFs searchable.|
+paperless-ngx/paperless-ngx|Paperless-ngx|Scan, sort and search your paper documents.|
+docusealco/docuseal|DocuSeal|Sign documents online.|DocuSign
+documenso/documenso|Documenso|Send and sign documents.|DocuSign
+jgm/pandoc|Pandoc|Converts almost any document format to another.|
+kovidgoyal/calibre|calibre|Manage, convert and read ebooks.|
+Automattic/harper|Harper|Private grammar checker.|Grammarly
+LibreTranslate/LibreTranslate|LibreTranslate|Translate text on your own server.|Google Translate
+slidevjs/slidev|Slidev|Make slides from Markdown.|PowerPoint
+
+[Photos, video and music] media player streaming screen recorder editor
+jub0t/Concat|Concat|Simple video editor that agents can also use.|CapCut
+immich-app/immich|Immich|Back up and browse your photos privately.|Google Photos, iCloud Photos
+ente/ente|Ente|Encrypted photo backup for all your devices.|Google Photos, iCloud Photos
+photoprism/photoprism|PhotoPrism|Organises your photo library with AI.|Google Photos
+jellyfin/jellyfin|Jellyfin|Stream your own films, shows and music.|Plex
+xbmc/xbmc|Kodi|Home theatre app for your TV.|
+videolan/vlc|VLC|Plays almost any video or audio file.|
+mpv-player/mpv|mpv|Light, powerful video player.|
+iina/iina|IINA|Modern video player for Mac.|QuickTime
+navidrome/navidrome|Navidrome|Stream your own music collection.|Spotify
+advplyr/audiobookshelf|Audiobookshelf|Your own audiobook and podcast server.|Audible
+obsproject/obs-studio|OBS Studio|Record your screen and stream live.|Camtasia
+OpenCut-app/OpenCut|OpenCut|Simple video editor for web, desktop and phone.|CapCut
+mltframework/shotcut|Shotcut|Free video editor for every computer.|Adobe Premiere Pro
+mifi/lossless-cut|LosslessCut|Cuts video and audio without losing quality.|
+HandBrake/HandBrake|HandBrake|Converts and shrinks videos.|
+FFmpeg/FFmpeg|FFmpeg|Converts any video or audio from the command line.|
+yt-dlp/yt-dlp|yt-dlp|Saves video and audio from many websites.|
+CapSoftware/Cap|Cap|Record your screen and share a link.|Loom
+alyssaxuu/screenity|Screenity|Screen recorder for Chrome.|Loom
+webadderallorg/Recordly|Recordly|Makes polished demo videos from your screen.|Screen Studio
+
+[Create and design] design drawing 3d art graphics
+penpot/penpot|Penpot|Design and prototyping in the browser.|Figma
+excalidraw/excalidraw|Excalidraw|Whiteboard with a hand-drawn look.|Miro, Lucidchart
+blender/blender|Blender|Make 3D models, animation and films.|Cinema 4D, Maya
+FreeCAD/FreeCAD|FreeCAD|Design 3D parts and products.|AutoCAD, SolidWorks
+KDE/krita|Krita|Digital painting and drawing.|Adobe Photoshop
+inkscape/inkscape|Inkscape|Draw logos and vector art.|Adobe Illustrator
+darktable-org/darktable|darktable|Edit and organise RAW photos.|Adobe Lightroom
+GraphiteEditor/Graphite|Graphite|Vector and image editor in the browser.|Adobe Illustrator
+audacity/audacity|Audacity|Record and edit sound.|Adobe Audition
+musescore/MuseScore|MuseScore Studio|Write and play sheet music.|Sibelius
+motion-canvas/motion-canvas|Motion Canvas|Make explainer animations with code.|After Effects
+3b1b/manim|Manim|Animations that explain maths.|
+ImageMagick/ImageMagick|ImageMagick|Edits images from the command line.|
+
+[Files and backup] cloud storage sync download convert
+FortoGraphy/prism-download-manager|Prism Download Manager|Fast downloads with browser support.|Internet Download Manager
+localsend/localsend|LocalSend|Send files to nearby devices without internet.|AirDrop
+syncthing/syncthing|Syncthing|Keeps folders in sync between your devices.|Dropbox
+nextcloud/server|Nextcloud|Your own cloud for files, calendar and contacts.|Google Drive, Dropbox
+cloudreve/cloudreve|Cloudreve|Your own file storage and sharing site.|Google Drive
+9001/copyparty|copyparty|Turns any device into a file server.|
+rclone/rclone|rclone|Copies files between cloud storage services.|
+restic/restic|restic|Fast, encrypted backups.|Backblaze
+kopia/kopia|Kopia|Encrypted backups with a simple app.|Backblaze
+borgbackup/borg|BorgBackup|Backups that save space and stay private.|
+cryptomator/cryptomator|Cryptomator|Locks your files before they reach the cloud.|
+KnifeLemon/Filee|Filee|Converts hundreds of file types offline.|CloudConvert
+C4illin/ConvertX|ConvertX|Your own online file converter.|CloudConvert
+files-community/Files|Files|Modern file manager for Windows.|
+qbittorrent/qBittorrent|qBittorrent|Torrent downloader without ads.|
+agalwood/Motrix|Motrix|Clean, full-featured download manager.|Internet Download Manager
+GopeedLab/gopeed|Gopeed|Fast download manager for every device.|Internet Download Manager
+
+[Teams and business] chat crm project management support marketing
+makeplane/plane|Plane|Issues, sprints and roadmaps.|Jira, Linear
+abhinavxd/libredesk|Libredesk|Customer support desk in a single binary.|Zendesk, Intercom
+mattermost/mattermost|Mattermost|Private team chat.|Slack
+RocketChat/Rocket.Chat|Rocket.Chat|Secure team chat you host.|Slack
+zulip/zulip|Zulip|Team chat organised by topic.|Slack
+element-hq/element-web|Element|Secure, encrypted messaging.|Slack, WhatsApp
+jitsi/jitsi-meet|Jitsi Meet|Video calls with nothing to install.|Zoom, Google Meet
+twentyhq/twenty|Twenty|Modern CRM for sales teams.|Salesforce, HubSpot
+odoo/odoo|Odoo|Apps for running a whole business.|SAP
+frappe/erpnext|ERPNext|Accounting, stock and HR in one system.|SAP, NetSuite
+calcom/cal.diy|Cal.diy|Lets people book time with you.|Calendly
+chatwoot/chatwoot|Chatwoot|Chat and email support for customers.|Intercom, Zendesk
+knadh/listmonk|listmonk|Sends newsletters from your own server.|Mailchimp
+gitroomhq/postiz-app|Postiz|Schedule posts for many social networks.|Buffer, Hootsuite
+formbricks/formbricks|Formbricks|Surveys and feedback forms.|Typeform, Qualtrics
+dubinc/dub.link|Dub|Short links with click tracking.|Bitly
+hcengineering/platform|Huly|Projects, chat and documents together.|Linear, Slack, Notion
+wekan/wekan|WeKan|Simple boards for organising tasks.|Trello
+every-app/open-seo|OpenSEO|Research keywords and track search ranking.|Semrush, Ahrefs
+
+[Personal life] budget tasks bookmarks recipes reading cv resume
+actualbudget/actual|Actual Budget|Plan and track your money.|YNAB
+firefly-iii/firefly-iii|Firefly III|Keeps track of your personal finances.|YNAB
+super-productivity/super-productivity|Super Productivity|To-do list with a timer.|Todoist
+ActivityWatch/activitywatch|ActivityWatch|Shows where your computer time goes.|RescueTime
+karakeep-app/karakeep|Karakeep|Save links, notes and images in one place.|Raindrop.io
+linkwarden/linkwarden|Linkwarden|Save and organise web pages with others.|Raindrop.io
+FreshRSS/FreshRSS|FreshRSS|Follow websites and blogs in one feed.|Feedly
+RSSNext/Folo|Folo|Modern feed reader with AI.|Feedly
+mealie-recipes/mealie|Mealie|Recipe book and meal planner.|Paprika
+monicahq/monica|Monica|Remember details about friends and family.|
+reactive-resume/reactive-resume|Reactive Resume|Build a good-looking CV for free.|
+srbhr/Resume-Matcher|Resume Matcher|Fits your CV to a job advert.|
+
+[Home and server] self-hosted homelab smart home dashboard
+home-assistant/core|Home Assistant|Controls all your smart home devices.|SmartThings, Google Home
+blakeblackshear/frigate|Frigate|Security camera recorder that spots people.|Ring
+gethomepage/homepage|Homepage|A start page for all your self-hosted apps.|
+glanceapp/glance|Glance|A dashboard for your feeds and services.|
+lissy93/dashy|Dashy|Customisable dashboard for your home server.|
+IceWhaleTech/CasaOS|CasaOS|Turns a spare computer into a home cloud.|
+runtipi/runtipi|Runtipi|One-click apps for your home server.|
+binwiederhier/ntfy|ntfy|Sends notifications to your phone from any script.|Pushover
+caronc/apprise|Apprise|Sends alerts to almost any service.|
+ArchiveBox/ArchiveBox|ArchiveBox|Saves copies of web pages forever.|
+searxng/searxng|SearXNG|Private search across many engines.|Google Search
+arendst/Tasmota|Tasmota|Frees smart plugs and lights from the cloud.|
+
+[Privacy and networking] vpn password ad blocker browser remote desktop
+LadybirdBrowser/ladybird|Ladybird|A brand-new independent web browser, still in development.|
+kunkundi/crossdesk|CrossDesk|Light remote desktop that also works in a browser.|TeamViewer, AnyDesk
+dani-garcia/vaultwarden|Vaultwarden|Light password server for Bitwarden apps.|1Password, LastPass
+gorhill/uBlock|uBlock Origin|Blocks ads and trackers in your browser.|
+pi-hole/pi-hole|Pi-hole|Blocks ads for your whole home network.|
+AdguardTeam/AdGuardHome|AdGuard Home|Blocks ads and trackers on every device.|
+keepassxreboot/keepassxc|KeePassXC|Keeps your passwords in an offline vault.|1Password, LastPass
+bitwarden/clients|Bitwarden|Password manager for all your devices.|1Password, LastPass
+signalapp/Signal-Android|Signal|Private messaging and calls.|WhatsApp
+simplex-chat/simplex-chat|SimpleX Chat|Messaging without any user ID.|WhatsApp
+tailscale/tailscale|Tailscale|Links your devices in a private network.|
+juanfont/headscale|Headscale|Run your own Tailscale server.|Tailscale Cloud
+netbirdio/netbird|NetBird|Secure private network for teams.|Tailscale Cloud
+fosrl/pangolin|Pangolin|Safely share home services with the internet.|Cloudflare Tunnel
+wg-easy/wg-easy|wg-easy|The easiest way to run a WireGuard VPN.|
+rustdesk/rustdesk|RustDesk|Control another computer remotely.|TeamViewer, AnyDesk
+GyulyVGC/sniffnet|Sniffnet|Shows what your computer sends and receives.|
+brave/brave-browser|Brave|Browser that blocks ads and trackers.|Google Chrome
+zen-browser/desktop|Zen Browser|Calm, private browser with side tabs.|Arc, Google Chrome
+
+[System and desktop] windows mac linux utility clipboard launcher screenshot
+Ray-lea/Argus|Argus|Modern task manager for Windows.|
+microsoft/PowerToys|PowerToys|Handy extra features for Windows.|
+ShareX/ShareX|ShareX|Screenshots and screen recording for Windows.|Snagit
+flameshot-org/flameshot|Flameshot|Take and mark up screenshots.|Snagit
+NickeManarin/ScreenToGif|ScreenToGif|Records your screen as a GIF.|
+tw93/Mole|Mole|Cleans up and speeds up your Mac.|CleanMyMac
+Raphire/Win11Debloat|Win11Debloat|Removes unwanted apps and ads from Windows.|
+BCUninstaller/Bulk-Crap-Uninstaller|Bulk Crap Uninstaller|Removes many Windows apps at once.|
+exelban/stats|Stats|System monitor in the Mac menu bar.|iStat Menus
+jordanbaird/Ice|Ice|Tidies up the Mac menu bar.|Bartender
+p0deje/Maccy|Maccy|Clipboard history for Mac.|Paste
+MonitorControl/MonitorControl|MonitorControl|Change external monitor brightness on a Mac.|
+nikitabobko/AeroSpace|AeroSpace|Arranges Mac windows automatically.|
+rxhanson/Rectangle|Rectangle|Snap Mac windows with shortcuts.|Magnet
+lwouis/alt-tab-macos|AltTab|Windows-style window switching on a Mac.|
+Wox-launcher/Wox|Wox|Open apps and find files quickly.|Alfred, Raycast
+Flow-Launcher/Flow.Launcher|Flow Launcher|Quick search and app launcher for Windows.|Alfred, Raycast
+espanso/espanso|Espanso|Types long text from short codes.|TextExpander
+M2Team/NanaZip|NanaZip|Modern way to zip and unzip on Windows.|WinRAR, WinZip
+ventoy/Ventoy|Ventoy|One USB stick for many system installers.|
+pbatard/rufus|Rufus|Makes bootable USB drives on Windows.|
+balena-io/etcher|balenaEtcher|Writes system images to USB drives and SD cards.|
+utmapp/UTM|UTM|Runs other operating systems on a Mac or iPad.|Parallels, VMware Fusion
+winboat-org/winboat|WinBoat|Runs Windows apps on Linux.|
+winsiderss/systeminformer|System Informer|Shows what is really running on Windows.|
+DevToys-app/DevToys|DevToys|Handy offline tools for developers.|

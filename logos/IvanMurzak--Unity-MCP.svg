@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="160 170 704 650" width="512" height="512" role="img" aria-label="AI Game Dev">
+  <!-- The site's brand mark: the header logo (src/styles/app-mock/assets/app-logo.svg)
+       with its default colours written out, since a favicon gets no page CSS.
+       A light browser tab gets darker stops so the white top stays visible. -->
+  <style>
+    .l0 { stop-color: #FFFFFF } .l1 { stop-color: #8395AD }
+    .r0 { stop-color: #E1E8F1 } .r1 { stop-color: #455974 }
+    .b0 { stop-color: #FFFFFF } .b1 { stop-color: #AABBD0 }
+    @media (prefers-color-scheme: light) {
+      .l0 { stop-color: #5C6F89 } .l1 { stop-color: #2A3648 }
+      .r0 { stop-color: #43546C } .r1 { stop-color: #18212E }
+      .b0 { stop-color: #7A8CA6 } .b1 { stop-color: #3B4A5F }
+    }
+  </style>
+  <defs>
+    <linearGradient id="l" gradientUnits="userSpaceOnUse" x1="512" y1="190" x2="512" y2="785"><stop offset="0" class="l0"/><stop offset="1" class="l1"/></linearGradient>
+    <linearGradient id="r" gradientUnits="userSpaceOnUse" x1="512" y1="190" x2="512" y2="785"><stop offset="0" class="r0"/><stop offset="1" class="r1"/></linearGradient>
+    <linearGradient id="b" gradientUnits="userSpaceOnUse" x1="512" y1="190" x2="512" y2="785"><stop offset="0" class="b0"/><stop offset="1" class="b1"/></linearGradient>
+  </defs>
+  <path d="M512 194 L512 504 L366 785 L185 785 Z" fill="url(#l)"/>
+  <path d="M512 194 L839 785 L658 785 L512 504 Z" fill="url(#r)"/>
+  <path d="M512 194 L512 294 L223 767 L185 785 Z" fill="url(#b)"/>
+</svg>

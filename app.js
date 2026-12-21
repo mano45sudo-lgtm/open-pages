@@ -1,0 +1,188 @@
+const { TOOLS: tools, GROUPS: groups, CHECKED: checked } = window;
+const $ = (id) => document.getElementById(id);
+const page = $("page"), search = $("q");
+
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+const compact = new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 });
+const fullDate = new Intl.DateTimeFormat("en", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const plural = (n, word) => `${n.toLocaleString("en")} ${word}${n === 1 ? "" : "s"}`;
+const daysOld = (d) => (new Date(checked) - new Date(d)) / 864e5;
+
+const categories = groups.flatMap((g) => g.categories);
+const byStars = (a, b) => b.stars - a.stars;
+const sorts = { stars: byStars, new: (a, b) => b.created.localeCompare(a.created), name: (a, b) => a.name.localeCompare(b.name) };
+const topTen = tools.filter((t) => t.month).sort((a, b) => b.month - a.month).slice(0, 10);
+const underrated = tools.filter((t) => t.stars < 10000 && daysOld(t.pushed) <= 90);
+const searchWords = Object.fromEntries(categories.map((c) => [c.name, c.words]));
+for (const t of tools) {
+  t.main = `${t.name} ${t.about}`.toLowerCase();
+  t.text = `${t.main} ${t.category} ${t.repo} ${searchWords[t.category]} ${t.alt.join(" ")}`.toLowerCase();
+}
+
+/* ---------- pieces ---------- */
+
+const starIcon = `<svg class="star" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z"/></svg>`;
+const letter = (t) => `<span class="logo letter" aria-hidden="true">${esc(t.name.match(/[a-z0-9]/i)?.[0].toUpperCase() ?? "?")}</span>`;
+const logo = (t) => (t.logo ? `<span class="logo"><img src="logos/${esc(encodeURIComponent(t.logo))}" alt="" loading="lazy" decoding="async" data-repo="${esc(t.repo)}"></span>` : letter(t));
+
+const row = (t, rank) => `<li><a class="tool" href="?tool=${esc(t.repo)}">
+  ${rank ? `<span class="rank">${rank}</span>` : ""}${logo(t)}
+  <span class="what"><strong>${esc(t.name)}</strong><span>${esc(t.about)}</span></span>
+  <span class="stars">${starIcon}<span class="sr">Stars: </span>${compact.format(t.stars)}${rank ? `<small>+${compact.format(t.month)}<span class="sr"> this month</span></small>` : ""}</span>
+</a></li>`;
+
+let shownRows = 60;
+function list(items) {
+  const more = items.length - shownRows;
+  return `<ul class="tools">${items.slice(0, shownRows).map((t) => row(t)).join("")}</ul>
+    ${more > 0 ? `<button class="button" type="button" id="more">Show ${Math.min(more, 60)} more</button>` : ""}`;
+}
+const sortMenu = (sort) => `<label>Sort by <select id="sort">
+  ${[["stars", "Most stars"], ["new", "Newest"], ["name", "Name"]].map(([v, l]) => `<option value="${v}"${v === sort ? " selected" : ""}>${l}</option>`).join("")}</select></label>`;
+const heading = (title, note, extra = "") => `<div class="heading"><div><h1>${esc(title)}</h1>${note ? `<p>${esc(note)}</p>` : ""}</div>${extra && `<div class="menus">${extra}</div>`}</div>`;
+
+/* ---------- pages ---------- */
+
+const doors = {
+  "AI tools": ["robot", "Agents, skills and local models"],
+  "Developer tools": ["prompt", "Everything for building software"],
+  "Everyday apps": ["mug", "Notes, photos, files and more"],
+};
+const groupOf = (c) => groups.find((g) => g.categories.includes(c));
+const categoryMenu = (group, current) => `<label>Show <select id="category"><option value="?g=${slug(group.name)}">All ${esc(group.name)}</option>
+  ${group.categories.map((c) => `<option value="?c=${slug(c.name)}"${c === current ? " selected" : ""}>${esc(c.name)}</option>`).join("")}</select></label>`;
+
+function home() {
+  return `<section aria-labelledby="top"><h2 id="top">Top 10 this month</h2>
+      <p class="note">The tools listed here that gained the most GitHub stars in the last month.</p>
+      <ol class="tools ranked">${topTen.map((t, i) => row(t, i + 1)).join("")}</ol></section>
+    <section aria-labelledby="browse"><h2 id="browse" class="sr">Browse</h2>
+      <ul class="doors">${groups.map((g) => `<li><a href="?g=${slug(g.name)}"><canvas data-shape="${doors[g.name][0]}" data-cells="90" aria-hidden="true"></canvas>
+        <span><strong>${esc(g.name)}</strong><span>${esc(doors[g.name][1])}</span></span></a></li>`).join("")}</ul></section>`;
+}
+
+function results(q) {
+  const words = q.toLowerCase().split(/\s+/).filter(Boolean);
+  // Short words must start a word, so "rag" does not match "storage".
+  const has = (text) => words.every((w) => (/^[a-z0-9]{1,3}$/.test(w) ? new RegExp(`\\b${w}`).test(text) : text.includes(w)));
+  const start = q.trim().toLowerCase();
+  const rank = (t) => (t.name.toLowerCase() === start ? 0 : t.name.toLowerCase().startsWith(start) ? 1 : t.alt.some((a) => a.toLowerCase().startsWith(start)) ? 2 : has(t.name.toLowerCase()) ? 3 : has(t.main) ? 4 : has(t.category.toLowerCase()) ? 5 : 6);
+  const found = tools.filter((t) => has(t.text)).map((t) => [rank(t), t]).sort(([a, x], [b, y]) => a - b || byStars(x, y)).map(([, t]) => t);
+  return found.length ? `<h1 class="count" role="status">${plural(found.length, "result")}</h1>${list(found)}`
+    : `<div class="empty"><h1 role="status">Nothing found for “${esc(q)}”</h1><p>Try a simpler word, like “video”, “notes” or “database”, or <a href="./">browse all tools</a>.</p></div>`;
+}
+
+function alternatives() {
+  const products = new Map();
+  for (const t of tools) for (const a of t.alt) products.set(a, (products.get(a) ?? 0) + 1);
+  const letters = Map.groupBy([...products.keys()].sort((a, b) => a.localeCompare(b)), (p) => (/[a-z]/i.test(p[0]) ? p[0].toUpperCase() : "0–9"));
+  return heading("Alternatives", `Pick a product to see the open source tools that can replace it. ${products.size} so far.`) +
+    `<div class="letters">${[...letters].map(([l, items]) => `<section><h2>${l}</h2><ul>${items.map((p) => `<li><a href="?alt=${encodeURIComponent(p)}">${esc(p)}</a> <span>${products.get(p)}</span></li>`).join("")}</ul></section>`).join("")}</div>`;
+}
+
+function detail(t) {
+  const similar = tools.filter((o) => o !== t && o.category === t.category).sort((a, b) => b.alt.filter((x) => t.alt.includes(x)).length - a.alt.filter((x) => t.alt.includes(x)).length || byStars(a, b)).slice(0, 6);
+  const github = `https://github.com/${t.repo}`;
+  const facts = [
+    ["Stars", t.stars.toLocaleString("en") + (t.month ? ` (+${t.month.toLocaleString("en")} this month)` : "")],
+    ["Replaces", t.alt.map((a) => `<a href="?alt=${encodeURIComponent(a)}">${esc(a)}</a>`).join(", ")],
+    ["Licence", esc(t.license ?? "See GitHub")],
+    ["Last updated", fullDate.format(new Date(t.pushed))],
+    ["Started", new Date(t.created).getUTCFullYear()],
+  ].filter(([, v]) => v);
+  return `<article class="detail">${logo(t)}<h1>${esc(t.name)}</h1><p class="about">${esc(t.about)}</p>
+      <p class="actions">${t.site ? `<a class="button solid" href="${esc(t.site)}">Visit website</a><a class="button" href="${esc(github)}">View on GitHub</a>` : `<a class="button solid" href="${esc(github)}">View on GitHub</a>`}</p>
+      <dl>${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl></article>
+    <section aria-labelledby="similar"><h2 id="similar">More in <a href="?c=${slug(t.category)}">${esc(t.category)}</a></h2><ul class="tools">${similar.map((s) => row(s)).join("")}</ul></section>`;
+}
+
+/* ---------- routing: the URL holds all state, so every page can be shared ---------- */
+
+function render() {
+  const p = new URLSearchParams(location.search);
+  const q = p.get("q") ?? "", alt = p.get("alt"), view = p.get("view"), sort = sorts[p.get("sort")] ? p.get("sort") : "stars";
+  const category = categories.find((c) => slug(c.name) === p.get("c"));
+  const tool = tools.find((t) => t.repo === p.get("tool"));
+  const group = groups.find((g) => slug(g.name) === p.get("g"));
+  const listing = (title, note, items, menu = "") => [title, heading(title, note, menu + sortMenu(sort)) + list([...items].sort(sorts[sort]))];
+  let title = "", html;
+  if (q.trim()) [title, html] = [`${q} – search`, results(q)];
+  else if (tool) [title, html] = [tool.name, detail(tool)];
+  else if (category) {
+    const items = tools.filter((t) => t.category === category.name);
+    [title, html] = listing(category.name, plural(items.length, "tool"), items, categoryMenu(groupOf(category), category));
+  } else if (group) {
+    const items = tools.filter((t) => group.categories.some((c) => c.name === t.category));
+    [title, html] = listing(group.name, plural(items.length, "tool"), items, categoryMenu(group));
+  } else if (alt && tools.some((t) => t.alt.includes(alt))) {
+    const items = tools.filter((t) => t.alt.includes(alt));
+    [title, html] = listing(`Alternatives to ${alt}`, `${plural(items.length, "open source tool")} with a similar purpose`, items);
+  } else if (view === "underrated") [title, html] = listing("Underrated", "Good tools with under 10,000 stars, all updated in the last 90 days.", underrated);
+  else if (view === "alternatives") [title, html] = ["Alternatives", alternatives()];
+  else html = home();
+
+  document.title = title ? `${title} · Open Pages` : "Open Pages: the best open source tools";
+  document.body.classList.toggle("home", !title);
+  if (search.value !== q) search.value = q;
+  for (const a of document.querySelectorAll("nav a")) {
+    if (a.search === `?view=${view}` && !q) a.setAttribute("aria-current", "page");
+    else a.removeAttribute("aria-current");
+  }
+  page.innerHTML = html;
+  dither();
+}
+
+function go(url, from) {
+  const update = () => { history.pushState(null, "", url); shownRows = 60; render(); scrollTo(0, 0); page.focus({ preventScroll: true }); };
+  if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) return update();
+  // The clicked logo grows into the one on the tool's page.
+  const old = page.querySelector(".detail .logo"), clicked = from?.querySelector(".logo");
+  if (clicked) { if (old) old.style.viewTransitionName = "none"; clicked.style.viewTransitionName = "logo"; }
+  document.startViewTransition(update);
+}
+
+document.addEventListener("click", (e) => {
+  if (e.target.id === "more") {
+    const first = shownRows;
+    shownRows += 60;
+    render();
+    return page.querySelectorAll(".tool")[first]?.focus({ preventScroll: true });
+  }
+  const a = e.target.closest("a");
+  if (!a || e.ctrlKey || e.metaKey || e.shiftKey || a.origin !== location.origin || a.pathname !== location.pathname || a.hash) return;
+  e.preventDefault();
+  go(a.href, a);
+});
+document.addEventListener("change", (e) => {
+  const { id, value } = e.target;
+  if (id !== "sort" && id !== "category") return;
+  const url = new URL(id === "category" ? value : location.href, location.href), sort = id === "sort" ? value : $("sort").value;
+  if (sort === "stars") url.searchParams.delete("sort");
+  else url.searchParams.set("sort", sort);
+  history[id === "sort" ? "replaceState" : "pushState"](null, "", url);
+  shownRows = 60;
+  render();
+  $(id).focus();
+});
+search.addEventListener("input", () => {
+  const searching = new URLSearchParams(location.search).has("q");
+  const url = search.value.trim() ? `?q=${encodeURIComponent(search.value)}` : location.pathname;
+  history[searching ? "replaceState" : "pushState"](null, "", url);
+  shownRows = 60;
+  render();
+});
+$("form").addEventListener("submit", (e) => { e.preventDefault(); search.blur(); });
+document.addEventListener("keydown", (e) => {
+  if (e.key === "/" && !e.ctrlKey && !e.metaKey && !e.target.matches("input, select, textarea")) { e.preventDefault(); search.focus(); }
+});
+// A logo that fails to load becomes a letter.
+document.addEventListener("error", (e) => {
+  const t = e.target.dataset?.repo && tools.find((x) => x.repo === e.target.dataset.repo);
+  if (t) e.target.parentElement.outerHTML = letter(t);
+}, true);
+addEventListener("popstate", () => { shownRows = 60; render(); });
+
+$("total").textContent = tools.length;
+$("checked").textContent = fullDate.format(new Date(checked));
+render();
