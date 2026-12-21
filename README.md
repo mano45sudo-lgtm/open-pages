@@ -2,6 +2,8 @@
 
 Find a good open source tool. 596 useful tools, sorted by category and explained in plain words, for developers and everyone else.
 
+**Live site: https://open-pages.lockdd.workers.dev**
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/dark.webp">
   <img src="docs/light.webp" alt="The Open Pages front page: a search box beside a flower made of tiny digits">
@@ -18,7 +20,7 @@ Find a good open source tool. 596 useful tools, sorted by category and explained
 
 ## Run it
 
-You need [Node.js](https://nodejs.org). There is nothing to install or build.
+You need [Node.js](https://nodejs.org). There is nothing to install.
 
 ```
 node serve.mjs
@@ -27,6 +29,17 @@ node serve.mjs
 Then open http://localhost:4173.
 
 The site is plain HTML, CSS and JavaScript, so any static host can serve it.
+
+## Put it online
+
+The live site runs on Cloudflare. After a change, sign in once with `npx wrangler login`, then:
+
+```
+node build.mjs
+npx wrangler deploy
+```
+
+The first command copies only the files visitors need into `dist/`; the second puts them online.
 
 ## What counts as a tool
 
@@ -74,6 +87,7 @@ It writes its suggestions to `candidates.txt` for you to review. Nothing is adde
 | `backdrop.js` | The slowly drifting dithered light behind the page |
 | `dither.js` | The dithered robot, prompt and mug |
 | `serve.mjs` | The local preview server |
+| `build.mjs`, `wrangler.jsonc` | Hosting on Cloudflare |
 | `PRODUCT.md`, `DESIGN.md` | Who the site is for, and the design rules |
 
 ## Credits
