@@ -47,12 +47,10 @@ header nav a:hover, header nav a[aria-current] { color: var(--ink); text-decorat
 
 .title { display: none; margin-bottom: 2rem; font-size: clamp(2.25rem, 5.4vw, 4rem); line-height: 1.02; font-weight: 600; letter-spacing: -.04em; text-wrap: balance; }
 .home .title { display: block; }
-/* Hidden until title.js has laid its dots over it, or for a second and a half if it never does.
-   Then it comes into focus as the light sweeps across. */
+/* Hidden until title.js has laid its dots over it, or for a second and a half if it never does. */
 .title { animation: waiting .01s 1.5s backwards; }
-.title.ready { animation: focus 2.6s cubic-bezier(.16, 1, .3, 1) backwards; }
+.title.ready { animation: none; }
 @keyframes waiting { from { opacity: 0; } }
-@keyframes focus { from { transform: translateY(1.25rem); filter: blur(10px); } }
 .home .intro { position: relative; display: grid; align-content: center; height: 34rem; }
 .home .title, .home form { position: relative; width: min(46vw, 31rem); margin-top: 0; }
 canvas { display: block; image-rendering: pixelated; }
