@@ -34,19 +34,19 @@ nav a:hover, nav a[aria-current] { color: var(--ink); text-decoration: none; }
 
 .title { display: none; margin-bottom: 1.5rem; font-size: clamp(2.25rem, 5.4vw, 4rem); line-height: 1.02; font-weight: 600; letter-spacing: -.04em; text-wrap: balance; }
 .home .title { display: block; }
-.home .intro { position: relative; display: grid; align-content: center; height: 34rem; }
+.home .intro { position: relative; display: grid; align-content: center; height: 29rem; }
 .home .title, .home form { width: min(46vw, 31rem); }
 canvas { display: block; image-rendering: pixelated; }
-/* The star comes in from the right edge of the window. .focus blurs whatever is further away. */
-.stage { display: none; position: absolute; z-index: -1; top: 50%; right: calc(50% - 50vw); width: 720px; height: 720px; margin-top: -345px; color: var(--star); pointer-events: none; overflow-x: clip; }
-.scene { height: 100%; animation: arrive 1.4s cubic-bezier(.16, 1, .3, 1); }
-.home .stage { display: block; }
-.scene > * { position: absolute; }
-.stage .main { inset: 0 auto auto 200px; width: 720px; height: 720px; }
-.focus { inset: 0 -100px 0 0; backdrop-filter: blur(9px); mask: linear-gradient(to right, transparent 55%, #000 85%); }
-.stage .far { top: 110px; left: 110px; width: 120px; height: 120px; filter: blur(2.5px); opacity: .6; }
-.stage .near { right: -60px; bottom: 0; width: 300px; height: 300px; filter: blur(16px); opacity: .75; }
-@keyframes arrive { from { opacity: 0; filter: blur(24px); transform: translateX(45%) scale(1.35); } }
+/* The dot field fills the whole width behind the header and the search. */
+#field { display: none; position: absolute; z-index: -1; top: -4.25rem; left: calc(50% - 50vw); width: 100vw; height: calc(100% + 7rem); border: 0 solid var(--soft); color: var(--star); pointer-events: none; }
+.home #field { display: block; }
+/* One goat at a time; the strip slides up to the next. */
+.goats { display: inline-block; width: 1.76em; height: 1.1em; margin: 0 .04em .08em; overflow: hidden; border-radius: .3em; vertical-align: middle; background: var(--field); }
+.goats > span { display: block; animation: goats 10s cubic-bezier(.7, 0, .2, 1) infinite; }
+.line { display: inline-block; white-space: nowrap; }
+.goats:hover > span { animation-play-state: paused; }
+.goats img { display: block; width: 100%; height: 1.1em; object-fit: cover; }
+@keyframes goats { 0%, 28% { transform: none; } 33.3%, 61.3% { transform: translateY(-25%); } 66.6%, 94.6% { transform: translateY(-50%); } 100% { transform: translateY(-75%); } }
 form { position: relative; max-width: 36rem; }
 form svg { position: absolute; left: 1rem; top: .9rem; width: 1.25rem; fill: none; stroke: var(--soft); stroke-width: 1.6; stroke-linecap: round; pointer-events: none; }
 #q { display: block; width: 100%; height: 3rem; padding: 0 1rem 0 2.85rem; border: 1px solid transparent; border-radius: 10px; background: var(--field); caret-color: var(--star); }
@@ -55,7 +55,7 @@ form svg { position: absolute; left: 1rem; top: .9rem; width: 1.25rem; fill: non
 #q:focus { outline: 0; border-color: var(--ink); background: var(--bg); }
 
 main { min-height: 60vh; padding: 3rem 0 5rem; }
-.home main { padding-top: 1rem; }
+.home main { padding-top: 2.25rem; }
 section + section, .detail + section { margin-top: 5rem; }
 h2, main h1 { font-size: 1.375rem; line-height: 1.25; font-weight: 600; letter-spacing: -.02em; }
 .note, .heading p { margin-top: .25rem; color: var(--soft); }
@@ -114,20 +114,9 @@ footer { padding: 1.5rem 0 3rem; border-top: 1px solid var(--line); color: var(-
 ::view-transition-group(*) { animation-duration: .24s; animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .16s; }
 
-/* The star's dots stay whole pixels: 240 dots at 3px, then 2px. */
-@media (max-width: 1100px) {
-  .home .intro { height: 27rem; }
-  .stage { width: 480px; height: 480px; margin-top: -225px; }
-  .stage .main { left: 135px; width: 480px; height: 480px; }
-  .stage .far { top: 60px; left: 70px; width: 90px; height: 90px; }
-  .stage .near { width: 210px; height: 210px; filter: blur(12px); }
-}
 @media (max-width: 600px) {
-  .home .intro { display: block; height: auto; padding-top: 17rem; }
+  .home .intro { display: block; height: auto; padding-top: 16.5rem; }
   .home .title, .home form { width: 100%; }
-  .stage { top: -2.25rem; width: 360px; height: 360px; margin-top: 0; }
-  .stage .main { left: 85px; width: 360px; height: 360px; }
-  .stage .near { width: 150px; height: 150px; bottom: 30px; }
 }
 @media (max-width: 760px) {
   body { padding: 0 1.25rem; }

@@ -29,13 +29,8 @@
   </button>
 </header>
 <div class="intro">
-  <div class="stage" aria-hidden="true"><div class="scene">
-    <canvas class="far" data-shape="star" data-cells="60" data-depth="8"></canvas>
-    <canvas class="main" data-shape="star" data-cells="240" data-depth="18"></canvas>
-    <div class="focus"></div>
-    <canvas class="near" data-shape="star" data-cells="60" data-depth="60"></canvas>
-  </div></div>
-  <p class="title" role="heading" aria-level="1">Find a good open source tool</p>
+  <canvas id="field" aria-hidden="true"></canvas>
+  <p class="title" role="heading" aria-level="1">Find a <span class="goats" role="img" aria-label="GOAT"><span><img src="goats/1.jpg" alt=""><img src="goats/2.jpg" alt=""><img src="goats/3.jpg" alt=""><img src="goats/1.jpg" alt=""></span></span> <span class="line">open source tool</span></p>
   <form role="search" id="form">
     <label class="sr" for="q">Search tools</label>
     <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="m13.2 13.2 4 4"/></svg>
@@ -47,6 +42,7 @@
   <p><span id="total"></span> tools. Figures from GitHub, checked <span id="checked"></span>.</p>
 </footer>
 <script src="data.js"></script>
+<script src="hero.js"></script>
 <script src="dither.js"></script>
 <script src="app.js"></script>
 </body>
