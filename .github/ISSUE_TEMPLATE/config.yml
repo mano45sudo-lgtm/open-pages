@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Ask a question or share an idea
+    url: https://github.com/mano45sudo-lgtm/open-pages/discussions
+    about: For anything that is not a tool or a problem.

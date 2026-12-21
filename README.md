@@ -13,7 +13,7 @@
 [![Dependencies: none](https://img.shields.io/badge/dependencies-none-111111?style=flat-square)](#getting-started)
 [![Contributions welcome](https://img.shields.io/badge/contributions-welcome-2ea44f?style=flat-square)](#contributing)
 
-[**Visit the site**](https://open-pages.lockdd.workers.dev) · [Add a tool](#add-a-tool) · [Report a problem](https://github.com/mano45sudo-lgtm/open-pages/issues)
+[**Visit the site**](https://open-pages.lockdd.workers.dev) · [Suggest a tool](https://github.com/mano45sudo-lgtm/open-pages/issues/new?template=tool.yml) · [Contribute](CONTRIBUTING.md)
 
 <a href="https://open-pages.lockdd.workers.dev">
   <picture>
@@ -69,31 +69,27 @@ The site is plain HTML, CSS and JavaScript, with no framework and no packages.
 
 ## Contributing
 
-Suggestions, corrections and new tools are welcome. [Open an issue](https://github.com/mano45sudo-lgtm/open-pages/issues) to report a problem or suggest a tool, or send a pull request.
+Open Pages is built in the open, and everyone is welcome. You don't need to code to help.
 
-### Add a tool
+| You want to | Do this |
+| --- | --- |
+| **Suggest a tool** | [Fill in the short form](https://github.com/mano45sudo-lgtm/open-pages/issues/new?template=tool.yml) |
+| **Report a mistake** | [Tell us what is wrong](https://github.com/mano45sudo-lgtm/open-pages/issues/new?template=problem.yml) |
+| **Ask or share an idea** | [Start a discussion](https://github.com/mano45sudo-lgtm/open-pages/discussions) |
+| **Add a tool yourself** | Add one line to [`catalog.txt`](catalog.txt) and open a pull request |
 
-1. Check that it fits [what counts as a tool](#what-counts-as-a-tool) and is not already in [`catalog.txt`](catalog.txt).
-2. Add one line under the right `[category]`:
-
-   ```
-   owner/repo|Name|What it does, in one short sentence.|Product it replaces, Another product
-   ```
-
-   Leave the last part empty if it replaces nothing, but keep the `|` before it.
-3. [Update the data](#updating-the-data), look at the result with `node serve.mjs`, and open a pull request.
-
-Please don't edit `data.js` by hand: it is generated.
+[**CONTRIBUTING.md**](CONTRIBUTING.md) explains each step. Please be kind: we follow a short [code of conduct](CODE_OF_CONDUCT.md).
 
 ## Updating the data
 
-This needs the [GitHub CLI](https://cli.github.com), signed in, and Python with [Pillow](https://python-pillow.github.io) for the logos.
+The maintainers do this after new tools are merged, so contributors don't have to. It needs the [GitHub CLI](https://cli.github.com), signed in, and Python with [Pillow](https://python-pillow.github.io) for the logos.
 
 | Command | What it does |
 | --- | --- |
 | `node update-data.mjs` | Checks every project on GitHub and writes `data.js`: stars, licence, dates, the monthly top 10 and any missing logos. Reports projects that have moved, been archived or have no clear licence |
 | `python shrink-logos.py` | Makes new logos smaller, and gives pale ones a dark background so they show |
 | `node find-underrated.mjs` | Run after `update-data.mjs`. Decides the Underrated page: monthly downloads (npm, PyPI, crates.io, Homebrew, Docker Hub, GitHub), at least 10 contributors, and 6 months old, updated in the last 60 days with 60% of issues closed. Add `--table` to see every result |
+| `node check.mjs` | Checks that `catalog.txt` is well formed and that new tools are live and open source. Runs on every pull request |
 | `node find-new.mjs` | Looks for popular projects that are not listed yet and writes them to `candidates.txt` for review. Adds nothing by itself |
 
 ## Deployment

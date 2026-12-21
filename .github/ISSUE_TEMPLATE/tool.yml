@@ -1,0 +1,43 @@
+name: Suggest a tool
+description: Tell us about an open source tool that should be listed
+title: "Add: "
+labels: ["new tool"]
+body:
+  - type: input
+    id: repo
+    attributes:
+      label: GitHub link
+      placeholder: https://github.com/owner/repo
+    validations:
+      required: true
+  - type: input
+    id: about
+    attributes:
+      label: What does it do?
+      description: One plain sentence that somebody outside tech can follow.
+      placeholder: Turns audio and video into text on your own computer.
+    validations:
+      required: true
+  - type: input
+    id: replaces
+    attributes:
+      label: Which paid or closed product can it replace?
+      description: Leave this empty if there is none.
+      placeholder: Otter.ai
+  - type: textarea
+    id: why
+    attributes:
+      label: Why is it good?
+      description: Do you use it? What do you like about it?
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you send it
+      options:
+        - label: It is something people can use, not a framework, language or code library
+          required: true
+        - label: It has an open source licence
+          required: true
+        - label: I searched Open Pages and it is not listed yet
+          required: true
+        - label: I made this tool or work on it

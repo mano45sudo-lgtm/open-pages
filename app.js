@@ -61,7 +61,7 @@ const categoryMenu = (group, current) => menu("category", "Show", current ? `?c=
 
 const questions = [
   ["What is Open Pages?", `A place to find good open source tools without digging through GitHub. It lists ${tools.length} of them, each explained in one plain sentence, for developers and everyone else.`],
-  ["How do tools get on Open Pages?", "They are picked by hand. A tool has to be something you can open, run or plug in to get a job done, so frameworks and code libraries are left out."],
+  ["How do tools get on Open Pages?", "They are picked by hand. A tool has to be something you can open, run or plug in to get a job done, so frameworks and code libraries are left out. Anyone can <a href=\"https://github.com/mano45sudo-lgtm/open-pages/issues/new/choose\">suggest one on GitHub</a>."],
   ["How is the top 10 decided?", "They are the ten tools on this site that gained the most GitHub stars in the last month. Nobody picks them by hand, and they are not a ranking."],
   ["What is the Underrated page?", "Good tools that fewer people know about. To be on <a href=\"?view=underrated\">Underrated</a>, a tool needs under 10,000 stars and has to pass three checks: people download it every month, at least 10 people have helped build it, and it is kept up to date with most reported issues closed."],
   ["Can I replace an app I use?", "Yes. Open <a href=\"?view=alternatives\">Alternatives</a> and pick the app, such as Notion or Figma, or type its name in the search box."],

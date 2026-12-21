@@ -1,0 +1,23 @@
+name: Report a problem
+description: Wrong information, a broken link, or something on the site that does not work
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What is wrong?
+      description: For a page that looks or works wrong, a screenshot helps a lot.
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where did you see it?
+      description: The address of the page, or the name of the tool.
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Your browser and device
+      placeholder: Chrome on Windows, Safari on iPhone
