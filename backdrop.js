@@ -1,25 +1,72 @@
 // The page's background: one light from the top right corner, drawn as a fine ordered dither.
-// The dots thin out in the steps of an 8 by 8 Bayer matrix and dim as they go, so the light
-// ends softly and the lists below sit on a plain ground. Drawn once per window size.
+// Slow swells travel out from the corner and dots fade in and out as they pass. Each frame is worked
+// out at one pixel per dot, scaled up, then cut into dots, so it costs next to nothing.
 (() => {
   const canvas = document.getElementById("backdrop"), ctx = canvas.getContext("2d");
+  const small = document.createElement("canvas"), sctx = small.getContext("2d");
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
   let bayer = [[0]];
   for (let n = 1; n < 8; n *= 2) bayer = Array.from({ length: n * 2 }, (_, y) => Array.from({ length: n * 2 }, (_, x) => 4 * bayer[y % n][x % n] + [[0, 2], [3, 1]][+(y >= n)][+(x >= n)]));
-  function draw() {
+  let cell, image, dots, lit = [], visible = true, frame = 0, last = 0;
+
+  function measure() {
     const dpr = Math.min(devicePixelRatio || 1, 2), w = Math.round(canvas.clientWidth * dpr), h = Math.round(canvas.clientHeight * dpr);
-    if (canvas.width === w && canvas.height === h) return;
+    if (!w || !h || (canvas.width === w && canvas.height === h)) return;
     canvas.width = w;
     canvas.height = h;
     // Whole device pixels keep every dot sharp.
-    const cell = Math.round(4 * dpr), dot = Math.max(1, Math.round(1.5 * dpr)), cols = Math.ceil(w / cell), rows = Math.ceil(h / cell);
-    ctx.fillStyle = "#fff";
+    cell = Math.round(4 * dpr);
+    const dot = Math.max(1, Math.round(1.5 * dpr)), cols = Math.ceil(w / cell), rows = Math.ceil(h / cell);
+    small.width = cols;
+    small.height = rows;
+    image = sctx.createImageData(cols, rows);
+    image.data.fill(255);
+    for (let i = 3; i < image.data.length; i += 4) image.data[i] = 0;
+    const tile = document.createElement("canvas");
+    tile.width = tile.height = cell;
+    tile.getContext("2d").fillRect(0, 0, dot, dot);
+    dots = ctx.createPattern(tile, "repeat");
+    // Only the dots the light can ever reach are worked on.
+    lit = [];
     for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
-      const light = Math.max(0, 1 - Math.hypot((cols - x) / (cols * 0.62), y / (rows * 0.95))) ** 1.3;
-      if (light * 0.85 <= (bayer[y % 8][x % 8] + 0.5) / 64) continue;
-      ctx.globalAlpha = Math.min(1, light * 2.2);
-      ctx.fillRect(x * cell, y * cell, dot, dot);
+      const light = Math.max(0, 1 - Math.hypot((cols - x) / (cols * 0.62), y / (rows * 0.95))) ** 1.3, threshold = (bayer[y % 8][x % 8] + 0.5) / 64;
+      if (light * 1.25 <= threshold) continue;
+      const far = Math.hypot(cols - x, y), angle = Math.atan2(y, cols - x);
+      lit.push({ i: (y * cols + x) * 4 + 3, light, threshold, a: far * 0.055 + angle * 1.6, b: far * 0.03 - angle * 2.6 });
     }
+    draw(last);
   }
-  draw();
-  addEventListener("resize", draw);
+
+  function draw(now) {
+    const t = now / 1000, data = image.data;
+    for (const d of lit) {
+      const light = d.light * (0.85 + 0.24 * Math.sin(d.a - t * 0.55) + 0.14 * Math.sin(d.b - t * 0.34));
+      const on = (light - d.threshold) * 14;
+      data[d.i] = on <= 0 ? 0 : 255 * Math.min(1, on) * Math.min(1, d.light * 2.2);
+    }
+    sctx.putImageData(image, 0, 0);
+    ctx.globalCompositeOperation = "copy";
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(small, 0, 0, small.width * cell, small.height * cell);
+    ctx.globalCompositeOperation = "destination-in";
+    ctx.fillStyle = dots;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+  }
+
+  // Thirty frames a second is plenty for movement this slow.
+  function tick(now) {
+    frame = requestAnimationFrame(tick);
+    if (now - last < 32) return;
+    last = now;
+    draw(now);
+  }
+  function run() {
+    cancelAnimationFrame(frame);
+    if (visible && !still.matches) frame = requestAnimationFrame(tick);
+  }
+
+  measure();
+  addEventListener("resize", measure);
+  still.addEventListener("change", run);
+  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; run(); }).observe(canvas);
 })();
