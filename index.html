@@ -41,7 +41,18 @@
 </div>
 <main id="page" tabindex="-1"><noscript>This site needs JavaScript to show its tools.</noscript></main>
 <footer>
-  <p><span id="total"></span> tools. Figures from GitHub, checked <span id="checked"></span>.</p>
+  <div class="links">
+    <div><a class="brand" href="./">Open Pages</a><p>Good open source tools, explained in plain words.</p></div>
+    <nav aria-labelledby="foot-browse"><h2 id="foot-browse">Browse</h2>
+      <a href="?g=ai-tools">AI tools</a><a href="?g=developer-tools">Developer tools</a><a href="?g=everyday-apps">Everyday apps</a></nav>
+    <nav aria-labelledby="foot-discover"><h2 id="foot-discover">Discover</h2>
+      <a href="./#top">Top 10 this month</a><a href="?view=underrated">Underrated</a><a href="?view=alternatives">Alternatives</a></nav>
+    <nav aria-labelledby="foot-about"><h2 id="foot-about">About</h2>
+      <a href="./#faq">FAQ</a><span>Sponsors (soon)</span></nav>
+  </div>
+  <div class="base"><p><span id="total"></span> tools. Figures from GitHub, checked <span id="checked"></span>.</p>
+    <button id="up" type="button">Back to top <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3.5M3.8 7.5 8 3.3l4.2 4.2"/></svg></button></div>
+  <canvas id="wordmark" aria-hidden="true"></canvas>
 </footer>
 <div class="melt" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <script src="backdrop.js"></script>
@@ -49,5 +60,6 @@
 <script src="app.js"></script>
 <script src="hero.js" defer></script>
 <script src="dither.js" defer></script>
+<script src="wordmark.js" defer></script>
 </body>
 </html>

@@ -163,9 +163,22 @@ main h1.count { font-size: 1rem; font-weight: 400; letter-spacing: 0; color: var
   .faq [open]::details-content { height: auto; }
 }
 
-/* The space below the last line lets it scroll clear of the blur. The blur is always on: fading it would
-   switch it off, since browsers can't blur what is behind a see-through element. */
-footer { padding: 1.5rem 0 var(--melt); border-top: 1px solid var(--line); color: var(--soft); font-size: .9375rem; }
+/* Links, a line, then the name in dither dots, whose tails melt into the blur. The blur is always on:
+   fading it would switch it off, since browsers can't blur what is behind a see-through element. */
+footer { padding-bottom: calc(var(--melt) * .45); color: var(--soft); font-size: .9375rem; }
+.links { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 2.5rem 3rem; padding: 3.5rem 0; border-top: 1px solid var(--line); }
+.links p { max-width: 17rem; margin-top: .5rem; }
+.links .brand { color: var(--ink); line-height: 1.75rem; }
+.links h2 { margin-bottom: .5rem; color: var(--ink); font-size: .9375rem; font-weight: 600; letter-spacing: 0; }
+.links nav > * { display: block; padding: .3rem 0; }
+.links nav > h2 { padding: 0; line-height: 1.75rem; }
+.links a, #up { transition: color .15s; }
+.links a:hover, #up:hover { color: var(--ink); }
+.base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; padding: 1.25rem 0; border-top: 1px solid var(--line); }
+#up { display: inline-flex; align-items: center; gap: .4rem; padding: 0; border: 0; background: none; cursor: pointer; }
+#up svg { width: .9rem; height: .9rem; fill: none; stroke: currentColor; stroke-width: 1.5; }
+#wordmark { display: block; width: 100%; margin-top: 2.5rem; opacity: .8; }
+[data-theme="light"] #wordmark { filter: invert(1); }
 
 /* The page melts away at the bottom of the window. Each layer blurs a little more than
    the one above and their edges overlap, so no single step shows. */
@@ -197,6 +210,12 @@ footer { padding: 1.5rem 0 var(--melt); border-top: 1px solid var(--line); color
   main { padding-top: 2rem; }
   .home main { padding-top: 3.5rem; }
   .faq { grid-template-columns: 1fr; gap: .25rem; }
+  .links { grid-template-columns: 1fr 1fr; padding: 2.5rem 0; }
+  .links > div { grid-column: 1 / -1; }
+  .links nav > :not(h2) { padding: .55rem 0; }
+  #up { padding: .4rem 0; }
+  #wordmark { margin-top: 1.25rem; }
+  footer { padding-bottom: calc(var(--melt) * .75); }
   .tools { grid-template-columns: minmax(0, 1fr); }
   .ranked { grid-auto-flow: row; grid-template-rows: none; }
   .tool { gap: .75rem; }

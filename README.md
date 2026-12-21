@@ -118,6 +118,7 @@ The first command copies only the files visitors need into `dist/`; the second p
 | `hero.js` | The flower on the front page |
 | `backdrop.js` | The slowly drifting dithered light behind the page |
 | `dither.js` | The dithered robot, prompt and mug |
+| `wordmark.js` | The name in dither dots at the foot of the page |
 | `serve.mjs` | The local preview server |
 | `build.mjs`, `wrangler.jsonc` | Hosting on Cloudflare |
 | `PRODUCT.md`, `DESIGN.md` | Who the site is for, and the design rules |

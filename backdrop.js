@@ -7,6 +7,7 @@
   const still = matchMedia("(prefers-reduced-motion: reduce)");
   let bayer = [[0]];
   for (let n = 1; n < 8; n *= 2) bayer = Array.from({ length: n * 2 }, (_, y) => Array.from({ length: n * 2 }, (_, x) => 4 * bayer[y % n][x % n] + [[0, 2], [3, 1]][+(y >= n)][+(x >= n)]));
+  window.bayer = bayer; // wordmark.js draws with it too
   let cell, image, dots, lit = [], visible = true, frame = 0, last = 0;
 
   function measure() {

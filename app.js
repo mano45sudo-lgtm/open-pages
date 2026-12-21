@@ -132,7 +132,9 @@ function loadAhead() {
   settling = setTimeout(() => { for (const img of page.querySelectorAll("img[loading=lazy]")) img.loading = "eager"; }, 250);
 }
 
+let drawn;
 function render() {
+  drawn = location.search;
   const p = new URLSearchParams(location.search);
   const q = p.get("q") ?? "", alt = p.get("alt"), view = p.get("view"), sort = sorts[p.get("sort")] ? p.get("sort") : "stars";
   const category = categories.find((c) => slug(c.name) === p.get("c"));
@@ -222,7 +224,12 @@ document.addEventListener("error", (e) => {
   const t = e.target.dataset?.repo && tools.find((x) => x.repo === e.target.dataset.repo);
   if (t) e.target.parentElement.outerHTML = letter(t);
 }, true);
-addEventListener("popstate", () => { shownRows = 60; render(); });
+// Links to a part of the same page change the address too, but there is nothing new to draw.
+addEventListener("popstate", () => { if (location.search !== drawn) { shownRows = 60; render(); } });
+$("up").addEventListener("click", () => {
+  scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  document.querySelector(".brand").focus({ preventScroll: true });
+});
 
 // The header gains a line once the page moves.
 const header = document.querySelector("header");
