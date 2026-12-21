@@ -103,8 +103,8 @@ h2, main h1 { font-size: 1.375rem; line-height: 1.25; font-weight: 600; letter-s
 .pick li svg { visibility: hidden; }
 .pick li[aria-selected=true] svg { visibility: visible; }
 
-/* The one oversized heading. title.js lays fine dots over the letters. */
-.topten { position: relative; width: fit-content; font-size: min(5.5rem, (100vw - 2 * var(--side)) / 8.6); line-height: 1.15; letter-spacing: -.04em; white-space: nowrap; }
+/* The one oversized heading. title.js dissolves the end of it into fine dots. */
+.topten { position: relative; width: fit-content; font-size: min(4.5rem, (100vw - 2 * var(--side)) / 8.6); line-height: 1.15; letter-spacing: -.04em; white-space: nowrap; }
 .topten canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 
 .tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .25rem 3rem; margin-top: 1.25rem; }
