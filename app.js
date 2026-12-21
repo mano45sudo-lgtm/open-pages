@@ -183,6 +183,27 @@ document.addEventListener("error", (e) => {
 }, true);
 addEventListener("popstate", () => { shownRows = 60; render(); });
 
+/* ---------- light and dark ---------- */
+
+const root = document.documentElement, systemDark = matchMedia("(prefers-color-scheme: dark)");
+function setTheme(theme) {
+  root.dataset.theme = theme;
+  $("theme").setAttribute("aria-pressed", theme === "dark");
+  document.querySelector("meta[name=theme-color]").content = getComputedStyle(document.body).backgroundColor;
+}
+$("theme").addEventListener("click", () => {
+  const next = root.dataset.theme === "dark" ? "light" : "dark";
+  try { localStorage.theme = next; } catch {}
+  if (document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches) document.startViewTransition(() => setTheme(next));
+  else setTheme(next);
+});
+systemDark.addEventListener("change", () => {
+  let chosen;
+  try { chosen = localStorage.theme; } catch {}
+  if (!chosen) setTheme(systemDark.matches ? "dark" : "light");
+});
+setTheme(root.dataset.theme);
+
 $("total").textContent = tools.length;
 $("checked").textContent = fullDate.format(new Date(checked));
 render();

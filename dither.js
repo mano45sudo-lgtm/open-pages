@@ -2,8 +2,8 @@
 // Usage: <canvas data-shape="star" data-cells="100">, then window.dither().
 (() => {
   const shapes = { star: 0, robot: 1, prompt: 2, mug: 3 };
-  const still = matchMedia("(prefers-reduced-motion: reduce)"), dark = matchMedia("(prefers-color-scheme: dark)");
-  const MAX = 160, gl = Object.assign(document.createElement("canvas"), { width: MAX, height: MAX }).getContext("webgl", { antialias: false });
+  const still = matchMedia("(prefers-reduced-motion: reduce)"), root = document.documentElement;
+  const MAX = 240, gl = Object.assign(document.createElement("canvas"), { width: MAX, height: MAX }).getContext("webgl", { antialias: false });
   if (!gl) return (window.dither = () => {});
 
   const fragment = `precision highp float;
@@ -37,14 +37,15 @@ float map(vec3 p){
   float handle=length(vec2(length((p.xy-vec2(.6,.02))*vec2(1.,.95))-.3,p.z))-.085;
   return min(d,max(handle,.5-r));
 }
-vec3 turn(vec3 p){ if(shape==3) p.yz*=rot(-.42); else p.yz*=rot(-.12); p.xz*=rot(yaw); return p; }
+vec3 turn(vec3 p){ if(shape==3) p.yz*=rot(-.42); else if(shape==0){ p.xy*=rot(.2); p.yz*=rot(-.2); } else p.yz*=rot(-.12); p.xz*=rot(yaw); return p; }
 float scene(vec3 p){ return map(turn(p)); }
 float bayer2(vec2 a){ a=floor(a); return fract(a.x/2.+a.y*a.y*.75); }
 float bayer8(vec2 a){ return bayer2(a*.25)*.0625+bayer2(a*.5)*.25+bayer2(a); }
 void main(){
-  vec2 uv=(gl_FragCoord.xy*2.-n)/n*(shape==0?1.16:1.);
+  vec2 uv=(gl_FragCoord.xy*2.-n)/n;
   vec3 ro=vec3(uv*.86,3.), rd=normalize(vec3(uv*.1,-1.));
-  float t=1.; float d; bool hit=false;
+  if(shape==0){ ro=vec3(0.,0.,2.3); rd=normalize(vec3(uv*.62,-1.)); } // a close, wide lens
+  float t=.6; float d; bool hit=false;
   for(int i=0;i<56;i++){ d=scene(ro+rd*t); if(d<.004){hit=true;break;} t+=d*.85; if(t>5.)break; }
   if(!hit) discard;
   vec3 p=ro+rd*t; vec2 e=vec2(.006,0.);
@@ -52,6 +53,7 @@ void main(){
   float lit=max(dot(nor,normalize(vec3(light,1.))),0.);
   float tone=shape==0 ? .1+.82*lit*lit : .16+.8*lit*lit;
   tone=mix(1.-tone*.86,tone,dark);
+  if(shape==0) tone*=mix(.35,1.,smoothstep(-.9,.5,p.z)); // further away is fainter
   if(shape==1){ // eyes and mouth
     vec3 q=turn(p)+vec3(0.,.16,0.);
     float face=min(length(vec2(abs(q.x)-.28,q.y-.1))-.13, seg(q.xy,vec2(-.2,-.25),vec2(.2,-.25))-.045);
@@ -83,20 +85,24 @@ void main(){
   function draw(canvas, now) {
     const s = items.get(canvas), n = canvas.width, moving = !still.matches;
     s.born ??= now;
-    let light = [-0.55, 0.75];
+    const rest = [-0.55, 0.75];
+    let light = rest;
     if (moving && pointer) {
       const r = canvas.getBoundingClientRect(), clamp = (v) => Math.max(-1.2, Math.min(1.2, v));
       light = [clamp((pointer.x - r.left - r.width / 2) / 320), clamp((r.top + r.height / 2 - pointer.y) / 320)];
     }
     s.light = s.light && moving ? s.light.map((v, i) => v + (light[i] - v) * 0.14) : light;
+    // Nearer layers shift more than distant ones as the pointer moves.
+    if (canvas.dataset.depth) canvas.style.translate = s.light.map((v, i) => `${((v - rest[i]) * canvas.dataset.depth * (i ? 0.6 : -1)).toFixed(1)}px`).join(" ");
     const spin = s.spin ? ease((now - s.spin) / 1100) * Math.PI * 2 : 0;
     gl.viewport(0, 0, n, n);
     gl.clearColor(0, 0, 0, 0);
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.uniform1f(at.n, n);
-    gl.uniform1f(at.yaw, (moving ? Math.sin((now - s.born) / 1700 + 0.6) * 0.55 : 0.4) + spin);
+    const sway = moving ? Math.sin((now - s.born) / 1700 + 0.6) : 0.7, arrive = moving ? 1 - ease((now - s.born) / 1600) : 0;
+    gl.uniform1f(at.yaw, canvas.dataset.shape === "star" ? 0.62 + sway * 0.16 + arrive * 1.5 : sway * 0.55 + spin);
     gl.uniform1f(at.grow, moving ? ease((now - s.born) / 900) : 1);
-    gl.uniform1f(at.dark, dark.matches ? 1 : 0);
+    gl.uniform1f(at.dark, root.dataset.theme === "dark" ? 1 : 0);
     gl.uniform1i(at.shape, shapes[canvas.dataset.shape]);
     gl.uniform2f(at.light, ...s.light);
     gl.uniform3f(at.ink, ...getComputedStyle(canvas).color.match(/[\d.]+/g).slice(0, 3).map((v) => v / 255));
@@ -117,7 +123,9 @@ void main(){
     wake();
   });
   addEventListener("pointermove", (e) => { if (e.pointerType === "mouse") pointer = { x: e.clientX, y: e.clientY }; }, { passive: true });
-  for (const m of [still, dark]) m.addEventListener("change", () => { last = 0; wake(); });
+  const redraw = () => { last = 0; wake(); };
+  still.addEventListener("change", redraw);
+  new MutationObserver(redraw).observe(root, { attributeFilter: ["data-theme"] });
 
   window.dither = () => {
     for (const c of items.keys()) if (!c.isConnected) { watcher.unobserve(c); visible.delete(c); items.delete(c); }
