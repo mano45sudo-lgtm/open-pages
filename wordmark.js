@@ -10,7 +10,7 @@
 
   function measure() {
     const dpr = Math.min(devicePixelRatio || 1, 2), wide = canvas.clientWidth, w = Math.round(wide * dpr);
-    if (!w || canvas.width === w) return;
+    if (!w || (image && canvas.width === w)) return;
     cell = Math.max(2, Math.round((wide < 600 ? 2 : 3) * dpr));
     // The word is set to fill the width, then sampled once per dot.
     const cols = Math.ceil(w / cell), font = (size) => {
