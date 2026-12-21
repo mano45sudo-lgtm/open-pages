@@ -7,5 +7,5 @@ createServer(async (req, res) => {
   const name = decodeURIComponent(new URL(req.url, "http://x").pathname.slice(1)) || "index.html";
   const body = allowed.test(name) && (await readFile(new URL(name, import.meta.url)).catch(() => null));
   if (!body) return res.writeHead(404).end("Not found");
-  res.writeHead(200, { "content-type": types[name.split(".").pop()], "cache-control": "no-store" }).end(body);
+  res.writeHead(200, { "content-type": types[name.split(".").pop()], "cache-control": /^(logos|fonts)\//.test(name) ? "max-age=86400" : "no-store" }).end(body);
 }).listen(4173, "127.0.0.1");

@@ -44,7 +44,7 @@ void main(){
   gl.vertexAttribPointer(gl.getAttribLocation(program, "p"), 2, gl.FLOAT, false, 0, 0);
   const u = new Proxy({}, { get: (cache, name) => (cache[name] ??= gl.getUniformLocation(program, name)) });
 
-  let visible = false, frame = 0, last = 0, born, touch = 0, over = false;
+  let visible = false, frame = 0, last = 0, drawn = 0, born, touch = 0, over = false, colors;
   const pointer = { x: 0, y: 0 }, eased = { x: 0, y: 0 };
 
   function measure() {
@@ -54,9 +54,12 @@ void main(){
     const box = canvas.getBoundingClientRect();
     if (!box.width) return;
     const dpr = Math.min(devicePixelRatio || 1, 2), phone = box.width <= 600;
-    canvas.width = Math.round(box.width * dpr);
-    canvas.height = Math.round(box.height * dpr);
-    gl.viewport(0, 0, canvas.width, canvas.height);
+    const width = Math.round(box.width * dpr), height = Math.round(box.height * dpr);
+    if (canvas.width !== width || canvas.height !== height) {
+      canvas.width = width;
+      canvas.height = height;
+      gl.viewport(0, 0, width, height);
+    }
     const title = intro.querySelector(".title").getBoundingClientRect(), form = intro.querySelector("form").getBoundingClientRect();
     const text = { left: Math.min(form.left, title.left), right: Math.max(form.right, title.right), top: title.top, bottom: form.bottom };
     gl.uniform1f(u.dpr, dpr);
@@ -69,21 +72,27 @@ void main(){
   const rgb = (value) => value.match(/[\d.]+/g).slice(0, 3).map((v) => v / 255);
   function draw(now) {
     born ??= now;
-    const age = still.matches ? 99 : (now - born) / 1000, style = getComputedStyle(canvas);
-    touch += ((over && !still.matches ? 1 : 0) - touch) * 0.12;
-    eased.x += (pointer.x - eased.x) * 0.22;
-    eased.y += (pointer.y - eased.y) * 0.22;
+    const age = still.matches ? 99 : (now - born) / 1000;
+    if (!colors) { const style = getComputedStyle(canvas); colors = [rgb(style.color), rgb(style.borderTopColor)]; }
+    // Eased by time, not by frame, so the glow moves alike on every screen.
+    const step = Math.min(now - drawn, 100) / 33, follow = 1 - 0.78 ** step;
+    drawn = now;
+    touch += ((over && !still.matches ? 1 : 0) - touch) * (1 - 0.88 ** step);
+    eased.x += (pointer.x - eased.x) * follow;
+    eased.y += (pointer.y - eased.y) * follow;
     gl.uniform1f(u.time, still.matches ? 1 : age);
     gl.uniform1f(u.reveal, 1.7 * (1 - (1 - Math.min(age / 1.6, 1)) ** 3));
     gl.uniform1f(u.touch, touch);
     gl.uniform2f(u.pointer, eased.x, eased.y);
-    gl.uniform3f(u.amber, ...rgb(style.color));
-    gl.uniform3f(u.grey, ...rgb(style.borderTopColor));
+    gl.uniform3f(u.amber, ...colors[0]);
+    gl.uniform3f(u.grey, ...colors[1]);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
   function tick(now) {
     frame = 0;
-    if (now - last > 30) { last = now; draw(now); }
+    // Every frame while arriving or following the pointer; the slow drift needs only 30 a second.
+    const following = Math.abs(over - touch) > 0.01 || (over && Math.hypot(pointer.x - eased.x, pointer.y - eased.y) > 0.5);
+    if (following || now - born < 2000 || now - last > 30) { last = now; draw(now); }
     if (!still.matches) wake();
   }
   // Runs only while the front page's top section is on screen.
@@ -93,7 +102,7 @@ void main(){
   new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; if (visible) measure(); }).observe(canvas);
   new ResizeObserver(measure).observe(root);
   document.fonts.ready.then(measure);
-  new MutationObserver(redraw).observe(root, { attributeFilter: ["data-theme"] });
+  new MutationObserver(() => { colors = null; redraw(); }).observe(root, { attributeFilter: ["data-theme"] });
   still.addEventListener("change", redraw);
   addEventListener("pointermove", (e) => {
     if (e.pointerType !== "mouse" || !visible) return;

@@ -32,8 +32,9 @@ const row = (t, rank) => `<li><a class="tool" href="?tool=${esc(t.repo)}">
   <span class="stars">${starIcon}<span class="sr">Stars: </span>${compact.format(t.stars)}${rank ? `<small>+${compact.format(t.month)}<span class="sr"> this month</span></small>` : ""}</span>
 </a></li>`;
 
-let shownRows = 60;
+let shownRows = 60, listed = [];
 function list(items) {
+  listed = items;
   const more = items.length - shownRows;
   return `<ul class="tools">${items.slice(0, shownRows).map((t) => row(t)).join("")}</ul>
     ${more > 0 ? `<button class="button" type="button" id="more">Show ${Math.min(more, 60)} more</button>` : ""}`;
@@ -65,7 +66,8 @@ function home() {
 function results(q) {
   const words = q.toLowerCase().split(/\s+/).filter(Boolean);
   // Short words must start a word, so "rag" does not match "storage".
-  const has = (text) => words.every((w) => (/^[a-z0-9]{1,3}$/.test(w) ? new RegExp(`\\b${w}`).test(text) : text.includes(w)));
+  const tests = words.map((w) => (/^[a-z0-9]{1,3}$/.test(w) ? new RegExp(`\\b${w}`) : { test: (text) => text.includes(w) }));
+  const has = (text) => tests.every((t) => t.test(text));
   const start = q.trim().toLowerCase();
   const rank = (t) => (t.name.toLowerCase() === start ? 0 : t.name.toLowerCase().startsWith(start) ? 1 : t.alt.some((a) => a.toLowerCase().startsWith(start)) ? 2 : has(t.name.toLowerCase()) ? 3 : has(t.main) ? 4 : has(t.category.toLowerCase()) ? 5 : 6);
   const found = tools.filter((t) => has(t.text)).map((t) => [rank(t), t]).sort(([a, x], [b, y]) => a - b || byStars(x, y)).map(([, t]) => t);
@@ -99,6 +101,14 @@ function detail(t) {
 
 /* ---------- routing: the URL holds all state, so every page can be shared ---------- */
 
+// Logos arriving in the middle of a scroll make it stutter, so once the page has settled
+// the ones further down are fetched too.
+let settling;
+function loadAhead() {
+  clearTimeout(settling);
+  settling = setTimeout(() => { for (const img of page.querySelectorAll("img[loading=lazy]")) img.loading = "eager"; }, 250);
+}
+
 function render() {
   const p = new URLSearchParams(location.search);
   const q = p.get("q") ?? "", alt = p.get("alt"), view = p.get("view"), sort = sorts[p.get("sort")] ? p.get("sort") : "stars";
@@ -130,7 +140,8 @@ function render() {
     else a.removeAttribute("aria-current");
   }
   page.innerHTML = html;
-  dither();
+  window.dither?.(); // dither.js loads last and draws the first page itself
+  loadAhead();
 }
 
 function go(url, from) {
@@ -144,10 +155,15 @@ function go(url, from) {
 
 document.addEventListener("click", (e) => {
   if (e.target.id === "more") {
-    const first = shownRows;
+    // Add the new rows only, so the ones on screen are left alone.
+    const first = shownRows, rows = e.target.previousElementSibling;
     shownRows += 60;
-    render();
-    return page.querySelectorAll(".tool")[first]?.focus({ preventScroll: true });
+    rows.insertAdjacentHTML("beforeend", listed.slice(first, shownRows).map((t) => row(t)).join(""));
+    loadAhead();
+    const more = listed.length - shownRows;
+    if (more > 0) e.target.textContent = `Show ${Math.min(more, 60)} more`;
+    else e.target.remove();
+    return rows.children[first]?.firstElementChild.focus({ preventScroll: true });
   }
   const a = e.target.closest("a");
   if (!a || e.ctrlKey || e.metaKey || e.shiftKey || a.origin !== location.origin || a.pathname !== location.pathname || a.hash) return;
@@ -184,14 +200,20 @@ document.addEventListener("error", (e) => {
 addEventListener("popstate", () => { shownRows = 60; render(); });
 
 // The header gains a line once the page moves; the blur at the bottom clears at the end of the page.
+// The end is measured only when the page changes size, never while scrolling.
+const header = document.querySelector("header"), melt = document.querySelector(".melt");
+let end = 0;
 function onScroll() {
-  const page = document.documentElement;
-  document.querySelector("header").classList.toggle("scrolled", scrollY > 8);
-  document.querySelector(".melt").classList.toggle("clear", scrollY + innerHeight > page.scrollHeight - 60);
+  header.classList.toggle("scrolled", scrollY > 8);
+  melt.classList.toggle("clear", scrollY > end);
+}
+function onResize() {
+  end = document.documentElement.scrollHeight - innerHeight - 60;
+  onScroll();
 }
 addEventListener("scroll", onScroll, { passive: true });
-addEventListener("resize", onScroll);
-new ResizeObserver(onScroll).observe(document.body);
+addEventListener("resize", onResize);
+new ResizeObserver(onResize).observe(document.body);
 
 /* ---------- light and dark ---------- */
 

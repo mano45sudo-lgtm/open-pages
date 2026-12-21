@@ -70,7 +70,7 @@ void main(){
   const at = Object.fromEntries(["n", "yaw", "grow", "dark", "shape", "light", "ink"].map((u) => [u, gl.getUniformLocation(program, u)]));
 
   const items = new Map(), visible = new Set();
-  let pointer = null, frame = 0, last = 0;
+  let pointer = null, frame = 0, last = 0, ink;
   const ease = (x) => 1 - (1 - Math.min(Math.max(x, 0), 1)) ** 4;
 
   function draw(canvas, now) {
@@ -92,7 +92,7 @@ void main(){
     gl.uniform1f(at.dark, root.dataset.theme === "dark" ? 1 : 0);
     gl.uniform1i(at.shape, shapes[canvas.dataset.shape]);
     gl.uniform2f(at.light, ...s.light);
-    gl.uniform3f(at.ink, ...getComputedStyle(canvas).color.match(/[\d.]+/g).slice(0, 3).map((v) => v / 255));
+    gl.uniform3f(at.ink, ...(ink ??= getComputedStyle(canvas).color.match(/[\d.]+/g).slice(0, 3).map((v) => v / 255)));
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     s.ctx.clearRect(0, 0, n, n);
     s.ctx.drawImage(gl.canvas, 0, MAX - n, n, n, 0, 0, n, n);
@@ -112,7 +112,7 @@ void main(){
   addEventListener("pointermove", (e) => { if (e.pointerType === "mouse") pointer = { x: e.clientX, y: e.clientY }; }, { passive: true });
   const redraw = () => { last = 0; wake(); };
   still.addEventListener("change", redraw);
-  new MutationObserver(redraw).observe(root, { attributeFilter: ["data-theme"] });
+  new MutationObserver(() => { ink = null; redraw(); }).observe(root, { attributeFilter: ["data-theme"] });
 
   window.dither = () => {
     for (const c of items.keys()) if (!c.isConnected) { watcher.unobserve(c); visible.delete(c); items.delete(c); }
@@ -128,4 +128,5 @@ void main(){
       host.addEventListener("focus", turn);
     }
   };
+  window.dither();
 })();
