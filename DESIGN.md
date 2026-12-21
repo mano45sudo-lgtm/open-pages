@@ -6,9 +6,12 @@ Direction chosen by the user: the cleanest, most minimal interface possible.
 - **Type:** Hanken Grotesk only. Sizes: 2.25 to 4rem home title, 2rem tool title, 1.375rem headings, 1rem body, 0.9375rem secondary.
 - **Layout:** 1080px page, two columns of rows, one on phones. No sidebar, cards or banners. Space separates things, not boxes.
 - **Tool row:** logo, name, one plain sentence, stars. Everything else lives on the tool's page.
-- **Motion:** the front page opens with the title and search alone in the centre. Behind them, small round dots (hero.js) drift in from both sides like a soft swell, mostly grey with a little amber on the crests, and fade out before they reach the words. No picture or symbol competes with the title. Dots grow near the pointer. A robot, a prompt and a mug in dithered 3D (dither.js) mark the three groups and turn once on hover. The clicked logo grows into the tool's page. With reduced motion, everything stands still.
+- **Motion:** the front page opens with the title and search on the left and a flower made of tiny digits (media/bloom.mp4, supplied by the user) on the right. It rises out of the page, blooms once, then keeps opening and closing a little. Its black ground is blended away, so no video frame shows; it turns to ink on white. It sinks and fades as the page scrolls. A robot, a prompt and a mug in dithered 3D (dither.js) mark the three groups and turn once on hover. The clicked logo grows into the tool's page. With reduced motion, everything stands still.
 - **Theme:** light and dark, following the system until the visitor uses the button in the header. All colours are `light-dark()` pairs in style.css.
 - **Choices:** never show the full category list at once. The front page offers three groups; the category menu lives inside them.
-- **Header:** stays on screen while scrolling, with a hairline once the page has moved.
+- **Header:** a floating sheet of glass that stays on screen, blurs what passes under it and catches light on its top edge.
+- **Texture:** a very faint dithered cloud (media/dither.png) over the whole page, strongest at the sides.
+- **Corners and buttons:** near-square (4px) for the search box, menus and buttons; no pills. Buttons fill with a dithered edge on hover (media/wipe.png), amber on the main one.
+- **Alternatives:** twelve well-known products first, then one letter at a time. Never the full list at once.
 - **Bottom edge:** the page melts into a gradual blur at the bottom of the window (`.melt`), and clears at the end of the page so the footer stays readable.
 - **Words:** short sentences a non-developer understands.

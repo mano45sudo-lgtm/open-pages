@@ -23,6 +23,8 @@ for (const t of tools) {
 /* ---------- pieces ---------- */
 
 const starIcon = `<svg class="star" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z"/></svg>`;
+const arrow = `<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg>`;
+const githubMark = `<svg class="mark" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>`;
 const letter = (t) => `<span class="logo letter" aria-hidden="true">${esc(t.name.match(/[a-z0-9]/i)?.[0].toUpperCase() ?? "?")}</span>`;
 const logo = (t) => (t.logo ? `<span class="logo"><img src="logos/${esc(encodeURIComponent(t.logo))}" alt="" loading="lazy" decoding="async" data-repo="${esc(t.repo)}"></span>` : letter(t));
 
@@ -75,12 +77,21 @@ function results(q) {
     : `<div class="empty"><h1 role="status">Nothing found for “${esc(q)}”</h1><p>Try a simpler word, like “video”, “notes” or “database”, or <a href="./">browse all tools</a>.</p></div>`;
 }
 
-function alternatives() {
-  const products = new Map();
-  for (const t of tools) for (const a of t.alt) products.set(a, (products.get(a) ?? 0) + 1);
-  const letters = Map.groupBy([...products.keys()].sort((a, b) => a.localeCompare(b)), (p) => (/[a-z]/i.test(p[0]) ? p[0].toUpperCase() : "0–9"));
-  return heading("Alternatives", `Pick a product to see the open source tools that can replace it. ${products.size} so far.`) +
-    `<div class="letters">${[...letters].map(([l, items]) => `<section><h2>${l}</h2><ul>${items.map((p) => `<li><a href="?alt=${encodeURIComponent(p)}">${esc(p)}</a> <span>${products.get(p)}</span></li>`).join("")}</ul></section>`).join("")}</div>`;
+// Two hundred names at once are too many, so the page opens on the best known and shows one letter at a time.
+const wellKnown = ["ChatGPT", "Notion", "Slack", "Figma", "Cursor", "GitHub", "Google Photos", "Adobe Photoshop", "Zapier", "Postman", "Google Analytics", "Docker Desktop"];
+const products = Map.groupBy(tools.flatMap((t) => t.alt.map((name) => ({ name, t }))), (x) => x.name);
+const initial = (name) => (/[a-z]/i.test(name[0]) ? name[0].toUpperCase() : "0–9");
+const byLetter = Map.groupBy([...products.keys()].sort((a, b) => a.localeCompare(b)), initial);
+function alternatives(chosen) {
+  const names = byLetter.get(chosen) ?? wellKnown.filter((n) => products.has(n));
+  const tab = (label, url, current) => `<a href="${url}"${current ? ' aria-current="page"' : ""}>${label}</a>`;
+  return heading("Alternatives", "Pick a product you use to see the open source tools that can replace it.") +
+    `<nav class="abc" aria-label="Products by first letter">${tab("Popular", "?view=alternatives", !byLetter.has(chosen))}${[...byLetter.keys()].map((l) => tab(l, `?view=alternatives&letter=${encodeURIComponent(l)}`, l === chosen)).join("")}</nav>
+    <h2 class="sr">${byLetter.has(chosen) ? chosen : "Popular"}</h2>
+    <ul class="products">${names.map((n) => {
+      const found = products.get(n).map((x) => x.t).sort(byStars);
+      return `<li><a href="?alt=${encodeURIComponent(n)}"><strong>${esc(n)}</strong><span class="sr">${plural(found.length, "tool")}</span><span class="stack" aria-hidden="true">${found.slice(0, 3).map(logo).join("")}</span></a></li>`;
+    }).join("")}</ul>`;
 }
 
 function detail(t) {
@@ -94,7 +105,7 @@ function detail(t) {
     ["Started", new Date(t.created).getUTCFullYear()],
   ].filter(([, v]) => v);
   return `<article class="detail">${logo(t)}<h1>${esc(t.name)}</h1><p class="about">${esc(t.about)}</p>
-      <p class="actions">${t.site ? `<a class="button solid" href="${esc(t.site)}">Visit website</a><a class="button" href="${esc(github)}">View on GitHub</a>` : `<a class="button solid" href="${esc(github)}">View on GitHub</a>`}</p>
+      <p class="actions">${t.site ? `<a class="button solid" href="${esc(t.site)}">Visit website${arrow}</a>` : ""}<a class="button${t.site ? "" : " solid"}" href="${esc(github)}">${githubMark}View on GitHub</a></p>
       <dl>${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl></article>
     <section aria-labelledby="similar"><h2 id="similar">More in <a href="?c=${slug(t.category)}">${esc(t.category)}</a></h2><ul class="tools">${similar.map((s) => row(s)).join("")}</ul></section>`;
 }
@@ -129,19 +140,21 @@ function render() {
     const items = tools.filter((t) => t.alt.includes(alt));
     [title, html] = listing(`Alternatives to ${alt}`, `${plural(items.length, "open source tool")} with a similar purpose`, items);
   } else if (view === "underrated") [title, html] = listing("Underrated", "Good tools with under 10,000 stars, all updated in the last 90 days.", underrated);
-  else if (view === "alternatives") [title, html] = ["Alternatives", alternatives()];
+  else if (view === "alternatives") [title, html] = ["Alternatives", alternatives(p.get("letter"))];
   else html = home();
 
   document.title = title ? `${title} · Open Pages` : "Open Pages: the best open source tools";
   document.body.classList.toggle("home", !title);
   if (search.value !== q) search.value = q;
-  for (const a of document.querySelectorAll("nav a")) {
+  for (const a of document.querySelectorAll("header nav a")) {
     if (a.search === `?view=${view}` && !q) a.setAttribute("aria-current", "page");
     else a.removeAttribute("aria-current");
   }
   page.innerHTML = html;
   window.dither?.(); // dither.js loads last and draws the first page itself
   loadAhead();
+  const letters = page.querySelector(".abc"), chosen = letters?.querySelector("[aria-current]");
+  if (chosen) letters.scrollLeft = chosen.offsetLeft - letters.offsetLeft - letters.clientWidth / 2 + chosen.offsetWidth / 2; // on phones the row scrolls sideways
 }
 
 function go(url, from) {
