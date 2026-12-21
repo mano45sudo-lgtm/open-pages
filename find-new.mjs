@@ -13,7 +13,7 @@ backend authentication sso serverless paas docker kubernetes containers devops i
 security penetration-testing vulnerability-scanner encryption password-manager privacy secrets-management
 self-hosted homelab cms blog static-site-generator documentation wiki note-taking markdown knowledge-base project-management kanban crm erp ecommerce invoicing analytics business-intelligence dashboard low-code no-code workflow automation workflow-automation scraping crawler browser-automation
 media-server music video ffmpeg photos photo-editor screen-recorder screenshot file-sharing file-manager backup sync cloud-storage torrent downloader email chat video-conferencing calendar rss home-automation iot game-engine game-development pdf office whiteboard diagram drawing image-processing audio remote-desktop windows macos android linux clipboard launcher window-manager`.split(/\s+/);
-const have = new Set(readFileSync("catalog.txt", "utf8").split("\n").map((l) => l.split("|")[0].toLowerCase()));
+const have = new Set((readFileSync("catalog.txt", "utf8") + "\n" + readFileSync("not-tools.txt", "utf8")).split(/\r?\n/).map((l) => l.split("|")[0].toLowerCase()));
 const since = new Date(Date.now() - 240 * 864e5).toISOString().slice(0, 10);
 const found = new Map();
 const batches = [];

@@ -19,6 +19,7 @@ Help someone find a useful, widely used open source tool quickly, and understand
 - The cleanest, most minimal interface possible.
 
 ## Rules
+- A tool is something you open, run or plug in to get a job done: apps, command-line tools, agents, skills, self-hosted services. Not languages, frameworks, code libraries, SDKs, raw databases or server plumbing. What was left out is in not-tools.txt.
 - Only genuine open source licences. Label tools with paid parts.
 - Numbers come from GitHub and are never invented.
 - Never use a private person's profile photo as a logo.

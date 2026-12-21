@@ -1,6 +1,6 @@
 # Open Pages
 
-Find a good open source tool. 876 useful projects, sorted by category and explained in plain words, for developers and everyone else.
+Find a good open source tool. 596 useful tools, sorted by category and explained in plain words, for developers and everyone else.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/dark.webp">
@@ -10,8 +10,8 @@ Find a good open source tool. 876 useful projects, sorted by category and explai
 ## What's inside
 
 - **Top 10 this month:** the listed tools that gained the most GitHub stars in the last month.
-- **Three groups:** AI tools (303), developer tools (408) and everyday apps (165), split into 40 categories.
-- **Alternatives:** pick a product such as Notion or Figma and see what can replace it. 231 products so far.
+- **Three groups:** AI tools (222), developer tools (212) and everyday apps (162), split into 37 categories.
+- **Alternatives:** pick a product such as Notion or Figma and see what can replace it. 197 products so far.
 - **Underrated:** good tools with under 10,000 stars, all updated in the 90 days before the last check.
 - **Search:** by name, task or product. Press `/` to jump to it.
 - Light and dark mode, and a link for every page, search and filter.
@@ -27,6 +27,10 @@ node serve.mjs
 Then open http://localhost:4173.
 
 The site is plain HTML, CSS and JavaScript, so any static host can serve it.
+
+## What counts as a tool
+
+Something you can open, run or plug in to get a job done: apps, command-line tools, agents, skills and services you host yourself. Languages, frameworks, code libraries and databases are left out on purpose, however popular they are. `not-tools.txt` lists what was reviewed and left out.
 
 ## Add a tool
 
@@ -62,6 +66,7 @@ It writes its suggestions to `candidates.txt` for you to review. Nothing is adde
 | File | What it does |
 | --- | --- |
 | `catalog.txt` | The list of tools, edited by hand |
+| `not-tools.txt` | Projects reviewed and left out |
 | `licenses.json` | Licences GitHub can't identify by itself |
 | `data.js` | Made by `update-data.mjs`; don't edit it |
 | `index.html`, `style.css`, `app.js` | The site |

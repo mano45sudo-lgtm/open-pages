@@ -4,7 +4,7 @@
   color-scheme: light dark;
   --bg: light-dark(#fff, #111112); --ink: light-dark(#161618, #f1f1f3); --soft: light-dark(#66666d, #a0a0a8);
   --line: light-dark(#e6e6e9, #2a2a2e); --field: light-dark(#f4f4f6, #1c1c1f); --edge: light-dark(#8b8b93, #66666e); --star: light-dark(#e8a200, #f0b429);
-  --glass: light-dark(#fff, #1d1d20); --glint: light-dark(#fff, #ffffff2e); --rim: light-dark(#0000001a, #ffffff14);
+  --light: light-dark(#0000000d, #ffffff17); --glass: light-dark(#fff, #1d1d20); --glint: light-dark(#fff, #ffffff2e); --rim: light-dark(#0000001a, #ffffff14);
 }
 [data-theme="light"] { color-scheme: light; }
 [data-theme="dark"] { color-scheme: dark; }
@@ -29,8 +29,8 @@ header.scrolled { box-shadow: inset 0 1px 0 var(--glint), inset 0 0 0 1px var(--
 @media (prefers-reduced-transparency: reduce) { header { background: var(--bg); backdrop-filter: none; } }
 /* What scrolls past the glass fades out above it. */
 body::after { content: ""; position: fixed; z-index: 4; inset: 0 0 auto; height: 1.5rem; background: linear-gradient(var(--bg) 35%, transparent); pointer-events: none; }
-/* A faint dithered grain over the whole page, strongest at the sides. */
-body::before { content: ""; position: fixed; z-index: -2; inset: 0; background: var(--ink); opacity: .07; mask: url(media/dither.png) 50% 0 / 768px, linear-gradient(90deg, #000, #0004 24%, #0004 76%, #000); mask-composite: intersect; image-rendering: pixelated; pointer-events: none; }
+/* Soft light from the flower's side, under a fine film grain that keeps it smooth. */
+body::before { content: ""; position: fixed; z-index: -2; inset: 0; background: url(media/grain.png), radial-gradient(70rem 46rem at 80% -8%, var(--light), transparent 72%); pointer-events: none; }
 #theme { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; margin-right: -.6rem; padding: 0; border: 0; border-radius: 4px; background: none; color: var(--soft); cursor: pointer; }
 #theme:hover { background: var(--field); color: var(--ink); }
 #theme svg { width: 1.25rem; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
