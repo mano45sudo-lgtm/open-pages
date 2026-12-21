@@ -4,7 +4,7 @@
   color-scheme: light dark;
   --bg: light-dark(#fff, #111112); --ink: light-dark(#161618, #f1f1f3); --soft: light-dark(#66666d, #a0a0a8);
   --line: light-dark(#e6e6e9, #2a2a2e); --field: light-dark(#f4f4f6, #1c1c1f); --edge: light-dark(#8b8b93, #66666e); --star: light-dark(#e8a200, #f0b429);
-  --glass: light-dark(#fff, #1d1d20); --glint: light-dark(#0000002b, #ffffff38); --rim: light-dark(#0000001a, #ffffff14);
+  --glass: light-dark(#fff, #1d1d20); --glint: light-dark(#0000002b, #ffffff38); --rim: light-dark(#0000001a, #ffffff14); --bone: light-dark(#e9e9ed, #29292e);
 }
 [data-theme="light"] { color-scheme: light; }
 [data-theme="dark"] { color-scheme: dark; }
@@ -107,9 +107,9 @@ h2, main h1 { font-size: 1.375rem; line-height: 1.25; font-weight: 600; letter-s
 .pick li svg { visibility: hidden; }
 .pick li[aria-selected=true] svg { visibility: visible; }
 
-/* Every title, of a page or a section, in one size. title.js sends fine dots through the letters. */
-main .wave { position: relative; width: fit-content; font-size: min(3.5rem, (100vw - 2 * var(--side)) / 8.6); line-height: 1.12; letter-spacing: -.04em; overflow-wrap: anywhere; text-wrap: balance; }
-.wave canvas, .title canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+/* Every title, of a page or a section, in one size. title.js shades the letters with dots. */
+main .dotted { position: relative; width: fit-content; font-size: min(3.5rem, (100vw - 2 * var(--side)) / 8.6); line-height: 1.12; letter-spacing: -.04em; overflow-wrap: anywhere; text-wrap: balance; }
+.dotted canvas, .title canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .title canvas { height: calc(100% + .25em); } /* its lines are tight, so the tail of a p hangs out */
 
 .tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .25rem 3rem; margin-top: 1.25rem; }
@@ -118,6 +118,9 @@ main .wave { position: relative; width: fit-content; font-size: min(3.5rem, (100
 .tool:focus-visible { outline-offset: -2px; border-radius: 12px; }
 .logo { flex: none; display: grid; place-items: center; width: 44px; height: 44px; overflow: hidden; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
 .logo img { color-scheme: light; width: 100%; height: 100%; object-fit: contain; }
+.logo { transition: background-color .2s; }
+.logo.wait { background: var(--bone); }
+.wait img { visibility: hidden; }
 .letter { background: var(--field); color: var(--soft); font-weight: 600; font-size: 1.125rem; }
 .what { flex: 1; min-width: 0; }
 .what strong { display: block; font-weight: 600; letter-spacing: -.01em; line-height: 1.35; overflow-wrap: anywhere; }
@@ -138,6 +141,21 @@ main .wave { position: relative; width: fit-content; font-size: min(3.5rem, (100
 .abc a { min-width: 2.1rem; padding: .35rem .5rem; border-radius: 4px; text-align: center; transition: background-color .15s, color .15s; }
 .abc a:hover { background: var(--field); color: var(--ink); text-decoration: none; }
 .abc a[aria-current] { background: var(--ink); color: var(--bg); }
+/* What stands in for the page until its tools arrive: the same layout in grey, with the shade of the titles
+   over it and a slow light passing through. It waits a moment first, so a quick visit never sees it flash. */
+.skeleton { animation: appear .3s .15s backwards; }
+.skeleton i { display: inline-block; vertical-align: middle; width: 100%; height: .7em; border-radius: 2px; background: var(--bone); }
+.skeleton .dotted i, .skeleton .actions i { height: .72em; background: repeating-conic-gradient(var(--bone) 0 25%, transparent 0 50%) 0 0 / 4px 4px, linear-gradient(90deg, var(--bone) 30%, transparent); }
+.skeleton .actions i { width: 9rem; height: 2.75rem; border-radius: 10px; }
+.skeleton .logo { border-color: transparent; background: var(--bone); }
+.skeleton .stars { width: 2.75rem; }
+.skeleton li:nth-child(3n + 1) strong i { width: 38%; } .skeleton li:nth-child(3n + 2) strong i { width: 26%; } .skeleton li:nth-child(3n) strong i { width: 46%; }
+.skeleton li:nth-child(even) .what span:last-child i { width: 64%; } .skeleton li:nth-child(odd) .what span:last-child i { width: 82%; }
+@media (prefers-reduced-motion: no-preference) {
+  .skeleton { mask: linear-gradient(100deg, #000 42%, #0006 50%, #000 58%) 100% 0 / 300% 100%; animation: appear .3s .15s backwards, shine 1.8s linear infinite; }
+}
+@keyframes appear { from { opacity: 0; } }
+@keyframes shine { to { mask-position: 0 0; } }
 .products { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 3rem; margin-top: 1.5rem; }
 .products a { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.75rem; border-bottom: 1px solid var(--line); transition: border-color .15s; }
 .products a:hover { border-color: var(--ink); text-decoration: none; }

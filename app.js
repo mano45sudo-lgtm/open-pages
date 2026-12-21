@@ -26,7 +26,8 @@ const starIcon = `<svg class="star" viewBox="0 0 16 16" aria-hidden="true"><path
 const arrow = `<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg>`;
 const githubMark = `<svg class="mark" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>`;
 const letter = (t) => `<span class="logo letter" aria-hidden="true">${esc(t.name.match(/[a-z0-9]/i)?.[0].toUpperCase() ?? "?")}</span>`;
-const logo = (t) => (t.logo ? `<span class="logo"><img src="logos/${esc(encodeURIComponent(t.logo))}" alt="" loading="lazy" decoding="async" data-repo="${esc(t.repo)}"></span>` : letter(t));
+const loaded = new Set(); // logos already fetched; the others wait as a grey square
+const logo = (t) => (t.logo ? `<span class="logo${loaded.has(t.repo) ? "" : " wait"}"><img src="logos/${esc(encodeURIComponent(t.logo))}" alt="" loading="lazy" decoding="async" data-repo="${esc(t.repo)}"></span>` : letter(t));
 
 const row = (t, month, proof) => `<li><a class="tool" href="?tool=${esc(t.repo)}">
   ${logo(t)}
@@ -46,9 +47,9 @@ const menu = (id, label, value, options) => `<div class="pick"><span id="${id}-l
   <button id="${id}" type="button" role="combobox" value="${esc(value)}" aria-haspopup="listbox" aria-expanded="false" aria-controls="${id}-list" aria-labelledby="${id}-label"><span>${esc(options.find(([v]) => v === value)[1])}</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></button>
   <ul id="${id}-list" role="listbox" aria-labelledby="${id}-label" hidden>${options.map(([v, name], i) => `<li id="${id}-${i}" role="option" data-value="${esc(v)}" aria-selected="${v === value}">${esc(name)}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg></li>`).join("")}</ul></div>`;
 const sortMenu = (sort) => menu("sort", "Sort by", sort, [["stars", "Most stars"], ["new", "Newest"], ["name", "Name"]]);
-// Every title is the same size and shares one moving wave of dots (title.js).
+// Every title is the same size and falls into the same shade of dots (title.js).
 const dots = '<canvas aria-hidden="true"></canvas>';
-const heading = (title, note, extra = "") => `<div class="heading"><div><h1 class="wave">${esc(title)}${dots}</h1>${note ? `<p>${esc(note)}</p>` : ""}</div>${extra && `<div class="menus">${extra}</div>`}</div>`;
+const heading = (title, note, extra = "") => `<div class="heading"><div><h1 class="dotted">${esc(title)}${dots}</h1>${note ? `<p>${esc(note)}</p>` : ""}</div>${extra && `<div class="menus">${extra}</div>`}</div>`;
 
 /* ---------- pages ---------- */
 
@@ -71,13 +72,13 @@ const questions = [
 ];
 
 function home() {
-  return `<section aria-labelledby="top"><h2 id="top" class="wave">Top 10 this month${dots}</h2>
+  return `<section aria-labelledby="top"><h2 id="top" class="dotted">Top 10 this month${dots}</h2>
       <p class="note">The tools listed here that gained the most GitHub stars in the last month.</p>
       <ul class="tools">${topTen.map((t) => row(t, true)).join("")}</ul></section>
     <section aria-labelledby="browse"><h2 id="browse" class="sr">Browse</h2>
       <ul class="doors">${groups.map((g) => `<li><a href="?g=${slug(g.name)}"><canvas data-shape="${doors[g.name][0]}" data-cells="90" aria-hidden="true"></canvas>
         <span><strong>${esc(g.name)}</strong><span>${esc(doors[g.name][1])}</span></span></a></li>`).join("")}</ul></section>
-    <section class="faq" aria-labelledby="faq"><h2 id="faq" class="wave">FAQ${dots}</h2>
+    <section class="faq" aria-labelledby="faq"><h2 id="faq" class="dotted">FAQ${dots}</h2>
       <div>${questions.map(([q, a]) => `<details name="faq"><summary>${q}</summary><p>${a}</p></details>`).join("")}</div></section>`;
 }
 
@@ -148,7 +149,7 @@ function detail(t) {
     ["Last updated", fullDate.format(new Date(t.pushed))],
     ["Started", new Date(t.created).getUTCFullYear()],
   ].filter(([, v]) => v);
-  return `<article class="detail">${logo(t)}<h1 class="wave">${esc(t.name)}${dots}</h1><p class="about">${esc(t.about)}</p>
+  return `<article class="detail">${logo(t)}<h1 class="dotted">${esc(t.name)}${dots}</h1><p class="about">${esc(t.about)}</p>
       <p class="actions">${t.site ? `<a class="cta" href="${esc(t.site)}"><span>Visit website</span>${arrow}</a>` : ""}<a class="cta${t.site ? " second" : ""}" href="${esc(github)}"><span>View on GitHub</span>${githubMark}</a></p>
       <dl>${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl></article>
     <section aria-labelledby="similar"><h2 id="similar">More in <a href="?c=${slug(t.category)}">${esc(t.category)}</a></h2><ul class="tools">${similar.map((s) => row(s)).join("")}</ul></section>`;
@@ -197,7 +198,7 @@ function render() {
     else a.removeAttribute("aria-current");
   }
   page.innerHTML = html;
-  window.dither?.(); // dither.js and title.js load last and draw the first page themselves
+  window.dither?.(); // dither.js loads last and draws the first page itself
   window.drawTitles?.();
   loadAhead();
   const letters = page.querySelector(".abc"), chosen = letters?.querySelector("[aria-current]");
@@ -230,6 +231,11 @@ document.addEventListener("click", (e) => {
   e.preventDefault();
   go(a.href, a);
 });
+page.addEventListener("load", ({ target }) => {
+  if (!target.dataset?.repo) return;
+  loaded.add(target.dataset.repo);
+  target.parentNode.classList.remove("wait");
+}, true);
 /* ---------- dropdowns ---------- */
 
 let opened = null, typed = "", typedAt = 0; // the button of the open menu

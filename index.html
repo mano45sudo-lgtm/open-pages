@@ -16,6 +16,11 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="home">
+<script>
+  // Which page this is, so that the right one is drawn while its tools are still on their way.
+  const asked = new URLSearchParams(location.search);
+  document.body.classList.toggle("home", !["q", "tool", "c", "g", "alt", "view"].some((key) => asked.get(key)));
+</script>
 <canvas id="backdrop" aria-hidden="true"></canvas>
 <a class="skip" href="#page">Skip to content</a>
 <header>
@@ -40,18 +45,31 @@
     <kbd aria-hidden="true">/</kbd>
   </form>
 </div>
-<main id="page" tabindex="-1"><noscript>This site needs JavaScript to show its tools.</noscript></main>
+<main id="page" tabindex="-1"><noscript>This site needs JavaScript to show its tools.</noscript>
+<script>
+  // The page in grey until app.js puts the real one here.
+  {
+    const bar = (width) => `<i${width ? ` style="width:${width}"` : ""}></i>`;
+    const rows = `<ul class="tools">${`<li><span class="tool"><span class="logo"></span><span class="what"><strong>${bar()}</strong><span>${bar()}</span><span>${bar()}</span></span><span class="stars">${bar()}</span></span></li>`.repeat(10)}</ul>`;
+    const top = `<h1 class="dotted">${bar("5.5em")}</h1><p class="note">${bar("min(20rem, 80%)")}</p>`;
+    const html = document.body.classList.contains("home") ? `<h2 class="dotted">Top 10 this month<canvas></canvas></h2><p class="note">The tools listed here that gained the most GitHub stars in the last month.</p>${rows}`
+      : asked.get("q") ? `<p>${bar("5rem")}</p>${rows}`
+      : asked.get("tool") ? `<article class="detail"><span class="logo"></span><h1 class="dotted">${bar("4.5em")}</h1><p class="about">${bar("min(26rem, 90%)")}</p><p class="actions">${bar()}${bar()}</p><dl>${`<div><dt>${bar("5rem")}</dt><dd>${bar("9rem")}</dd></div>`.repeat(6)}</dl></article>`
+      : top + (asked.get("view") ? `<p class="abc">${bar("min(34rem, 100%)")}</p>` : "") + rows;
+    document.getElementById("page").insertAdjacentHTML("beforeend", `<p class="sr" role="status">Loading</p><div class="skeleton" aria-hidden="true">${html}</div>`);
+  }
+</script></main>
 <footer>
   <a class="brand" href="./">Open Pages</a>
   <button id="up" type="button">Back to top <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3.5M3.8 7.5 8 3.3l4.2 4.2"/></svg></button>
 </footer>
 <div class="melt" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <script src="backdrop.js"></script>
-<script src="data.js"></script>
+<script src="title.js"></script>
+<script src="data.js" onerror="document.getElementById('page').innerHTML = '<div class=empty><h1>The tools did not load</h1><p>Check your connection, then <a href>try again</a>.</p></div>'"></script>
 <script src="underrated.js"></script>
 <script src="app.js"></script>
 <script src="hero.js" defer></script>
 <script src="dither.js" defer></script>
-<script src="title.js" defer></script>
 </body>
 </html>
