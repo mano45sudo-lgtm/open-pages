@@ -8,7 +8,7 @@
 [data-theme="light"] { color-scheme: light; }
 [data-theme="dark"] { color-scheme: dark; }
 * { box-sizing: border-box; }
-html { overflow-x: hidden; scroll-padding-top: 5rem; scrollbar-color: var(--line) var(--bg); -webkit-text-size-adjust: 100%; }
+html { overflow-x: hidden; scroll-padding: 5rem 0 8rem; scrollbar-color: var(--line) var(--bg); -webkit-text-size-adjust: 100%; }
 body { max-width: 1080px; margin: 0 auto; padding: 0 1.5rem; background: var(--bg); color: var(--ink); font: 1rem/1.5 "Hanken Grotesk", system-ui, sans-serif; }
 h1, h2, h3, p, ul, ol, dl, dd { margin: 0; padding: 0; font-weight: inherit; }
 ul, ol { list-style: none; }
@@ -110,6 +110,21 @@ dd a, .empty a { text-decoration: underline; text-decoration-color: var(--soft);
 main h1.count { font-size: 1rem; font-weight: 400; letter-spacing: 0; color: var(--soft); }
 .count + .tools { margin-top: .75rem; }
 footer { padding: 1.5rem 0 3rem; border-top: 1px solid var(--line); color: var(--soft); font-size: .9375rem; }
+
+/* The page melts away at the bottom of the window. Each layer blurs a little more than
+   the one above and their edges overlap, so no single step shows. */
+.melt { position: fixed; z-index: 4; inset: auto 0 0; height: 8.5rem; pointer-events: none; transition: opacity .3s; }
+.melt.clear { opacity: 0; }
+.melt i { position: absolute; inset: 0; }
+.melt i:nth-child(1) { backdrop-filter: blur(0.5px); mask: linear-gradient(transparent 0%, #000 16%, #000 32%, transparent 48%); }
+.melt i:nth-child(2) { backdrop-filter: blur(1px); mask: linear-gradient(transparent 16%, #000 32%, #000 48%, transparent 64%); }
+.melt i:nth-child(3) { backdrop-filter: blur(2px); mask: linear-gradient(transparent 32%, #000 48%, #000 64%, transparent 80%); }
+.melt i:nth-child(4) { backdrop-filter: blur(4px); mask: linear-gradient(transparent 48%, #000 64%, #000 80%, transparent 96%); }
+.melt i:nth-child(5) { backdrop-filter: blur(8px); mask: linear-gradient(transparent 64%, #000 80%); }
+.melt i:nth-child(6) { backdrop-filter: blur(14px); mask: linear-gradient(transparent 80%, #000 100%); }
+.melt::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent, color-mix(in srgb, var(--bg) 18%, transparent) 45%, color-mix(in srgb, var(--bg) 82%, transparent)); }
+@media (max-width: 760px) { .melt { height: 6.5rem; } }
+@media (prefers-reduced-transparency: reduce) { .melt { display: none; } }
 
 ::view-transition-group(*) { animation-duration: .24s; animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .16s; }

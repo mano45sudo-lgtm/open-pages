@@ -183,7 +183,15 @@ document.addEventListener("error", (e) => {
 }, true);
 addEventListener("popstate", () => { shownRows = 60; render(); });
 
-addEventListener("scroll", () => document.querySelector("header").classList.toggle("scrolled", scrollY > 8), { passive: true });
+// The header gains a line once the page moves; the blur at the bottom clears at the end of the page.
+function onScroll() {
+  const page = document.documentElement;
+  document.querySelector("header").classList.toggle("scrolled", scrollY > 8);
+  document.querySelector(".melt").classList.toggle("clear", scrollY + innerHeight > page.scrollHeight - 60);
+}
+addEventListener("scroll", onScroll, { passive: true });
+addEventListener("resize", onScroll);
+new ResizeObserver(onScroll).observe(document.body);
 
 /* ---------- light and dark ---------- */
 

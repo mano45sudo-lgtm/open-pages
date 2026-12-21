@@ -10,4 +10,5 @@ Direction chosen by the user: the cleanest, most minimal interface possible.
 - **Theme:** light and dark, following the system until the visitor uses the button in the header. All colours are `light-dark()` pairs in style.css.
 - **Choices:** never show the full category list at once. The front page offers three groups; the category menu lives inside them.
 - **Header:** stays on screen while scrolling, with a hairline once the page has moved.
+- **Bottom edge:** the page melts into a gradual blur at the bottom of the window (`.melt`), and clears at the end of the page so the footer stays readable.
 - **Words:** short sentences a non-developer understands.
